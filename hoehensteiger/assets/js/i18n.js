@@ -1,4 +1,4 @@
-/* Gasthof-Hotel Höhensteiger — Inhalte: Zimmerdaten und UI-Texte (Deutsch).
+/* Gasthof-Hotel Höhensteiger — Inhalte: Zimmerdaten und UI-Texte (nur Deutsch).
    Preise werden bewusst nicht genannt: Das Haus veröffentlicht keine Preisliste,
    deshalb läuft alles als unverbindliche Anfrage (siehe _unterlagen/FAKTEN.md). */
 (function () {
@@ -6,39 +6,55 @@
 
   /* Zimmerkategorien laut gasthofhoehensteiger.de («Hotel»):
      Classic im Haupthaus (1–5 Personen), Comfort im neuen Hoteltrakt (ab 30 m², 1–6 Personen),
-     dazu Familienzimmer mit 3 und 4 Betten. fits = [min, max] Personen. busy = Demo-Auslastung. */
+     dazu 3- und 4-Bett-Zimmer für Familien. fits = [min, max] Personen. busy = Demo-Auslastung.
+     Alle Ausstattungspunkte stehen so auf der Seite /hotel/ des Hauses. */
   var ROOMS = [
     {
       id: 'classic', fits: [1, 5], busy: 1,
-      imgs: ['classic-1', 'classic-2', 'classic-3'],
+      imgs: ['classic-1', 'classic-2', 'classic-3', 'classic-4'],
       de: {
         name: 'Classic-Zimmer', cap: '1 bis 5 Personen · im Haupthaus',
-        short: 'Gemütliche Zimmer im Gasthof – teils mit Balkon, mit Kingsize-, Twin- oder Boxspringbett.',
-        text: 'Die Classic-Zimmer liegen im Haupthaus des Gasthofs. Jedes Zimmer hat Bad oder Dusche/WC, TV und Radio; einige haben einen Balkon zum Hof oder zur Straße.',
-        equip: ['Frühstück vom Buffet inbegriffen', 'Bad oder Dusche/WC', 'TV und Radio', 'Kostenloses WLAN im ganzen Haus', 'Kostenloser Parkplatz am Haus'],
-        alts: ['Classic-Zimmer mit Doppelbett, Vorhängen und Schreibtisch', 'Classic-Zimmer mit Holzbett und Bild über dem Kopfteil', 'Bad mit Dusche, Waschbecken und Margeriten-Motiv']
+        short: 'Zimmer im Gasthof, teils mit Balkon – mit Kingsize-, Twin- oder Boxspringbett.',
+        text: 'Die Classic-Zimmer liegen im Haupthaus des Gasthofs. Hier konzentrieren wir uns aufs Wesentliche: Bad oder Dusche/WC, Schreibtisch, TV und Radio. Ein Teil der Zimmer hat einen Balkon – zum Hof oder zur Straße.',
+        equip: ['Frühstück vom Buffet inbegriffen', 'Bad oder Dusche/WC', 'Kingsize-, Twin- oder Boxspringbett', 'Schreibtisch, TV und Radio', 'Teils mit Balkon zum Hof oder zur Straße', 'Nichtraucherzimmer mit Rauchmelder', 'Kostenloses WLAN im ganzen Haus', 'Kostenloser Parkplatz am Haus'],
+        alts: [
+          'Classic-Zimmer mit Holzbett, Schreibtisch und beleuchtetem Kopfteil',
+          'Classic-Zimmer unter dem Dach mit Doppelbett und rotem Sofa',
+          'Classic-Zimmer mit zwei zusammengestellten Betten und Wandbild über dem Kopfteil',
+          'Bad im Classic-Zimmer mit Dusche, Waschbecken und Margeriten-Motiv'
+        ]
       }
     },
     {
       id: 'comfort', fits: [1, 6], busy: 2,
-      imgs: ['comfort-1', 'comfort-4', 'comfort-2', 'comfort-3'],
+      imgs: ['comfort-1', 'comfort-2', 'comfort-3', 'comfort-4'],
       de: {
         name: 'Comfort-Zimmer', cap: '1 bis 6 Personen · im neuen Hoteltrakt',
-        short: 'Mindestens 30 m² im neuen Holztrakt – ruhig zum Garten, mit Fußbodenheizung.',
-        text: 'Die Comfort-Zimmer liegen im neuen Hoteltrakt aus Holz. Alle Zimmer sind mindestens 30 m² groß und besonders für Familien geeignet – mit Flachbild-TV, Zentral- und Fußbodenheizung und Blick in Park, Hof oder auf die Terrasse.',
-        equip: ['Frühstück vom Buffet inbegriffen', 'Mindestens 30 m²', 'Flachbild-TV, Fußbodenheizung', 'Kostenloses WLAN im ganzen Haus', 'Kostenloser Parkplatz am Haus'],
-        alts: ['Comfort-Zimmer mit Doppelbett und hellem Holz im neuen Hoteltrakt', 'Comfort-Zimmer mit Bett und indirektem Licht', 'Sitzecke mit Tisch, Bank und Pendelleuchte', 'Bad mit rundem Spiegel und Aufsatz-Waschbecken']
+        short: 'Mindestens 30 m² im Holztrakt – mit Balkon, Fußbodenheizung und Blick in den Park.',
+        text: 'Die Comfort-Zimmer liegen im neuen Hoteltrakt aus Holz. Alle sind mindestens 30 m² groß, haben Balkon mit Park-, Hof- oder Terrassenblick, Flachbild-TV, Sofa und Fußbodenheizung. Ein Teil der Zimmer ist behindertengerecht.',
+        equip: ['Frühstück vom Buffet inbegriffen', 'Mindestens 30 m²', 'Balkon mit Park- oder Terrassenblick', 'Flachbild-TV, Sofa und Leseleuchte', 'Fußbodenheizung und Zentralheizung', 'Kostenfreie Pflegeprodukte', 'Teilweise behindertengerecht', 'Kostenloses WLAN im ganzen Haus'],
+        alts: [
+          'Comfort-Zimmer im Holztrakt mit Doppelbett und Fensterbank',
+          'Comfort-Zimmer mit grüner Wand, Schreibtisch und Sitzbereich',
+          'Comfort-Zimmer mit Doppelbett, heller Holzwand und Wandleuchten',
+          'Bad im Hoteltrakt mit rundem Aufsatzwaschbecken und ovalem Spiegel'
+        ]
       }
     },
     {
       id: 'familie', fits: [3, 4], busy: 2,
-      imgs: ['familie-1', 'familie-2', 'familie-3'],
+      imgs: ['familie-1', 'familie-2', 'familie-3', 'familie-4'],
       de: {
         name: 'Familienzimmer', cap: '3 oder 4 Personen',
-        short: 'Mehrere 3- und 4-Bett-Zimmer – viel Platz für Familien mit Kindern.',
-        text: 'Für Familien mit Kindern gibt es mehrere 3- und 4-Bett-Zimmer. Geräumig und ruhig, mit Bad oder Dusche/WC; Babybetten stellen wir auf Wunsch dazu.',
-        equip: ['Frühstück vom Buffet inbegriffen', '3 oder 4 Betten', 'Bad oder Dusche/WC', 'Kostenloses WLAN im ganzen Haus', 'Kostenloser Parkplatz am Haus'],
-        alts: ['Familienzimmer unter dem Dach mit Doppelbett und rotem Sofa', 'Zimmer mit Sofabett und Holzboden', 'Bad mit Dusche und grünem Vorhang']
+        short: 'Mehrere 3- und 4-Bett-Zimmer – Platz für Familien mit Kindern.',
+        text: 'Für Familien mit Kindern haben wir mehrere 3- und 4-Bett-Zimmer: geräumig geschnitten, mit Schlafsofa oder Etagenbett, Bad oder Dusche/WC. Der Spielplatz im Park liegt gleich hinterm Haus.',
+        equip: ['Frühstück vom Buffet inbegriffen', '3 oder 4 Betten', 'Schlafsofa oder Etagenbett', 'Bad oder Dusche/WC', 'Spielplatz und Park am Haus', 'Kostenloses WLAN im ganzen Haus', 'Kostenloser Parkplatz am Haus'],
+        alts: [
+          'Familienzimmer unter dem Dach mit Doppelbett, Sofa und Tisch',
+          'Familienzimmer mit Doppelbett, Schlafsofa und hölzernem Kopfteil',
+          'Etagenbett in einer Holznische des Familienzimmers',
+          'Bad im Familienzimmer mit Dusche und grünem Duschvorhang'
+        ]
       }
     }
   ];
@@ -74,7 +90,7 @@
       'ok.demo': 'Das ist eine Vorschau: Es wurde nichts angefragt und nichts gesendet. So würde die Bestätigung für Ihre Gäste aussehen.',
       'ok.close': 'Schließen',
       'map.link': 'Größere Karte auf OpenStreetMap',
-      't.date': 'Datum', 't.time': 'Uhrzeit', 't.persons': 'Personen', 't.name': 'Name', 't.phone': 'Telefon',
+      't.date': 'Datum', 't.datePick': 'Tag wählen', 't.time': 'Uhrzeit', 't.persons': 'Personen', 't.name': 'Name', 't.phone': 'Telefon',
       't.msg': 'Anlass oder Wunsch (optional)',
       't.saeli': 'Für eine Feier oder Gruppe (Stüberl oder Saal gewünscht)',
       't.submit': 'Tisch anfragen', 't.note': 'Wir bestätigen Ihre Reservierung telefonisch.',

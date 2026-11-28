@@ -27,6 +27,8 @@
   var TYPO_RE = new RegExp('(^|[\\s\\u00a0(«“"])([A-Za-zÀ-ÿ]{1,2}|' + TYPO_WORDS +
     '|\\d[\\d.,–’]*)[ \\t\\n]+(?=\\S)', 'gi');
   function typo(root) {
+    /* Auf sehr schmalen Schirmen würden geschützte Leerzeichen den Flattersatz aufreißen */
+    if (window.innerWidth < 480) return;
     var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
       acceptNode: function (n) {
         var p = n.parentNode && n.parentNode.nodeName;
@@ -37,7 +39,7 @@
     var n;
     while ((n = walker.nextNode())) {
       var s = n.nodeValue, prev, pass = 0;
-      do { prev = s; s = s.replace(TYPO_RE, '$1$2 '); pass++; } while (s !== prev && pass < 3);
+      do { prev = s; s = s.replace(TYPO_RE, '$1$2\u00a0'); pass++; } while (s !== prev && pass < 3);
       if (s !== n.nodeValue) n.nodeValue = s;
     }
   }
@@ -76,11 +78,11 @@
 
   /* ---------- Zustand ---------- */
   var state = { from: null, to: null, persons: 2, prefer: null, room: null, step: 1, month: null, form: {} };
-  var table = { step: 1, saeli: false, form: {} };
+  var table = { step: 1, saeli: false, form: {}, month: null };
 
   function fitsPersons(room, n) { return n >= room.fits[0] && n <= room.fits[1]; }
-  function personsLabel(n) { return n + ' ' + (n === 1 ? t('person1') : t('personN')); }
-  function nightsLabel(n) { return n + ' ' + (n === 1 ? t('night1') : t('nightN')); }
+  function personsLabel(n) { return n + '\u00a0' + (n === 1 ? t('person1') : t('personN')); }
+  function nightsLabel(n) { return n + '\u00a0' + (n === 1 ? t('night1') : t('nightN')); }
 
   /* ---------- Bilder ---------- */
   function pic(name, w, alt, cls, eager) {
@@ -98,7 +100,7 @@
   function renderRooms() {
     $('#rooms').innerHTML = ROOMS.map(function (r) {
       var l = L(r);
-      return '<article class="room">' +
+      return '<article class="room rv">' +
         '<button class="room__img" type="button" data-room-open="' + r.id + '" aria-label="' +
         esc(t('room.details') + ': ' + l.name) + '">' + pic(r.imgs[0], 800, l.alts[0]) +
         '<span class="room__count" aria-hidden="true">' + r.imgs.length + ' ' + t('room.photo') + (r.imgs.length > 1 ? 's' : '') + '</span></button>' +
@@ -222,7 +224,17 @@
         state.persons = Math.min(Math.max(state.persons, pr.fits[0]), pr.fits[1]);
       }
     }
-    if (!state.month) state.month = new Date((state.from || TODAY).getFullYear(), (state.from || TODAY).getMonth(), 1);
+    if (!state.month) {
+      /* Nie in einem Monat starten, in dem nichts mehr wählbar ist */
+      var start = state.from || TODAY;
+      if (!state.from) {
+        for (var i = 0; i < 70; i++) {
+          var cand = addDays(TODAY, i);
+          if (!houseFull(cand)) { start = cand; break; }
+        }
+      }
+      state.month = new Date(start.getFullYear(), start.getMonth(), 1);
+    }
     renderBook();
     renderWidgets();
     openModal($('#bookModal'));
@@ -436,7 +448,7 @@
   function renderTable() {
     var body = $('#tableBody'), f = table.form;
     if (table.step === 2) {
-      var d = parseYmd(f.date);
+      var d = parseDe(f.date) || TODAY;
       body.innerHTML = '<div class="ok"><span class="ok__ico"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span>' +
         '<h3 class="ok__title">' + esc(t('tok.title').replace('{name}', f.name.split(' ')[0])) + '</h3>' +
         '<p>' + esc(t('tok.text').replace('{persons}', personsLabel(+f.persons)).replace('{date}', fmtDate(d, true)).replace('{time}', f.time)) + '</p>' +
@@ -455,10 +467,16 @@
     }
     var pers = '';
     for (var p = 1; p <= 20; p++) pers += '<option' + (+(f.persons || 2) === p ? ' selected' : '') + '>' + p + '</option>';
+    /* Kein input[type=date]: Textfeld TT.MM.JJJJ plus eigener Kalender (überall gleiche Darstellung) */
     body.innerHTML = '<form class="form form--table" id="tableForm" novalidate>' +
       '<div class="form__row">' +
-      '<div class="field"><label for="t-date">' + t('t.date') + ' *</label><input id="t-date" name="date" type="date" min="' + ymd(TODAY) +
-      '" value="' + esc(f.date || '') + '" required aria-describedby="et-date"><p class="field__err" id="et-date" hidden></p></div>' +
+      '<div class="field field--date"><label for="t-date">' + t('t.date') + ' *</label>' +
+      '<span class="dpick"><input id="t-date" name="date" type="text" inputmode="numeric" autocomplete="off" ' +
+      'placeholder="TT.MM.JJJJ" maxlength="10" value="' + esc(f.date || '') + '" required aria-describedby="et-date">' +
+      '<button type="button" class="dpick__btn" id="tCalBtn" aria-expanded="false" aria-controls="tcal" aria-label="' +
+      t('t.datePick') + '"><svg class="ico" aria-hidden="true"><use href="#i-cal"/></svg></button></span>' +
+      '<div class="dcal" id="tcal" hidden></div>' +
+      '<p class="field__err" id="et-date" hidden></p></div>' +
       '<div class="field"><label for="t-time">' + t('t.time') + '</label><select id="t-time" name="time">' + times + '</select></div>' +
       '<div class="field"><label for="t-persons">' + t('t.persons') + '</label><select id="t-persons" name="persons">' + pers + '</select></div>' +
       '</div>' +
@@ -471,10 +489,62 @@
       '<button class="btn btn--primary" type="submit">' + t('t.submit') + '</button></div></form>';
     typo(body);
   }
+  /* TT.MM.JJJJ einlesen – echte Datumsprüfung, keine Browser-Automatik */
+  function parseDe(s) {
+    var m = /^\s*(\d{1,2})\.(\d{1,2})\.(\d{4})\s*$/.exec(String(s || ''));
+    if (!m) return null;
+    var d = new Date(+m[3], +m[2] - 1, +m[1]);
+    if (d.getFullYear() !== +m[3] || d.getMonth() !== +m[2] - 1 || d.getDate() !== +m[1]) return null;
+    return d;
+  }
+  function fmtDe(d) {
+    return ('0' + d.getDate()).slice(-2) + '.' + ('0' + (d.getMonth() + 1)).slice(-2) + '.' + d.getFullYear();
+  }
+  function renderTableCal() {
+    var box = $('#tcal');
+    if (!box) return;
+    var m = table.month, y = m.getFullYear(), mo = m.getMonth();
+    var minMonth = new Date(TODAY.getFullYear(), TODAY.getMonth(), 1);
+    var maxMonth = new Date(TODAY.getFullYear(), TODAY.getMonth() + 12, 1);
+    var sel = parseDe($('#t-date') ? $('#t-date').value : '');
+    var wd = '';
+    for (var i = 0; i < 7; i++) {
+      wd += '<span>' + new Intl.DateTimeFormat('de-DE', { weekday: 'short' }).format(new Date(2024, 0, 1 + i)).slice(0, 2) + '</span>';
+    }
+    var lead = (new Date(y, mo, 1).getDay() + 6) % 7, days = new Date(y, mo + 1, 0).getDate(), cells = '';
+    for (i = 0; i < lead; i++) cells += '<span></span>';
+    for (var d = 1; d <= days; d++) {
+      var date = new Date(y, mo, d), cls = 'cal__day', dis = date < TODAY;
+      if (dis) cls += ' is-past';
+      if (sel && +date === +sel) cls += ' is-start';
+      if (+date === +TODAY) cls += ' is-today';
+      cells += '<button type="button" class="' + cls + '" data-tday="' + fmtDe(date) + '"' + (dis ? ' disabled' : '') +
+        ' aria-label="' + fmtDate(date, true) + '">' + d + '</button>';
+    }
+    box.innerHTML = '<div class="cal__head">' +
+      '<button type="button" class="cal__nav" data-tcal="-1" aria-label="' + t('cal.prev') + '"' + (m <= minMonth ? ' disabled' : '') +
+      '><svg class="ico" aria-hidden="true"><use href="#i-left"/></svg></button>' +
+      '<p class="cal__title" aria-live="polite">' + new Intl.DateTimeFormat('de-DE', { month: 'long', year: 'numeric' }).format(m) + '</p>' +
+      '<button type="button" class="cal__nav" data-tcal="1" aria-label="' + t('cal.next') + '"' + (m >= maxMonth ? ' disabled' : '') +
+      '><svg class="ico" aria-hidden="true"><use href="#i-right"/></svg></button></div>' +
+      '<div class="cal__wd" aria-hidden="true">' + wd + '</div><div class="cal__grid">' + cells + '</div>';
+  }
+  function toggleTableCal(open) {
+    var box = $('#tcal'), btn = $('#tCalBtn');
+    if (!box || !btn) return;
+    if (open) {
+      var cur = parseDe($('#t-date').value) || TODAY;
+      table.month = new Date(cur.getFullYear(), cur.getMonth(), 1);
+      renderTableCal();
+    }
+    box.hidden = !open;
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+
   function validateTable(form) {
     var c = checker(form, 't'), v = form.elements;
-    var ds = v.date.value, d = ds ? parseYmd(ds) : null;
-    var msg = !d || isNaN(+d) ? t('te.date') : d < TODAY ? t('te.past') : '';
+    var d = parseDe(v.date.value);
+    var msg = !d ? t('te.date') : d < TODAY ? t('te.past') : '';
     c.check('date', !msg, msg);
     c.check('name', v.name.value.trim().length >= 2, t('te.name'));
     c.check('phone', v.phone.value.replace(/[^\d]/g, '').length >= 6, t('te.phone'));
@@ -504,6 +574,33 @@
       Lf.marker(pos).addTo(map).bindPopup('<b>Gasthof-Hotel Höhensteiger</b><br>Westerndorfer Straße 101, Rosenheim');
     };
     document.head.appendChild(js);
+  }
+
+  /* ---------- Leichte Bewegung: Reveal beim Scrollen ----------
+     Versteckt wird nur unter html.js; ohne JS und bei prefers-reduced-motion ist alles sichtbar. */
+  function reveal() {
+    var all = $$('.rv:not(.rv--in)');
+    if (!window.IntersectionObserver) {
+      all.forEach(function (el) { el.classList.add('rv--in'); });
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        var el = e.target;
+        var g = el.parentNode && el.parentNode.closest ? el.parentNode.closest('[data-rv-group]') : null;
+        var d = 0;
+        if (g) {
+          var sibs = $$('.rv:not(.rv--in)', g);
+          var i = sibs.indexOf(el);
+          d = (i > 0 ? Math.min(i, 5) : 0) * 75;
+        }
+        el.style.setProperty('--rv-d', d + 'ms');
+        el.classList.add('rv--in');
+        io.unobserve(el);
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -4% 0px' });
+    all.forEach(function (el) { io.observe(el); });
   }
 
   /* ---------- Menü und Kopfzeile ---------- */
@@ -559,6 +656,23 @@
     if (e.target.closest('[data-back]')) {
       saveForm(); state.step = 1; renderBook(); $('#bookModal').scrollTop = 0; return;
     }
+    if (e.target.closest('#tCalBtn')) { toggleTableCal($('#tcal').hidden); return; }
+    if ((el = e.target.closest('[data-tcal]'))) {
+      table.month = new Date(table.month.getFullYear(), table.month.getMonth() + (+el.getAttribute('data-tcal')), 1);
+      renderTableCal();
+      refocusIn('#tcal', '[data-tcal="' + el.getAttribute('data-tcal') + '"]');
+      return;
+    }
+    if ((el = e.target.closest('[data-tday]'))) {
+      var inp = $('#t-date');
+      inp.value = el.getAttribute('data-tday');
+      inp.setAttribute('aria-invalid', 'false');
+      $('#et-date').hidden = true;
+      toggleTableCal(false);
+      $('#tCalBtn').focus();
+      return;
+    }
+    if ($('#tcal') && !$('#tcal').hidden && !e.target.closest('.field--date')) { toggleTableCal(false); }
     if (e.target.closest('#menuBtn')) { toggleMenu($('#menu').hidden); return; }
     if (e.target.closest('#menu a')) { toggleMenu(false); return; }
     if (e.target.closest('#mapLoad')) { loadMap(); return; }
@@ -588,6 +702,7 @@
 
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') {
+      if ($('#tcal') && !$('#tcal').hidden) { toggleTableCal(false); $('#tCalBtn').focus(); return; }
       if ($$('.modal').some(function (m) { return !m.hidden; })) closeModals();
       else if (!$('#menu').hidden) { toggleMenu(false); $('#menuBtn').focus(); }
     }
@@ -604,4 +719,5 @@
   renderWidgets();
   typo(document.body);
   onScroll();
+  reveal();
 })();
