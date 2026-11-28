@@ -60,7 +60,7 @@ picture { display: block; }
 a { color: var(--blue); text-underline-offset: 3px; }
 a:hover { color: var(--blue-dark); }
 p { margin: 0 0 1em; }
-h1, h2, h3, h4 { margin: 0; font-family: var(--serif); font-weight: 400; line-height: 1.14; color: var(--navy); letter-spacing: -.005em; text-wrap: balance; }
+h1, h2, h3, h4 { margin: 0; font-family: var(--serif); font-weight: 400; line-height: 1.14; color: var(--navy); letter-spacing: -.005em; text-wrap: balance; overflow-wrap: break-word; }
 h1 { font-size: clamp(2.15rem, 1.2rem + 4.2vw, 3.9rem); line-height: 1.06; }
 h2 { font-size: clamp(1.75rem, 1.2rem + 2.2vw, 2.7rem); }
 h3 { font-size: 1.3rem; line-height: 1.25; }
@@ -178,7 +178,7 @@ address { font-style: normal; }
 
 /* Vertrauensleiste */
 .trust { padding: 6px 0 20px; }
-.trust__list { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.trust__list { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; margin: 0; padding: 0; list-style: none; }
 .trust__list li { display: flex; flex-direction: column; gap: 2px; padding: 16px 18px; border-radius: var(--r-m); background: var(--white); border: 1px solid var(--line); }
 .trust__list strong { font-family: var(--serif); font-weight: 400; font-size: 1.9rem; line-height: 1.1; color: var(--blue); }
 .trust__list small { font-family: var(--sans); font-size: .9rem; font-weight: 600; color: var(--ink-2); }
@@ -513,3 +513,111 @@ body { padding-bottom: 64px; }
 .rev--pkg blockquote { font-size: .98rem; color: var(--ink-2); }
 .rev--pkg figcaption { border-top: 0; padding-top: 0; }
 .rev--pkg .season__price { margin: 0; padding-top: 14px; border-top: 1px solid var(--line); width: 100%; color: var(--ink-2); }
+
+/* ------------------------------------------------------------------
+   Brandlhof — Ausbau 25.11.2026: Bildbänder, Bildkacheln, Preiskarten,
+   Day Spa mit mitlaufender Bildspalte, leichte Bewegung.
+   ------------------------------------------------------------------ */
+
+/* Vollbreites Bildband als visueller Anker zwischen den Abschnitten */
+.strip { position: relative; isolation: isolate; }
+.strip img { width: 100%; height: clamp(230px, 36vw, 440px); object-fit: cover; }
+.strip__cap { position: absolute; left: 0; right: 0; bottom: 0; padding: 70px 0 24px; background: linear-gradient(to top, rgba(12, 26, 14, .9) 0%, rgba(12, 26, 14, .74) 42%, rgba(12, 26, 14, .3) 76%, rgba(12, 26, 14, 0) 100%); color: #fff; text-shadow: 0 1px 12px rgba(8, 20, 10, .5); }
+.strip__cap .eyebrow { margin-bottom: 8px; }
+.strip__cap p:last-child { margin: 0; max-width: 34em; font-size: 1.02rem; line-height: 1.45; color: #f0f5ec; }
+.strip__cap strong { display: block; margin-bottom: 4px; font-family: var(--serif); font-weight: 400; font-size: clamp(1.4rem, 1.1rem + 1.4vw, 2.05rem); line-height: 1.15; }
+@media (min-width: 1000px) { .strip__cap { padding: 90px 0 30px; } }
+
+/* Wellnesskacheln: Foto statt Icon */
+.incl--photo li { padding: 0; overflow: hidden; display: flex; flex-direction: column; }
+.incl--photo .incl__img img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.incl--photo .incl__txt { padding: 22px 22px 24px; }
+@media (min-width: 1000px) { .incl--photo li { padding: 0; } .incl--photo .incl__txt { padding: 26px 26px 28px; } }
+
+/* Preiskarten (Anwendungen, weitere Pauschalen) */
+.cards2 { display: grid; gap: 22px; margin-top: 44px; }
+.cards2 h3 { margin-bottom: 14px; }
+.ptable td.dur { font-family: var(--sans); font-size: .95rem; font-weight: 600; color: var(--ink-2); }
+.ptable--slim th, .ptable--slim td { padding: 13px 16px; }
+.ptable--slim td { font-size: 1.15rem; }
+.ptable--slim tbody th { font-weight: 600; }
+.cards2__note { grid-column: 1 / -1; margin: 0; font-size: .92rem; color: var(--ink-2); }
+@media (min-width: 800px) { .cards2 { grid-template-columns: 1fr 1fr; gap: 28px; } }
+@media (min-width: 1000px) { .cards2 { margin-top: 56px; } }
+
+/* Stuben: Frühstücksraum und Vinothek unter dem Gastgebertext */
+.stuben { display: grid; gap: 18px; margin-top: 40px; }
+.stuben figure { margin: 0; }
+.stuben img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--r-m); box-shadow: var(--shadow-s); }
+.stuben figcaption { margin-top: 10px; font-size: .94rem; color: var(--ink-2); }
+.stuben figcaption b { display: block; color: var(--navy); font-weight: 700; }
+@media (min-width: 700px) { .stuben { grid-template-columns: 1fr 1fr; gap: 26px; } }
+@media (min-width: 1000px) { .stuben { margin-top: 56px; } }
+
+/* Day Spa: links die Bilder, rechts die vier Tagespakete */
+.spa { display: grid; gap: 30px; }
+.spa__media { display: grid; gap: 16px; align-content: start; }
+.spa__media img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--r-m); box-shadow: var(--shadow-s); }
+/* Eine Preisliste, keine Kartenreihe: ein Feld mit feinen Trennlinien */
+.spa__list { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; overflow: hidden; border-radius: var(--r-m); background: var(--white); border: 1px solid var(--line); box-shadow: var(--shadow-s); }
+.spa__item { display: grid; gap: 4px 20px; padding: 22px 22px 24px; border-top: 1px solid var(--line); }
+.spa__item:first-child { border-top: 0; }
+.spa__item h3 { grid-column: 1; }
+.spa__time { grid-column: 1; margin: 0; color: var(--blue); font-size: .88rem; font-weight: 700; }
+.spa__item p:not(.spa__time) { grid-column: 1 / -1; margin: 8px 0 0; color: var(--ink-2); font-size: .98rem; }
+.spa__eur { margin: 0; font-family: var(--serif); font-size: 1.6rem; line-height: 1.1; color: var(--red); white-space: nowrap; }
+.spa__eur span { display: block; font-family: var(--sans); font-size: .8rem; font-weight: 600; color: var(--ink-2); }
+.spa__note { margin: 18px 0 0; font-size: .94rem; color: var(--ink-2); }
+@media (min-width: 560px) { .spa__item { grid-template-columns: minmax(0, 1fr) auto; } .spa__eur { grid-column: 2; grid-row: 1 / 3; align-self: center; text-align: right; } }
+@media (min-width: 1000px) { .spa { grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); gap: 56px; align-items: start; } }
+@media (min-width: 1024px) { .spa__media { position: sticky; top: 96px; } }
+
+/* Auszeichnung neben der Preistabelle */
+.award { margin: 0 0 24px; padding: 20px 22px; border-radius: var(--r-m); background: var(--white); box-shadow: var(--shadow-s); display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 16px; align-items: center; }
+.award img { width: 104px; border-radius: var(--r-s); }
+.award figcaption { font-size: .9rem; color: var(--ink-2); line-height: 1.45; }
+.award figcaption b { display: block; margin-bottom: 4px; color: var(--navy); font-size: 1rem; }
+@media (min-width: 1000px) { .award { margin-top: 42px; } .know { margin-top: 0 !important; } }
+@media (min-width: 1024px) { .prices > aside, .prices__side { position: sticky; top: 96px; } }
+
+/* Schmale Handys: Rasterspalten dürfen nicht von Tabellen aufgespreizt werden */
+.cards2 > *, .spa > *, .spa__list > *, .stuben > *, .incl > *, .seasons > *, .prices > *, .arrive > *, .hosts > * { min-width: 0; }
+@media (max-width: 479px) {
+  .ptable--slim th, .ptable--slim td { padding: 11px 9px; }
+  .ptable--slim td { font-size: 1rem; }
+  .ptable--slim thead th { font-size: .78rem; }
+  .ptable--slim td.dur { font-size: .85rem; }
+  .trust__list strong { font-size: 1.6rem; }
+  /* Handy: Band höher, sonst verdeckt die Bildunterschrift fast das ganze Foto */
+  .strip img { height: 340px; }
+  .strip__cap { padding: 80px 0 20px; }
+  .award { grid-template-columns: 84px minmax(0, 1fr); gap: 14px; padding: 16px 16px; }
+  .award img { width: 84px; }
+  .know { padding: 20px 18px; }
+  .know dl div { flex-direction: column; gap: 2px; }
+  .know dd { text-align: left; }
+}
+@media (max-width: 359px) {
+  .trust__list { grid-template-columns: minmax(0, 1fr); }
+  .award { grid-template-columns: minmax(0, 1fr); justify-items: start; }
+  .award img, .award picture { width: 120px; }
+  .mbar { gap: 8px; padding: 8px 12px calc(8px + env(safe-area-inset-bottom)); }
+  .mbar p { min-width: 0; font-size: .82rem; }
+  .mbar b { font-size: 1.1rem; }
+  .mbar .btn { padding: 8px 12px; font-size: .88rem; }
+  .ptable th, .ptable td { padding: 11px 6px; }
+  .ptable thead th { font-size: .74rem; }
+  .ptable tbody th { font-size: .9rem; }
+  .ptable td { font-size: 1.02rem; }
+  .ptable tbody th small { font-size: .68rem; }
+}
+
+/* Leichte Bewegung — nur mit JavaScript, abschaltbar */
+html.js .rv { opacity: 0; transform: translateY(14px); }
+html.js .rv--in { opacity: 1; transform: none; transition: opacity .5s ease-out, transform .5s ease-out; transition-delay: var(--rv-d, 0ms); }
+@keyframes heroZoom { from { transform: scale(1.05); } to { transform: scale(1); } }
+html.js .hero__img img { animation: heroZoom 1.6s ease-out both; }
+@media (prefers-reduced-motion: reduce) {
+  html.js .rv { opacity: 1; transform: none; }
+  html.js .hero__img img { animation: none; }
+}

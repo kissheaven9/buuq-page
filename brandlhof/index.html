@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>document.documentElement.className += ' js';</script>
   <title>Landhotel Brandlhof · Ruhiges 3-Sterne-Superior-Hotel im Bayerischen Wald</title>
   <meta name="description" content="Familiengeführtes Landhotel in Außernbrünst bei Röhrnbach: rund 30 Betten, Hallenbad und Saunaoase, regionale Küche mit Halbpension. Ab 88 € pro Person und Nacht inkl. Frühstück.">
   <!-- Beta-Vorschau unter buuq.de/brandlhof/: nicht indexieren. Beim Umzug auf landhotel-brandlhof.de canonical/OG/hreflang umstellen -->
@@ -34,7 +35,7 @@
   <link rel="preload" href="assets/fonts/YoungSerif-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/Figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" as="image" type="image/webp" imagesrcset="assets/img/hero-800.webp 800w, assets/img/hero-1280.webp 1280w" imagesizes="(min-width: 1000px) 46vw, 100vw">
-  <link rel="stylesheet" href="assets/css/styles.css?v=1">
+  <link rel="stylesheet" href="assets/css/styles.css?v=2">
 
   <script type="application/ld+json">
   {
@@ -172,11 +173,11 @@
   <!-- Vertrauensleiste -->
   <section class="trust" aria-label="Fakten zum Haus" data-i18n-aria="trust.aria">
     <div class="wrap">
-      <ul class="trust__list">
-        <li><strong>3 <small data-i18n="trust.1s">Sterne</small></strong><span data-i18n="trust.1">Superior · Deutsche Hotelklassifizierung</span></li>
-        <li><strong>411 <small data-i18n="trust.2s">Punkte</small></strong><span data-i18n="trust.2">bei der Klassifizierung im Mai 2024</span></li>
-        <li><strong>30 <small data-i18n="trust.3s">Betten</small></strong><span data-i18n="trust.3">klein, fein und familiengeführt</span></li>
-        <li><strong>29 <small>°C</small></strong><span data-i18n="trust.4">beheiztes Hallenbad · täglich 7–21 Uhr</span></li>
+      <ul class="trust__list" data-rv-group>
+        <li class="rv"><strong>3 <small data-i18n="trust.1s">Sterne</small></strong><span data-i18n="trust.1">Superior · Deutsche Hotelklassifizierung</span></li>
+        <li class="rv"><strong>411 <small data-i18n="trust.2s">Punkte</small></strong><span data-i18n="trust.2">bei der Klassifizierung im Mai 2024</span></li>
+        <li class="rv"><strong>30 <small data-i18n="trust.3s">Betten</small></strong><span data-i18n="trust.3">klein, fein und familiengeführt</span></li>
+        <li class="rv"><strong>29 <small>°C</small></strong><span data-i18n="trust.4">beheiztes Hallenbad · täglich 7–21 Uhr</span></li>
       </ul>
       <p class="trust__date" data-i18n="trust.date">Stand: 25. November 2026 · Quelle: landhotel-brandlhof.de</p>
     </div>
@@ -185,7 +186,7 @@
   <!-- Zimmer -->
   <section class="sec" id="zimmer">
     <div class="wrap">
-      <header class="sec__head">
+      <header class="sec__head rv">
         <p class="eyebrow" data-i18n="apts.pre">Zimmer &amp; Preise</p>
         <h2 data-i18n="apts.title">Fünf Zimmerarten – alle mit vollen 30&nbsp;m²</h2>
         <p class="sec__lead" data-i18n="apts.lead">Alle Zimmer sind mit hellen, hochwertigen Möbeln eingerichtet: Doppelbett (1,80&nbsp;×&nbsp;2,00&nbsp;m), Sitzgelegenheit, TV, WLAN, Safe und kleiner Kühlschrank. Das geräumige Bad hat Dusche, WC, Föhn und Kosmetikspiegel – Leihbademäntel sind inklusive.</p>
@@ -194,10 +195,24 @@
     </div>
   </section>
 
+  <!-- Bildband: Haus und Garten -->
+  <section class="strip" aria-label="Garten des Landhotels" data-i18n-aria="strip1.aria">
+    <picture>
+      <source type="image/webp" srcset="assets/img/strip-haus-1000.webp 1000w, assets/img/strip-haus-1600.webp 1600w" sizes="100vw">
+      <img src="assets/img/strip-haus-1600.jpg" srcset="assets/img/strip-haus-1000.jpg 1000w, assets/img/strip-haus-1600.jpg 1600w" sizes="100vw" width="1600" height="600" loading="lazy" alt="Liegewiese des Landhotels mit großem Kastanienbaum, Liegestühlen und Hecke" data-i18n-alt="strip1.alt">
+    </picture>
+    <div class="strip__cap">
+      <div class="wrap">
+        <p class="eyebrow eyebrow--light" data-i18n="strip1.pre">Außernbrünst 2</p>
+        <p><strong data-i18n="strip1.t">Garten, Liegewiese, Biergarten</strong><span data-i18n="strip1.txt">Mitten im Ort, hinter dem Haus: Wiese, Liegestühle und der große Kastanienbaum, unter dem im Sommer der Biergarten steht.</span></p>
+      </div>
+    </div>
+  </section>
+
   <!-- Gastgeber -->
   <section class="sec sec--tint" id="gastgeber">
     <div class="wrap hosts">
-      <div class="hosts__media">
+      <div class="hosts__media rv">
         <picture class="hosts__a">
           <source type="image/webp" srcset="assets/img/familie-800.webp">
           <img src="assets/img/familie-800.jpg" width="800" height="1000" loading="lazy" alt="Die Familie Dirndorfer vor winterlichen Bäumen" data-i18n-alt="hosts.alt1">
@@ -207,17 +222,35 @@
           <img src="assets/img/biergarten-800.jpg" width="800" height="535" loading="lazy" alt="Gäste am Tisch im Biergarten unter dem Kastanienbaum" data-i18n-alt="hosts.alt2">
         </picture>
       </div>
-      <div class="hosts__text">
+      <div class="hosts__text rv">
         <p class="eyebrow" data-i18n="hosts.pre">Ihre Gastgeber</p>
         <h2 data-i18n="hosts.title">Bei Familie Dirndorfer</h2>
         <p data-i18n="hosts.p1">Als familiengeführtes Haus mit rund 30 Betten steht der Brandlhof für das, was viele Gäste heute suchen: ein Hotel fernab von Hektik und Massentourismus – klein und fein geführt, mit viel Liebe zum Detail.</p>
         <p data-i18n="hosts.p2">Morgens erwartet Sie von 8 bis 10 Uhr ein reichhaltiges Frühstücksbuffet. Bei Halbpension verwöhnt Sie die Küche ab 18 Uhr mit Vorsuppe, Salat, zwei Hauptgerichten zur Wahl und einem Nachtisch – die Zutaten kommen von Bauern der näheren Umgebung.</p>
         <p data-i18n="hosts.p3">Laue Sommernächte verbringt man im urbayerischen Biergarten unter dem großen Kastanienbaum – und den Tag lässt man in der romantischen Vinothek bei einem guten Glas Wein ausklingen.</p>
         <ul class="ticks">
-          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="hosts.l1">Gemütliche Gaststube mit regionaler Küche</span></li>
-          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="hosts.l2">Biergarten unter dem Kastanienbaum</span></li>
-          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="hosts.l3">Romantische Vinothek</span></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="hosts.l1">Frühstücksbuffet 8–10 Uhr, Halbpension ab 18 Uhr</span></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="hosts.l2">Zwei Hauptgerichte zur Wahl, Zutaten von Bauern der Umgebung</span></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="hosts.l3">Biergarten unter dem Kastanienbaum, Vinothek für den Abend</span></li>
         </ul>
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="stuben" data-rv-group>
+        <figure class="rv">
+          <picture>
+            <source type="image/webp" srcset="assets/img/stube-800.webp 800w, assets/img/stube-1280.webp 1280w" sizes="(min-width: 700px) 46vw, 100vw">
+            <img src="assets/img/stube-800.jpg" srcset="assets/img/stube-800.jpg 800w, assets/img/stube-1280.jpg 1280w" sizes="(min-width: 700px) 46vw, 100vw" width="800" height="600" loading="lazy" alt="Helle Gaststube mit Holzdecke, weiß gedeckten Tischen und karierten Polstern" data-i18n-alt="stuben.alt1">
+          </picture>
+          <figcaption><b data-i18n="stuben.t1">Frühstücksraum und Stuben</b><span data-i18n="stuben.c1">Buffet von 8 bis 10 Uhr, abends Vorsuppe, Salat, zwei Hauptgerichte zur Wahl und Nachtisch.</span></figcaption>
+        </figure>
+        <figure class="rv">
+          <picture>
+            <source type="image/webp" srcset="assets/img/vinothek-800.webp 800w, assets/img/vinothek-1280.webp 1280w" sizes="(min-width: 700px) 46vw, 100vw">
+            <img src="assets/img/vinothek-800.jpg" srcset="assets/img/vinothek-800.jpg 800w, assets/img/vinothek-1280.jpg 1280w" sizes="(min-width: 700px) 46vw, 100vw" width="800" height="600" loading="lazy" alt="Gedeckter Tisch im Gewölbe der Vinothek mit Weinregal" data-i18n-alt="stuben.alt2">
+          </picture>
+          <figcaption><b data-i18n="stuben.t2">Die Vinothek</b><span data-i18n="stuben.c2">Der Platz für den Ausklang: ein Glas Wein im Gewölbe, nach einem Tag im Wald oder im Hallenbad.</span></figcaption>
+        </figure>
       </div>
     </div>
   </section>
@@ -225,60 +258,122 @@
   <!-- Wellness -->
   <section class="sec" id="wellness">
     <div class="wrap">
-      <header class="sec__head">
+      <header class="sec__head rv">
         <p class="eyebrow" data-i18n="wel.pre">Wellness &amp; Beauty</p>
         <h2 data-i18n="wel.title">Ihre kleine, feine Wellnessoase</h2>
         <p class="sec__lead" data-i18n="wel.lead">Keine überlaufenen Spa-Bereiche, sondern entspannte Ruhe und persönliche Betreuung – die Wellnessoase des Brandlhofs bietet alles, was es für eine erholsame Auszeit braucht.</p>
       </header>
       <p class="arrive__addr wellnews"><svg class="ico" aria-hidden="true"><use href="#i-swim"/></svg><span data-i18n="wel.news">Frischer Glanz ab Weihnachten 2026: Das Hallenbad wird derzeit erneuert – die Familie Dirndorfer freut sich darauf, Sie mit neuen Wohlfühlmomenten zu überraschen.</span></p>
-      <ul class="incl">
-        <li>
-          <span class="incl__ico"><svg class="ico" aria-hidden="true"><use href="#i-swim"/></svg></span>
-          <h3 data-i18n="wel.1t">Beheiztes Hallenbad</h3>
-          <p data-i18n="wel.1">29&nbsp;°C warmes Wasser, Gegenstromanlage und Massagedüsen; mit 4,5&nbsp;×&nbsp;9&nbsp;m auch für sportliche Schwimmer geeignet. Täglich von 7 bis 21 Uhr.</p>
+      <ul class="incl incl--photo" data-rv-group>
+        <li class="rv">
+          <picture class="incl__img">
+            <source type="image/webp" srcset="assets/img/spa-bad-800.webp 800w, assets/img/spa-bad-1280.webp 1280w" sizes="(min-width: 1000px) 30vw, (min-width: 640px) 46vw, 100vw">
+            <img src="assets/img/spa-bad-800.jpg" srcset="assets/img/spa-bad-800.jpg 800w, assets/img/spa-bad-1280.jpg 1280w" sizes="(min-width: 1000px) 30vw, (min-width: 640px) 46vw, 100vw" width="800" height="600" loading="lazy" alt="Beheiztes Hallenbad mit Liegestühlen und Fensterfront" data-i18n-alt="wel.alt1">
+          </picture>
+          <div class="incl__txt">
+            <h3 data-i18n="wel.1t">Beheiztes Hallenbad</h3>
+            <p data-i18n="wel.1">29&nbsp;°C, 4,5&nbsp;×&nbsp;9&nbsp;m, Gegenstromanlage, Massagedüsen und Nackenschwall – lang genug für ein paar ernsthafte Bahnen. Täglich 7–21 Uhr.</p>
+          </div>
         </li>
-        <li>
-          <span class="incl__ico"><svg class="ico" aria-hidden="true"><use href="#i-sun"/></svg></span>
-          <h3 data-i18n="wel.2t">Sauna &amp; Dampfbad</h3>
-          <p data-i18n="wel.2">Finnische Sauna mit bis zu 90&nbsp;°C und Außenfenster, Aroma-Dampfbad mit sanften 50&nbsp;°C. Täglich von 12:30 bis 18 Uhr geöffnet.</p>
+        <li class="rv">
+          <picture class="incl__img">
+            <source type="image/webp" srcset="assets/img/spa-sauna-800.webp 800w, assets/img/spa-sauna-1280.webp 1280w" sizes="(min-width: 1000px) 30vw, (min-width: 640px) 46vw, 100vw">
+            <img src="assets/img/spa-sauna-800.jpg" srcset="assets/img/spa-sauna-800.jpg 800w, assets/img/spa-sauna-1280.jpg 1280w" sizes="(min-width: 1000px) 30vw, (min-width: 640px) 46vw, 100vw" width="800" height="600" loading="lazy" alt="Finnische Sauna mit Holzbänken, Saunaofen und Fenster" data-i18n-alt="wel.alt2">
+          </picture>
+          <div class="incl__txt">
+            <h3 data-i18n="wel.2t">Sauna &amp; Dampfbad</h3>
+            <p data-i18n="wel.2">Finnische Sauna bis 90&nbsp;°C mit Fenster ins Grüne, Aroma-Dampfbad mit sanften 50&nbsp;°C. Täglich 12:30–18 Uhr.</p>
+          </div>
         </li>
-        <li>
-          <span class="incl__ico"><svg class="ico" aria-hidden="true"><use href="#i-leaf"/></svg></span>
-          <h3 data-i18n="wel.3t">Massagen</h3>
-          <p data-i18n="wel.3">Von der Aromamassage über Hot Stone bis Shiatsu, ab 42&nbsp;€. Am besten gleich bei der Zimmerreservierung mitbuchen.</p>
+        <li class="rv">
+          <picture class="incl__img">
+            <source type="image/webp" srcset="assets/img/spa-massage-800.webp 800w, assets/img/spa-massage-1280.webp 1280w" sizes="(min-width: 1000px) 30vw, (min-width: 640px) 46vw, 100vw">
+            <img src="assets/img/spa-massage-800.jpg" srcset="assets/img/spa-massage-800.jpg 800w, assets/img/spa-massage-1280.jpg 1280w" sizes="(min-width: 1000px) 30vw, (min-width: 640px) 46vw, 100vw" width="800" height="600" loading="lazy" alt="Rückenmassage im Behandlungsraum des Hotels" data-i18n-alt="wel.alt3">
+          </picture>
+          <div class="incl__txt">
+            <h3 data-i18n="wel.3t">Massagen</h3>
+            <p data-i18n="wel.3">Über 20 Anwendungen im Haus: von der Breuß-Massage (25&nbsp;Min., 42&nbsp;€) bis Hot Stone am ganzen Körper (60&nbsp;Min., 95&nbsp;€).</p>
+          </div>
         </li>
-        <li>
-          <span class="incl__ico"><svg class="ico" aria-hidden="true"><use href="#i-flower"/></svg></span>
-          <h3 data-i18n="wel.4t">Beautyanwendungen</h3>
-          <p data-i18n="wel.4">Gesichtsbehandlungen „classic“ (75&nbsp;€) und „deluxe“ (95&nbsp;€) mit individuell auf Ihren Hauttyp abgestimmten Produkten, dazu Extras nach Wunsch.</p>
+        <li class="rv">
+          <picture class="incl__img">
+            <source type="image/webp" srcset="assets/img/spa-beauty-800.webp 800w, assets/img/spa-beauty-1280.webp 1280w" sizes="(min-width: 1000px) 30vw, (min-width: 640px) 46vw, 100vw">
+            <img src="assets/img/spa-beauty-800.jpg" srcset="assets/img/spa-beauty-800.jpg 800w, assets/img/spa-beauty-1280.jpg 1280w" sizes="(min-width: 1000px) 30vw, (min-width: 640px) 46vw, 100vw" width="800" height="600" loading="lazy" alt="Kosmetikerin bei einer Gesichtsbehandlung" data-i18n-alt="wel.alt4">
+          </picture>
+          <div class="incl__txt">
+            <h3 data-i18n="wel.4t">Kosmetik</h3>
+            <p data-i18n="wel.4">Gesichtsbehandlung „classic“ (50&nbsp;Min., 75&nbsp;€) und „deluxe“ (75&nbsp;Min., 95&nbsp;€) mit Produkten nach Hauttyp, Extras auf Wunsch.</p>
+          </div>
         </li>
-        <li>
-          <span class="incl__ico"><svg class="ico" aria-hidden="true"><use href="#i-snow"/></svg></span>
-          <h3 data-i18n="wel.5t">Ruhebereich</h3>
-          <p data-i18n="wel.5">Entspannungsliegen mit angenehmer Hintergrundmusik, Regen- und Schwalldusche, Trinkwasserbrunnen, Saft und Nussmix.</p>
+        <li class="rv">
+          <picture class="incl__img">
+            <source type="image/webp" srcset="assets/img/spa-ruhe-800.webp 800w, assets/img/spa-ruhe-1280.webp 1280w" sizes="(min-width: 1000px) 30vw, (min-width: 640px) 46vw, 100vw">
+            <img src="assets/img/spa-ruhe-800.jpg" srcset="assets/img/spa-ruhe-800.jpg 800w, assets/img/spa-ruhe-1280.jpg 1280w" sizes="(min-width: 1000px) 30vw, (min-width: 640px) 46vw, 100vw" width="800" height="600" loading="lazy" alt="Ruhebereich mit Entspannungsliegen vor einer Natursteinwand" data-i18n-alt="wel.alt5">
+          </picture>
+          <div class="incl__txt">
+            <h3 data-i18n="wel.5t">Ruhebereich</h3>
+            <p data-i18n="wel.5">Entspannungsliegen, leise Musik, Regen- und Schwalldusche – und Platz, weil das Haus nur rund 30 Betten hat.</p>
+          </div>
         </li>
-        <li>
-          <span class="incl__ico"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span>
-          <h3 data-i18n="wel.6t">Leihbademantel inklusive</h3>
-          <p data-i18n="wel.6">Kuschelige Leihbademäntel stehen für alle Hausgäste bereit – die Tasche für Bad und Sauna ist schnell gepackt.</p>
+        <li class="rv">
+          <picture class="incl__img">
+            <source type="image/webp" srcset="assets/img/spa-wasser-800.webp 800w, assets/img/spa-wasser-1280.webp 1280w" sizes="(min-width: 1000px) 30vw, (min-width: 640px) 46vw, 100vw">
+            <img src="assets/img/spa-wasser-800.jpg" srcset="assets/img/spa-wasser-800.jpg 800w, assets/img/spa-wasser-1280.jpg 1280w" sizes="(min-width: 1000px) 30vw, (min-width: 640px) 46vw, 100vw" width="800" height="600" loading="lazy" alt="Trinkwasserbrunnen und Karaffen mit Saft im Saunabereich" data-i18n-alt="wel.alt6">
+          </picture>
+          <div class="incl__txt">
+            <h3 data-i18n="wel.6t">Wasser, Saft, Nussmix</h3>
+            <p data-i18n="wel.6">Trinkwasserbrunnen, Saft und Nussmix im Saunabereich. Leihbademantel, Saunatuch und Tasche gehören für Hausgäste dazu.</p>
+          </div>
         </li>
       </ul>
+
+      <div class="cards2" data-rv-group>
+        <div class="rv">
+          <h3 data-i18n="anw.1t">Massagen – eine Auswahl</h3>
+          <div class="ptable-wrap">
+            <table class="ptable ptable--slim">
+              <thead><tr><th scope="col" data-i18n="anw.th0">Anwendung</th><th scope="col" data-i18n="anw.th1">Dauer</th><th scope="col" data-i18n="anw.th2">Preis</th></tr></thead>
+              <tbody>
+                <tr><th scope="row" data-i18n="anw.a1">Breuß-Massage für den Rücken</th><td class="dur">25&nbsp;Min.</td><td>42&nbsp;€</td></tr>
+                <tr><th scope="row" data-i18n="anw.a2">Schulter-Nacken-Massage</th><td class="dur">35&nbsp;Min.</td><td>49&nbsp;€</td></tr>
+                <tr><th scope="row" data-i18n="anw.a3">Aroma-Chakren-Massage</th><td class="dur">50&nbsp;Min.</td><td>79&nbsp;€</td></tr>
+                <tr><th scope="row" data-i18n="anw.a4">Hot Stone, ganzer Körper</th><td class="dur">60&nbsp;Min.</td><td>95&nbsp;€</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="rv">
+          <h3 data-i18n="anw.2t">Kosmetik, Hände und Füße</h3>
+          <div class="ptable-wrap">
+            <table class="ptable ptable--slim">
+              <thead><tr><th scope="col" data-i18n="anw.th0">Anwendung</th><th scope="col" data-i18n="anw.th1">Dauer</th><th scope="col" data-i18n="anw.th2">Preis</th></tr></thead>
+              <tbody>
+                <tr><th scope="row" data-i18n="anw.b1">Gesichtsbehandlung „classic“</th><td class="dur">50&nbsp;Min.</td><td>75&nbsp;€</td></tr>
+                <tr><th scope="row" data-i18n="anw.b2">Gesichtsbehandlung „deluxe“</th><td class="dur">75&nbsp;Min.</td><td>95&nbsp;€</td></tr>
+                <tr><th scope="row" data-i18n="anw.b3">KASH-Fußmassage mit Bronzeschalen</th><td class="dur">35&nbsp;Min.</td><td>48&nbsp;€</td></tr>
+                <tr><th scope="row" data-i18n="anw.b4">Pediküre oder Maniküre</th><td class="dur">45&nbsp;Min.</td><td>45&nbsp;€</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <p class="cards2__note rv" data-i18n="anw.note">Auswahl aus über 20 Anwendungen des Hauses. Jede Behandlungszeit enthält fünf Minuten Ruhezeit; bitte buchen Sie Ihre Anwendungen gleich bei der Zimmerreservierung mit.</p>
+      </div>
     </div>
   </section>
 
   <!-- Pauschalen -->
   <section class="sec sec--tint" id="angebote">
     <div class="wrap">
-      <header class="sec__head">
+      <header class="sec__head rv">
         <p class="eyebrow" data-i18n="off.pre">Pauschalen</p>
-        <h2 data-i18n="off.title">Zwei Angebote zum Ankommen</h2>
-        <p class="sec__lead" data-i18n="off.lead">Übernachtung, Genuss und Wellness in einem Paket – gültig vom 1. November 2026 bis 1. November 2027.</p>
+        <h2 data-i18n="off.title">Sechs Pauschalen zum Ankommen</h2>
+        <p class="sec__lead" data-i18n="off.lead">Übernachtung, Drei-Gang-Menü und Wellness in einem Preis – gültig vom 1. November 2026 bis 1. November 2027. Alle Pauschalen enthalten Frühstücksbüffet, Begrüßungssekt, Leihbademantel sowie Hallenbad und Saunaoase.</p>
       </header>
-      <div class="seasons">
-        <article class="season">
+      <div class="seasons" data-rv-group>
+        <article class="season rv">
           <picture>
-            <source type="image/webp" srcset="assets/img/angebot-wellness-800.webp">
-            <img src="assets/img/angebot-wellness-800.jpg" width="800" height="534" loading="lazy" alt="Ruheraum mit Entspannungsliegen und Natursteinwand" data-i18n-alt="off.alt1">
+            <source type="image/webp" srcset="assets/img/angebot-ankommen-800.webp 800w, assets/img/angebot-ankommen-1200.webp 1200w" sizes="(min-width: 800px) 46vw, 100vw">
+            <img src="assets/img/angebot-ankommen-800.jpg" srcset="assets/img/angebot-ankommen-800.jpg 800w, assets/img/angebot-ankommen-1200.jpg 1200w" sizes="(min-width: 800px) 46vw, 100vw" width="800" height="500" loading="lazy" alt="Frisch bezogenes Bett mit weißen Kissen und Blumenstrauß" data-i18n-alt="off.alt1">
           </picture>
           <div class="season__body">
             <p class="season__tag"><svg class="ico" aria-hidden="true"><use href="#i-cal"/></svg><span data-i18n="off.1tag">3 Tage · ab 429&nbsp;€ pro Person</span></p>
@@ -287,7 +382,7 @@
             <p class="season__price" data-i18n="off.1p">im Doppelzimmer <b>429&nbsp;€</b> pro Person</p>
           </div>
         </article>
-        <article class="season">
+        <article class="season rv">
           <picture>
             <source type="image/webp" srcset="assets/img/angebot-menue-800.webp 800w, assets/img/angebot-menue-1280.webp 1280w" sizes="(min-width: 800px) 46vw, 100vw">
             <img src="assets/img/angebot-menue-800.jpg" srcset="assets/img/angebot-menue-800.jpg 800w, assets/img/angebot-menue-1280.jpg 1280w" sizes="(min-width: 800px) 46vw, 100vw" width="800" height="600" loading="lazy" alt="Regionales Gericht, schön angerichtet auf weißem Teller" data-i18n-alt="off.alt2">
@@ -300,38 +395,102 @@
           </div>
         </article>
       </div>
+
+      <div class="cards2" data-rv-group>
+        <div class="rv">
+          <h3 data-i18n="off.more">Vier weitere Pauschalen</h3>
+          <div class="ptable-wrap">
+            <table class="ptable ptable--slim">
+              <thead><tr><th scope="col" data-i18n="off.th0">Pauschale</th><th scope="col" data-i18n="off.th1">Nächte</th><th scope="col" data-i18n="off.th2">ab, pro Person</th></tr></thead>
+              <tbody>
+                <tr><th scope="row" data-i18n="off.m1">4 Tage Ausspannen</th><td class="dur">4</td><td>499&nbsp;€</td></tr>
+                <tr><th scope="row" data-i18n="off.m2">Wandern im Bayerischen Wald</th><td class="dur">5</td><td>584&nbsp;€</td></tr>
+                <tr><th scope="row" data-i18n="off.m3">Wohlfühlerlebnis</th><td class="dur">6</td><td>781&nbsp;€</td></tr>
+                <tr><th scope="row" data-i18n="off.m4">Bayerischer Wald Woche</th><td class="dur">7</td><td>873&nbsp;€</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="rv">
+          <h3 data-i18n="off.incl">Was in jeder Pauschale steckt</h3>
+          <ul class="ticks">
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="off.i1">Übernachtung mit Frühstücksbüffet und Drei-Gang-Abendmenü</span></li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="off.i2">Begrüßungssekt und Kaffee mit Kuchen</span></li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="off.i3">Mindestens eine Anwendung aus der Wellnessoase</span></li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="off.i4">Leihbademantel, Hallenbad und Saunaoase</span></li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="off.i5">Die „Bayerischer Wald Woche“ enthält ein Ticket für den Baumwipfelpfad</span></li>
+          </ul>
+        </div>
+        <p class="cards2__note rv" data-i18n="off.note">Alle Preise pro Person im Doppelzimmer. Im Balkon- oder Terrassenzimmer kommen 15–35&nbsp;€ dazu, im Appartement 36–84&nbsp;€. Die Kurtaxe von 1,50&nbsp;€ pro Person und Tag wird vor Ort berechnet.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bildband: Bayerischer Wald -->
+  <section class="strip" aria-label="Bayerischer Wald" data-i18n-aria="strip2.aria">
+    <picture>
+      <source type="image/webp" srcset="assets/img/strip-wald-1000.webp 1000w, assets/img/strip-wald-1600.webp 1600w" sizes="100vw">
+      <img src="assets/img/strip-wald-1600.jpg" srcset="assets/img/strip-wald-1000.jpg 1000w, assets/img/strip-wald-1600.jpg 1600w" sizes="100vw" width="1600" height="600" loading="lazy" alt="Gegenlicht im Nadelwald des Bayerischen Waldes, Schwarzweiß" data-i18n-alt="strip2.alt">
+    </picture>
+    <div class="strip__cap">
+      <div class="wrap">
+        <p class="eyebrow eyebrow--light" data-i18n="strip2.pre">Vor der Haustür</p>
+        <p><strong data-i18n="strip2.t">24&nbsp;000 Hektar Wald</strong><span data-i18n="strip2.txt">Der Nationalpark Bayerischer Wald ist Deutschlands älteste Nationalparkregion. Wander- und Radwege beginnen direkt am Haus.</span></p>
+      </div>
     </div>
   </section>
 
   <!-- Bayerischer Wald -->
   <section class="sec" id="umgebung">
     <div class="wrap">
-      <header class="sec__head">
-        <p class="eyebrow" data-i18n="area.pre">Vor der Haustür</p>
+      <header class="sec__head rv">
+        <p class="eyebrow" data-i18n="area.pre">Ausflüge</p>
         <h2 data-i18n="area.title">Nationalpark, Baumwipfel und die Dreiflüssestadt</h2>
-        <p class="sec__lead" data-i18n="area.lead">Der Bayerische Wald ist Deutschlands älteste Nationalparkregion – und Passau mit Dom und Donau liegt nah genug für einen Tagesausflug.</p>
+        <p class="sec__lead" data-i18n="area.lead">Wander- und Radwege beginnen am Haus. Zwei E-Mountainbikes stehen für Gäste bereit (18&nbsp;€ pro Tag, 4&nbsp;€ pro Stunde); eigene Räder kommen in die Radlscheune mit Ladevorrichtung.</p>
       </header>
-      <div class="seasons">
-        <article class="season">
+      <div class="seasons" data-rv-group>
+        <article class="season rv">
           <picture>
-            <source type="image/webp" srcset="assets/img/wald-800.webp">
-            <img src="assets/img/wald-800.jpg" width="800" height="531" loading="lazy" alt="Hölzerner Turm des Baumwipfelpfads zwischen grünen Bäumen" data-i18n-alt="area.alt1">
+            <source type="image/webp" srcset="assets/img/ausflug-baumwipfel-800.webp 800w, assets/img/ausflug-baumwipfel-1200.webp 1200w" sizes="(min-width: 800px) 46vw, 100vw">
+            <img src="assets/img/ausflug-baumwipfel-800.jpg" srcset="assets/img/ausflug-baumwipfel-800.jpg 800w, assets/img/ausflug-baumwipfel-1200.jpg 1200w" sizes="(min-width: 800px) 46vw, 100vw" width="800" height="500" loading="lazy" alt="Hölzerner Turm des Baumwipfelpfads Neuschönau zwischen Bäumen" data-i18n-alt="area.alt1">
           </picture>
           <div class="season__body">
-            <p class="season__tag"><svg class="ico" aria-hidden="true"><use href="#i-leaf"/></svg><span data-i18n="area.1tag">Natur &amp; Wandern</span></p>
-            <h3 data-i18n="area.1t">Nationalpark Bayerischer Wald</h3>
-            <p data-i18n="area.1">Ursprüngliche Natur rund um Röhrnbach: Wander- und Radwege beginnen am Hotel; der Baumwipfelpfad in Neuschönau, der Dreisessel und die Saußbachklamm sind beliebte Ausflugsziele.</p>
+            <p class="season__tag"><svg class="ico" aria-hidden="true"><use href="#i-leaf"/></svg><span data-i18n="area.1tag">Nationalpark</span></p>
+            <h3 data-i18n="area.1t">Baumwipfelpfad Neuschönau</h3>
+            <p data-i18n="area.1">Mit 1300&nbsp;Metern der längste Baumwipfelpfad der Welt: in 8 bis 25&nbsp;Metern Höhe durch Buchen, Tannen und Fichten, am Ende der 44&nbsp;Meter hohe Baumturm. Der Nationalpark selbst umfasst rund 24&nbsp;000 Hektar.</p>
           </div>
         </article>
-        <article class="season">
+        <article class="season rv">
           <picture>
-            <source type="image/webp" srcset="assets/img/passau-800.webp">
-            <img src="assets/img/passau-800.jpg" width="800" height="524" loading="lazy" alt="Blick über die Passauer Altstadt mit Dom und Donau" data-i18n-alt="area.alt2">
+            <source type="image/webp" srcset="assets/img/ausflug-klamm-800.webp 800w, assets/img/ausflug-klamm-1200.webp 1200w" sizes="(min-width: 800px) 46vw, 100vw">
+            <img src="assets/img/ausflug-klamm-800.jpg" srcset="assets/img/ausflug-klamm-800.jpg 800w, assets/img/ausflug-klamm-1200.jpg 1200w" sizes="(min-width: 800px) 46vw, 100vw" width="800" height="500" loading="lazy" alt="Wildbach zwischen moosbewachsenen Granitblöcken in der Saußbachklamm" data-i18n-alt="area.alt2">
           </picture>
           <div class="season__body">
-            <p class="season__tag"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg><span data-i18n="area.2tag">Städte &amp; Kultur</span></p>
-            <h3 data-i18n="area.2t">Passau und die Donau</h3>
-            <p data-i18n="area.2">Die Dreiflüssestadt mit Dom, Altstadt und Donauschifffahrt ist ein klassischer Tagesausflug – ebenso Schärding und das Museumsdorf Bayerischer Wald.</p>
+            <p class="season__tag"><svg class="ico" aria-hidden="true"><use href="#i-tanne"/></svg><span data-i18n="area.2tag">Wandern</span></p>
+            <h3 data-i18n="area.2t">Saußbachklamm und Dreisessel</h3>
+            <p data-i18n="area.2">Vom Haus führt ein 8&nbsp;Kilometer langer Weg auf den Spuren Adalbert Stifters zum Einstieg in die Klamm. Der Dreisessel (1330&nbsp;m) zeigt an seinem Südhang ein steinernes Meer aus Granit.</p>
+          </div>
+        </article>
+        <article class="season rv">
+          <picture>
+            <source type="image/webp" srcset="assets/img/ausflug-rad-800.webp 800w, assets/img/ausflug-rad-1200.webp 1200w" sizes="(min-width: 800px) 46vw, 100vw">
+            <img src="assets/img/ausflug-rad-800.jpg" srcset="assets/img/ausflug-rad-800.jpg 800w, assets/img/ausflug-rad-1200.jpg 1200w" sizes="(min-width: 800px) 46vw, 100vw" width="800" height="500" loading="lazy" alt="Altes Bayerwaldhaus mit Holzzaun im Freilichtmuseum, Schwarzweiß" data-i18n-alt="area.alt3">
+          </picture>
+          <div class="season__body">
+            <p class="season__tag"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg><span data-i18n="area.3tag">Museumsdörfer</span></p>
+            <h3 data-i18n="area.3t">Tittling, Finsterau, Pullman City</h3>
+            <p data-i18n="area.3">Das Museumsdorf Bayerischer Wald in Tittling zeigt über 100 Gebäude aus den Jahren 1580 bis 1850, das Freilichtmuseum Finsterau ein ganzes Dorf mit Schmiede und Straßenwirtshaus. Für Kinder und Westernfans: Pullman City.</p>
+          </div>
+        </article>
+        <article class="season rv">
+          <picture>
+            <source type="image/webp" srcset="assets/img/ausflug-passau-800.webp 800w, assets/img/ausflug-passau-1200.webp 1200w" sizes="(min-width: 800px) 46vw, 100vw">
+            <img src="assets/img/ausflug-passau-800.jpg" srcset="assets/img/ausflug-passau-800.jpg 800w, assets/img/ausflug-passau-1200.jpg 1200w" sizes="(min-width: 800px) 46vw, 100vw" width="800" height="500" loading="lazy" alt="Blick über die Passauer Altstadt mit Dom und der Donau" data-i18n-alt="area.alt4">
+          </picture>
+          <div class="season__body">
+            <p class="season__tag"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg><span data-i18n="area.4tag">Städte</span></p>
+            <h3 data-i18n="area.4t">Passau und Schärding</h3>
+            <p data-i18n="area.4">In der Dreiflüssestadt steht im Stephansdom die größte katholische Kirchenorgel der Welt: 17&nbsp;974 Pfeifen, 233 Register. Gleich hinter der Grenze liegt Schärding mit der barocken Silberzeile.</p>
           </div>
         </article>
       </div>
@@ -341,30 +500,51 @@
   <!-- Day Spa -->
   <section class="sec sec--tint" id="dayspa">
     <div class="wrap">
-      <header class="sec__head">
+      <header class="sec__head rv">
         <p class="eyebrow" data-i18n="spa.pre">Day Spa</p>
         <h2 data-i18n="spa.title">Tageswellness – auch ohne Übernachtung</h2>
-        <p class="sec__lead" data-i18n="spa.lead">Auch Tagesgäste sind in Bad und Sauna willkommen. Drei unserer vier Tageswellness-Pakete – bitte reservieren Sie Ihren Wellnesstag telefonisch.</p>
+        <p class="sec__lead" data-i18n="spa.lead">Auch Tagesgäste sind in Bad und Sauna willkommen. Vier Pakete, alle mit Badetasche, Bademantel, Saunatuch und Slippern, mit Wasser, Saft und Obst im Saunabereich und nachmittags Kaffee, Kuchen, Snack und einem Glas Sekt.</p>
       </header>
-      <div class="revs">
-        <figure class="rev rev--pkg">
-          <p class="season__tag"><svg class="ico" aria-hidden="true"><use href="#i-cal"/></svg><span data-i18n="spa.1h">12:30 – 18 Uhr</span></p>
-          <h3 data-i18n="spa.1t">Kleine Auszeit</h3>
-          <blockquote data-i18n="spa.1">Nutzung von Sauna- und Badebereich, Badetasche mit Bademantel, Saunatuch und Slippern, Wasser, Saft und Obst, nachmittags Kaffee, Kuchen, Snack und ein Glas Sekt – dazu Rückenrelax- oder Fußmassage (30&nbsp;Min.).</blockquote>
-          <figcaption><span class="season__price" data-i18n="spa.1p"><b>78&nbsp;€</b> pro Person</span></figcaption>
-        </figure>
-        <figure class="rev rev--pkg">
-          <p class="season__tag"><svg class="ico" aria-hidden="true"><use href="#i-cal"/></svg><span data-i18n="spa.2h">12:30 – 21 Uhr</span></p>
-          <h3 data-i18n="spa.2t">Entspannungstag</h3>
-          <blockquote data-i18n="spa.2">Alles aus der Kleinen Auszeit – mit einer Ganzkörper-Chilloutmassage (45&nbsp;Min.) statt der kurzen Massage und einem Drei-Gang-Abendmenü zum Abschluss des Tages.</blockquote>
-          <figcaption><span class="season__price" data-i18n="spa.2p"><b>125&nbsp;€</b> pro Person</span></figcaption>
-        </figure>
-        <figure class="rev rev--pkg">
-          <p class="season__tag"><svg class="ico" aria-hidden="true"><use href="#i-cal"/></svg><span data-i18n="spa.3h">8:30 – 21 Uhr</span></p>
-          <h3 data-i18n="spa.3t">Mein Wellnesstag</h3>
-          <blockquote data-i18n="spa.3">Der ganze Tag: reichhaltiges Frühstücksbuffet, Sauna- und Badebereich, nachmittags Kaffee und Kuchen, eine Wohlfühlmassage (50&nbsp;Min.) und ein 3-Gang-Abendmenü.</blockquote>
-          <figcaption><span class="season__price" data-i18n="spa.3p"><b>153&nbsp;€</b> pro Person</span></figcaption>
-        </figure>
+      <div class="spa">
+        <div class="spa__media">
+          <picture>
+            <source type="image/webp" srcset="assets/img/dayspa-1-800.webp 800w, assets/img/dayspa-1-1280.webp 1280w" sizes="(min-width: 1000px) 34vw, 100vw">
+            <img src="assets/img/dayspa-1-800.jpg" srcset="assets/img/dayspa-1-800.jpg 800w, assets/img/dayspa-1-1280.jpg 1280w" sizes="(min-width: 1000px) 34vw, 100vw" width="800" height="600" loading="lazy" alt="Weitläufiger Ruheraum mit Liegen und Fensterfront, Schwarzweiß" data-i18n-alt="spa.alt1">
+          </picture>
+          <picture>
+            <source type="image/webp" srcset="assets/img/dayspa-2-800.webp 800w, assets/img/dayspa-2-1280.webp 1280w" sizes="(min-width: 1000px) 34vw, 100vw">
+            <img src="assets/img/dayspa-2-800.jpg" srcset="assets/img/dayspa-2-800.jpg 800w, assets/img/dayspa-2-1280.jpg 1280w" sizes="(min-width: 1000px) 34vw, 100vw" width="800" height="600" loading="lazy" alt="Gast im Bademantel am Kamin des Ruhebereichs" data-i18n-alt="spa.alt2">
+          </picture>
+        </div>
+        <div>
+          <ul class="spa__list" data-rv-group>
+            <li class="spa__item rv">
+              <p class="spa__time" data-i18n="spa.1h">12:30 – 18 Uhr</p>
+              <h3 data-i18n="spa.1t">Kleine Auszeit</h3>
+              <p class="spa__eur"><b>78&nbsp;€</b><span data-i18n="spa.pp">pro Person</span></p>
+              <p data-i18n="spa.1">Sauna- und Badebereich den Nachmittag über, dazu eine Rückenrelax- oder Fußmassage (30&nbsp;Min.).</p>
+            </li>
+            <li class="spa__item rv">
+              <p class="spa__time" data-i18n="spa.2h">8:30 – 16 Uhr</p>
+              <h3 data-i18n="spa.2t">Verwöhntag</h3>
+              <p class="spa__eur"><b>116&nbsp;€</b><span data-i18n="spa.pp">pro Person</span></p>
+              <p data-i18n="spa.2">Der Tag beginnt mit dem Frühstücksbuffet; dazu Sauna, Bad und eine Ganzkörper-Chilloutmassage (45&nbsp;Min.).</p>
+            </li>
+            <li class="spa__item rv">
+              <p class="spa__time" data-i18n="spa.3h">12:30 – 21 Uhr</p>
+              <h3 data-i18n="spa.3t">Entspannungstag</h3>
+              <p class="spa__eur"><b>125&nbsp;€</b><span data-i18n="spa.pp">pro Person</span></p>
+              <p data-i18n="spa.3">Wie die Kleine Auszeit, aber mit Ganzkörper-Chilloutmassage (45&nbsp;Min.) und Drei-Gang-Abendmenü.</p>
+            </li>
+            <li class="spa__item rv">
+              <p class="spa__time" data-i18n="spa.4h">8:30 – 21 Uhr</p>
+              <h3 data-i18n="spa.4t">Mein Wellnesstag</h3>
+              <p class="spa__eur"><b>153&nbsp;€</b><span data-i18n="spa.pp">pro Person</span></p>
+              <p data-i18n="spa.4">Der ganze Tag im Haus: Frühstücksbuffet, Sauna und Bad, Wohlfühlmassage (50&nbsp;Min.) und Drei-Gang-Abendmenü.</p>
+            </li>
+          </ul>
+          <p class="spa__note" data-i18n="spa.note">Tageswellness bitte telefonisch reservieren: <a href="tel:+498582269">+49 8582 269</a>. Die Plätze sind begrenzt – das Haus hat nur rund 30 Betten.</p>
+        </div>
       </div>
     </div>
   </section>
@@ -396,16 +576,26 @@
         <p class="prices__note" data-i18n="pr.note">Alle Preise pro Person und Tag ab 3 Übernachtungen, gültig ab Dezember 2026 bis zum Erscheinen einer neuen Preisliste. Hinzu kommt die Kurtaxe: 1,50&nbsp;€ pro Person und Tag, Kinder unter 16 Jahren frei. Stornierung: bis 14 Tage vor Anreise kostenlos, danach 50&nbsp;%, innerhalb von 7 Tagen 80&nbsp;% des Zimmerpreises.</p>
         <button class="btn btn--primary" type="button" data-book data-i18n="cta.check">Verfügbarkeit prüfen</button>
       </div>
-      <aside class="know">
-        <h3 data-i18n="know.title">Gut zu wissen</h3>
-        <dl>
-          <div><dt data-i18n="know.1t">Mindestaufenthalt</dt><dd data-i18n="know.1">3 Übernachtungen</dd></div>
-          <div><dt data-i18n="know.2t">Anreise</dt><dd data-i18n="know.2">ab 14 Uhr · mit HP bis 17 Uhr</dd></div>
-          <div><dt data-i18n="know.3t">Abreise</dt><dd data-i18n="know.3">bis 10:30 Uhr</dd></div>
-          <div><dt data-i18n="know.4t">Zahlung</dt><dd data-i18n="know.4">bar oder EC, keine Kreditkarten</dd></div>
-          <div><dt data-i18n="know.5t">Haustiere</dt><dd data-i18n="know.5">nicht erlaubt – hundefreies Hotel</dd></div>
-          <div><dt data-i18n="know.6t">Barrierefreiheit</dt><dd data-i18n="know.6">kein Lift, nicht barrierefrei</dd></div>
-        </dl>
+      <aside class="prices__side rv">
+        <figure class="award">
+          <picture>
+            <source type="image/webp" srcset="assets/img/zertifikat-560.webp">
+            <img src="assets/img/zertifikat-560.jpg" width="560" height="746" loading="lazy" alt="Zertifikat: Weiterempfohlen auf HolidayCheck 2026, 6,0 von 6,0 für das Landhotel Brandlhof" data-i18n-alt="award.alt">
+          </picture>
+          <figcaption><b data-i18n="award.t">6,0 von 6,0 auf HolidayCheck</b><span data-i18n="award.txt">Zertifikat „Weiterempfohlen auf HolidayCheck ’26“, Stichtag 1. Dezember 2025. Dazu 3 Sterne Superior mit 411 Punkten der Deutschen Hotelklassifizierung, Mai 2024.</span></figcaption>
+        </figure>
+        <div class="know">
+          <h3 data-i18n="know.title">Gut zu wissen</h3>
+          <dl>
+            <div><dt data-i18n="know.1t">Mindestaufenthalt</dt><dd data-i18n="know.1">3 Übernachtungen</dd></div>
+            <div><dt data-i18n="know.2t">Anreise</dt><dd data-i18n="know.2">ab 14 Uhr · mit HP bis 17 Uhr</dd></div>
+            <div><dt data-i18n="know.3t">Abreise</dt><dd data-i18n="know.3">bis 10:30 Uhr</dd></div>
+            <div><dt data-i18n="know.4t">Zahlung</dt><dd data-i18n="know.4">bar, EC oder Vorabüberweisung</dd></div>
+            <div><dt data-i18n="know.7t">E-Bikes</dt><dd data-i18n="know.7">2 Leihräder · 18 € pro Tag</dd></div>
+            <div><dt data-i18n="know.5t">Haustiere</dt><dd data-i18n="know.5">nicht erlaubt – hundefreies Hotel</dd></div>
+            <div><dt data-i18n="know.6t">Barrierefreiheit</dt><dd data-i18n="know.6">kein Lift, nicht barrierefrei</dd></div>
+          </dl>
+        </div>
       </aside>
     </div>
   </section>
@@ -413,12 +603,12 @@
   <!-- Anfahrt -->
   <section class="sec sec--tint" id="anfahrt">
     <div class="wrap">
-      <header class="sec__head">
+      <header class="sec__head rv">
         <p class="eyebrow" data-i18n="arr.pre">Außernbrünst 2 · 94133 Röhrnbach</p>
         <h2 data-i18n="arr.title">So finden Sie zu uns</h2>
       </header>
       <div class="arrive">
-        <div class="arrive__text">
+        <div class="arrive__text rv">
           <h3 data-i18n="arr.1t">Über die A&nbsp;3</h3>
           <p data-i18n="arr.1">Die A&nbsp;3 Deggendorf–Passau an der Ausfahrt Aicha vorm Wald verlassen und der Straße rund 20&nbsp;km in Richtung Waldkirchen folgen. An der Kreuzung in Hutthurm links auf die B&nbsp;12 Richtung Waldkirchen.</p>
           <h3 data-i18n="arr.2t">Auf der B&nbsp;12 nach Außernbrünst</h3>
@@ -442,7 +632,7 @@
   <!-- Abschluss -->
   <section class="final">
     <div class="wrap final__in">
-      <div class="final__text">
+      <div class="final__text rv">
         <p class="eyebrow eyebrow--light" data-i18n="final.pre">Direkt bei den Gastgebern</p>
         <h2 data-i18n="final.title">Wann dürfen wir Sie begrüßen?</h2>
         <p data-i18n="final.text">Wählen Sie Ihren Zeitraum – Sie sehen sofort, welches Zimmer frei ist und was der Aufenthalt kostet. Oder rufen Sie uns einfach an.</p>
@@ -513,7 +703,7 @@
   </div>
 </div>
 
-<script src="assets/js/i18n.js?v=1"></script>
-<script src="assets/js/app.js?v=1"></script>
+<script src="assets/js/i18n.js?v=2"></script>
+<script src="assets/js/app.js?v=2"></script>
 </body>
 </html>

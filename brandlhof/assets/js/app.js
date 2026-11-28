@@ -70,6 +70,7 @@
     if (!$('#bookModal').hidden) renderBook();
     if (!$('#roomModal').hidden && roomOpen) renderRoomModal();
     typo(document.body);
+    revealScan();
   }
 
   function setLang(l) {
@@ -84,6 +85,9 @@
   var TYPO_RE = new RegExp('(^|[\\s\\u00a0(„“"])([A-Za-zÄÖÜäöüß]{1,2}|' + TYPO_WORDS +
     '|\\d[\\d.,–]*)[ \\t\\n]+(?=\\S)', 'gi');
   function typo(root) {
+    /* Auf sehr schmalen Handys nicht zusammenbinden: geschützte Leerzeichen würden dort
+       lange, unteilbare Ketten erzeugen und den Text über den Rand schieben. */
+    if (window.innerWidth < 400) return;
     var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
       acceptNode: function (n) {
         var p = n.parentNode && n.parentNode.nodeName;
@@ -194,7 +198,8 @@
         '<p class="apt__meta">' + r.size + '\u00a0m² · ' + esc(l.cap) + '</p>' +
         '<h3>' + esc(l.name) + '</h3>' +
         '<p class="apt__text">' + esc(l.short) + '</p>' +
-        '<ul class="chips">' + l.equip.slice(0, 3).map(function (e) { return '<li>' + esc(e.split(',')[0]) + '</li>'; }).join('') +
+        /* Ausstattung ungekürzt: „1,80 × 2,00 m“ darf nicht am Komma abgeschnitten werden */
+        '<ul class="chips">' + l.equip.slice(0, 3).map(function (e) { return '<li>' + esc(e) + '</li>'; }).join('') +
         '</ul>' +
         '<div class="apt__foot"><p class="price">' + t('room.from') + ' <b>' + fmtMoney(minPrice(r)) + '</b> <span>' +
         t('room.pn') + '</span></p>' +
@@ -641,11 +646,35 @@
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', function () { if (window.innerWidth >= 1100) toggleMenu(false); });
 
+  /* ---------- Leichte Bewegung: Einblenden beim Scrollen ---------- */
+  /* Die Verstecken-Regeln stehen nur unter html.js; ohne JS ist alles sichtbar. */
+  var revealScan = function () {};
+  (function () {
+    var root = document.documentElement;
+    if (!('IntersectionObserver' in window)) { root.className = root.className.replace(/\bjs\b/, ''); return; }
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var io = new IntersectionObserver(function (items) {
+      items.forEach(function (it) {
+        if (!it.isIntersecting) return;
+        var el = it.target, g = el.parentNode, step = 0;
+        while (g && g !== document.body && !g.hasAttribute('data-rv-group')) g = g.parentNode;
+        if (g && g.hasAttribute && g.hasAttribute('data-rv-group')) {
+          step = Math.min($$('.rv', g).indexOf(el), 5) * 75;
+        }
+        el.style.setProperty('--rv-d', step + 'ms');
+        el.classList.add('rv--in');
+        io.unobserve(el);
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+    revealScan = function () { $$('.rv:not(.rv--in)').forEach(function (el) { io.observe(el); }); };
+  })();
+
   /* ---------- Start ---------- */
   rememberGerman();
   var q = /[?&]lang=(de|en)/.exec(window.location.search);
   lang = q ? q[1] : (store('brandlhof-lang') === 'en' ? 'en' : 'de');
   if (q) store('brandlhof-lang', lang);
   applyLang();
+  revealScan();
   onScroll();
 })();

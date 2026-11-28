@@ -291,35 +291,69 @@
       'made with produce from farms in the immediate area.',
     'hosts.p3': 'Mild summer evenings are spent in the Bavarian beer garden under the big chestnut tree – and ' +
       'the day winds down in the romantic wine lounge over a good glass of wine.',
-    'hosts.l1': 'Cosy parlour with regional cooking', 'hosts.l2': 'Beer garden under the chestnut tree',
-    'hosts.l3': 'Romantic wine lounge (vinothek)',
+    'hosts.l1': 'Breakfast buffet 8–10 am, half board from 6 pm',
+    'hosts.l2': 'Two main courses to choose from, produce from farms nearby',
+    'hosts.l3': 'Beer garden under the chestnut tree, wine lounge for the evening',
     'hosts.alt1': 'The Dirndorfer family in front of wintry trees',
     'hosts.alt2': 'Guests at a table in the beer garden under the chestnut tree',
+    'strip1.aria': 'Garden of the country hotel', 'strip1.pre': 'Außernbrünst 2',
+    'strip1.t': 'Garden, lawn, beer garden',
+    'strip1.txt': 'In the middle of the village, behind the house: lawn, sun loungers and the big chestnut ' +
+      'tree the beer garden sits under in summer.',
+    'strip1.alt': 'Lawn of the country hotel with a big chestnut tree, deckchairs and a hedge',
+    'strip2.aria': 'Bavarian Forest', 'strip2.pre': 'On the doorstep', 'strip2.t': '24,000 hectares of forest',
+    'strip2.txt': 'The Bavarian Forest National Park is Germany’s oldest national park region. Hiking ' +
+      'and cycling trails start right at the house.',
+    'strip2.alt': 'Backlit conifer forest in the Bavarian Forest, black and white',
+    'stuben.t1': 'Breakfast room and parlours',
+    'stuben.c1': 'Buffet from 8 to 10 am; in the evening a starter soup, salad, a choice of two main courses ' +
+      'and dessert.',
+    'stuben.alt1': 'Bright parlour with wooden ceiling, white-laid tables and checked cushions',
+    'stuben.t2': 'The wine lounge',
+    'stuben.c2': 'The place to end the day: a glass of wine under the vault, after a day in the forest or ' +
+      'in the pool.',
+    'stuben.alt2': 'Laid table in the vaulted wine lounge with a wine rack',
     'wel.pre': 'Wellness & beauty', 'wel.title': 'Your small, fine wellness oasis',
     'wel.lead': 'No crowded spa landscapes – just relaxed quiet and personal care. The Brandlhof wellness ' +
       'oasis offers everything a restorative break needs.',
     'wel.news': 'Fresh sparkle from Christmas 2026: the indoor pool is currently being renewed – the ' +
       'Dirndorfer family looks forward to surprising you with new moments of wellbeing.',
     'wel.1t': 'Heated indoor pool',
-    'wel.1': '29 °C warm water, counter-current system and massage jets; at 4.5 × 9 m also good for sporty ' +
-      'swimmers. Open daily from 7 am to 9 pm.',
+    'wel.1': '29 °C, 4.5 × 9 m, counter-current system, massage jets and a neck cascade – long enough for a ' +
+      'few serious lengths. Daily 7 am to 9 pm.',
+    'wel.alt1': 'Heated indoor pool with loungers and a window front',
     'wel.2t': 'Sauna & steam bath',
-    'wel.2': 'Finnish sauna with up to 90 °C and an outside window, aroma steam bath at a gentle 50 °C. ' +
-      'Open daily from 12:30 to 6 pm.',
+    'wel.2': 'Finnish sauna up to 90 °C with a window into the green, aroma steam bath at a gentle 50 °C. ' +
+      'Daily 12:30 to 6 pm.',
+    'wel.alt2': 'Finnish sauna with wooden benches, sauna stove and window',
     'wel.3t': 'Massages',
-    'wel.3': 'From aroma massage to hot stone and shiatsu, from €42. Best booked together with your room ' +
-      'reservation.',
-    'wel.4t': 'Beauty treatments',
-    'wel.4': 'Facials “classic” (€75) and “deluxe” (€95) with products matched to your skin type, plus ' +
-      'manicure and extras.',
+    'wel.3': 'More than 20 treatments in the house: from the Breuss massage (25 min, €42) to full-body hot ' +
+      'stone (60 min, €95).',
+    'wel.alt3': 'Back massage in the treatment room of the hotel',
+    'wel.4t': 'Cosmetics',
+    'wel.4': 'Facial “classic” (50 min, €75) and “deluxe” (75 min, €95) with products matched to your skin ' +
+      'type, extras on request.',
+    'wel.alt4': 'Beautician giving a facial treatment',
     'wel.5t': 'Quiet room',
-    'wel.5': 'Relaxation loungers with gentle background music, rain and torrent showers, drinking fountain, ' +
-      'juice and a nut mix.',
-    'wel.6t': 'Bathrobes included',
-    'wel.6': 'Cosy bathrobes are provided for all house guests – your bag for pool and sauna is ready.',
-    'off.pre': 'Packages', 'off.title': 'Two offers to arrive and unwind',
-    'off.lead': 'Accommodation, good food and wellness in one package – valid from 1 November 2026 to ' +
-      '1 November 2027.',
+    'wel.5': 'Relaxation loungers, gentle music, rain and torrent showers – and space, because the house has ' +
+      'only around 30 beds.',
+    'wel.alt5': 'Quiet room with relaxation loungers in front of a natural stone wall',
+    'wel.6t': 'Water, juice, nuts',
+    'wel.6': 'Drinking fountain, juice and a nut mix in the sauna area. Bathrobe, sauna towel and bag are ' +
+      'included for house guests.',
+    'wel.alt6': 'Drinking fountain and carafes of juice in the sauna area',
+    'anw.1t': 'Massages – a selection', 'anw.2t': 'Cosmetics, hands and feet',
+    'anw.th0': 'Treatment', 'anw.th1': 'Time', 'anw.th2': 'Price',
+    'anw.a1': 'Breuss massage for the back', 'anw.a2': 'Shoulder and neck massage',
+    'anw.a3': 'Aroma chakra massage', 'anw.a4': 'Hot stone, full body',
+    'anw.b1': 'Facial “classic”', 'anw.b2': 'Facial “deluxe”',
+    'anw.b3': 'KASH foot massage with bronze bowls', 'anw.b4': 'Pedicure or manicure',
+    'anw.note': 'A selection from more than 20 treatments. Every treatment time includes five minutes of ' +
+      'rest; please book your treatments together with your room.',
+    'off.pre': 'Packages', 'off.title': 'Six packages to arrive and unwind',
+    'off.lead': 'Accommodation, a three-course dinner and wellness in one price – valid from 1 November 2026 ' +
+      'to 1 November 2027. Every package includes the breakfast buffet, welcome sparkling wine, a bathrobe ' +
+      'and the use of pool and sauna oasis.',
     'off.1tag': '3 days · from €429 per person', 'off.1t': 'A quick getaway („Kurz mal weg“)',
     'off.1': 'Three nights with breakfast buffet and three-course dinner, welcome sparkling wine, aroma back ' +
       'massage, herbal footbath with foot massage, head energy massage, coffee and cake – plus indoor pool, ' +
@@ -330,35 +364,66 @@
       'footbath with foot massage, a facial “fresh kick”, relaxation massage, coffee and cake and a little ' +
       'gift from the wellness area.',
     'off.2p': 'in a double room <b>€711</b> per person',
-    'off.alt1': 'Relaxation room with loungers and stone wall',
+    'off.alt1': 'Freshly made bed with white pillows and a bunch of flowers',
     'off.alt2': 'Regional dish, beautifully arranged on a white plate',
-    'area.pre': 'On the doorstep', 'area.title': 'National park, treetops and the city of three rivers',
-    'area.lead': 'The Bavarian Forest is Germany’s oldest national park region – and Passau with its ' +
-      'cathedral and the Danube is close enough for a day trip.',
-    'area.1tag': 'Nature & hiking', 'area.1t': 'Bavarian Forest National Park',
-    'area.1': 'Unspoilt nature around Röhrnbach: hiking and cycling trails start at the hotel; the treetop ' +
-      'walk in Neuschönau, the Dreisessel mountain and the Saußbach gorge are favourite excursions.',
-    'area.2tag': 'Towns & culture', 'area.2t': 'Passau and the Danube',
-    'area.2': 'The city of three rivers with its cathedral, old town and Danube boat trips is a classic day ' +
-      'trip – as are Schärding and the Bavarian Forest museum village.',
-    'area.alt1': 'Wooden treetop walk tower between green trees',
-    'area.alt2': 'View over Passau old town, cathedral and the Danube',
+    'off.more': 'Four more packages',
+    'off.th0': 'Package', 'off.th1': 'Nights', 'off.th2': 'from, per person',
+    'off.m1': 'Four days of letting go', 'off.m2': 'Hiking in the Bavarian Forest',
+    'off.m3': 'Feel-good experience', 'off.m4': 'Bavarian Forest week',
+    'off.incl': 'What every package contains',
+    'off.i1': 'Overnight stay with breakfast buffet and three-course dinner',
+    'off.i2': 'Welcome sparkling wine, coffee and cake',
+    'off.i3': 'At least one treatment from the wellness oasis',
+    'off.i4': 'Bathrobe, indoor pool and sauna oasis',
+    'off.i5': 'The “Bavarian Forest week” includes a ticket for the treetop walk',
+    'off.note': 'All prices per person in a double room. A balcony or terrace room adds €15–35, the ' +
+      'apartment €36–84. The visitor’s tax of €1.50 per person and day is charged on site.',
+    'area.pre': 'Excursions', 'area.title': 'National park, treetops and the city of three rivers',
+    'area.lead': 'Hiking and cycling trails start at the house. Two e-mountainbikes are available for guests ' +
+      '(€18 a day, €4 an hour); your own bikes go into the bike barn with a charging point.',
+    'area.1tag': 'National park', 'area.1t': 'Neuschönau treetop walk',
+    'area.1': 'At 1,300 metres the longest treetop walk in the world: 8 to 25 metres above the ground through ' +
+      'beeches, firs and spruces, ending at the 44-metre tree tower. The national park itself covers around ' +
+      '24,000 hectares.',
+    'area.alt1': 'Wooden tower of the Neuschönau treetop walk between trees',
+    'area.2tag': 'Hiking', 'area.2t': 'Saußbach gorge and Dreisessel',
+    'area.2': 'An 8-kilometre path leads from the house in the footsteps of Adalbert Stifter to the entrance ' +
+      'of the gorge. The Dreisessel (1,330 m) has a sea of granite boulders on its southern slope.',
+    'area.alt2': 'Mountain stream between mossy granite blocks in the Saußbach gorge',
+    'area.3tag': 'Museum villages', 'area.3t': 'Tittling, Finsterau, Pullman City',
+    'area.3': 'The Bavarian Forest museum village in Tittling shows more than 100 buildings from 1580 to 1850; ' +
+      'the Finsterau open-air museum a whole village with smithy and roadside inn. For children and western ' +
+      'fans: Pullman City.',
+    'area.alt3': 'Old Bavarian Forest farmhouse with wooden fence in the open-air museum, black and white',
+    'area.4tag': 'Towns', 'area.4t': 'Passau and Schärding',
+    'area.4': 'St Stephen’s Cathedral in the city of three rivers holds the largest Catholic church organ ' +
+      'in the world: 17,974 pipes, 233 stops. Just across the border lies Schärding with its baroque ' +
+      '“Silberzeile”.',
+    'area.alt4': 'View over Passau old town with cathedral and the Danube',
     'spa.pre': 'Day spa', 'spa.title': 'A wellness day – no overnight stay needed',
-    'spa.lead': 'Day guests are welcome in the sauna and pool area too. Three of our four day-spa packages – ' +
-      'please book your wellness day by phone.',
+    'spa.lead': 'Day guests are welcome in the sauna and pool area too. Four packages, all with a spa bag, ' +
+      'bathrobe, sauna towel and slippers, water, juice and fruit in the sauna area and, in the afternoon, ' +
+      'coffee, cake, a snack and a glass of sparkling wine.',
+    'spa.pp': 'per person',
     'spa.1h': '12:30 – 6 pm', 'spa.1t': 'Little time-out („Kleine Auszeit“)',
-    'spa.1': 'Use of the sauna and pool area, spa bag with bathrobe, sauna towel and slippers, water, juice ' +
-      'and fruit, in the afternoon coffee, cake, a snack and a glass of sparkling wine – plus a back or foot ' +
-      'massage (30 min).',
-    'spa.1p': '<b>€78</b> per person',
-    'spa.2h': '12:30 – 9 pm', 'spa.2t': 'Relaxation day („Entspannungstag“)',
-    'spa.2': 'Everything from the little time-out – with a full-body chill-out massage (45 min) instead and a ' +
-      'three-course dinner to finish the day.',
-    'spa.2p': '<b>€125</b> per person',
-    'spa.3h': '8:30 am – 9 pm', 'spa.3t': 'My wellness day („Mein Wellnesstag“)',
-    'spa.3': 'The whole day: rich breakfast buffet, sauna and pool area, afternoon coffee and cake, a feel-good ' +
-      'massage (50 min) and a three-course dinner.',
-    'spa.3p': '<b>€153</b> per person',
+    'spa.1': 'Sauna and pool area for the afternoon, plus a back-relax or foot massage (30 min).',
+    'spa.2h': '8:30 am – 4 pm', 'spa.2t': 'Pampering day („Verwöhntag“)',
+    'spa.2': 'The day starts with the breakfast buffet; then sauna, pool and a full-body chill-out massage ' +
+      '(45 min).',
+    'spa.3h': '12:30 – 9 pm', 'spa.3t': 'Relaxation day („Entspannungstag“)',
+    'spa.3': 'Like the little time-out, but with a full-body chill-out massage (45 min) and a three-course ' +
+      'dinner.',
+    'spa.4h': '8:30 am – 9 pm', 'spa.4t': 'My wellness day („Mein Wellnesstag“)',
+    'spa.4': 'The whole day in the house: breakfast buffet, sauna and pool, a feel-good massage (50 min) and ' +
+      'a three-course dinner.',
+    'spa.note': 'Please reserve your day spa by phone: <a href="tel:+498582269">+49 8582 269</a>. Places are ' +
+      'limited – the house has only around 30 beds.',
+    'spa.alt1': 'Spacious quiet room with loungers and a window front, black and white',
+    'spa.alt2': 'Guest in a bathrobe by the fireplace of the quiet room',
+    'award.t': '6.0 out of 6.0 on HolidayCheck',
+    'award.txt': 'Certificate “Recommended on HolidayCheck ’26”, reference date 1 December 2025. Plus ' +
+      '3 stars superior with 411 points from the German hotel classification, May 2024.',
+    'award.alt': 'Certificate: recommended on HolidayCheck 2026, 6.0 out of 6.0 for Landhotel Brandlhof',
     'pr.pre': 'Prices from December 2026', 'pr.title': 'One price per person – with breakfast or half board',
     'pr.th0': 'Room', 'pr.th1': 'With breakfast', 'pr.th2': 'With half board',
     'pr.thNote': 'per person/night, from 3 nights',
@@ -372,7 +437,8 @@
     'know.1t': 'Minimum stay', 'know.1': '3 nights',
     'know.2t': 'Arrival', 'know.2': 'from 2 pm · with half board by 5 pm',
     'know.3t': 'Departure', 'know.3': 'by 10:30 am',
-    'know.4t': 'Payment', 'know.4': 'cash or debit card, no credit cards',
+    'know.4t': 'Payment', 'know.4': 'cash, debit card or bank transfer',
+    'know.7t': 'E-bikes', 'know.7': '2 rental bikes · €18 a day',
     'know.5t': 'Pets', 'know.5': 'not allowed – a dog-free hotel',
     'know.6t': 'Accessibility', 'know.6': 'no lift, not barrier-free',
     'arr.pre': 'Außernbrünst 2 · 94133 Röhrnbach', 'arr.title': 'How to find us',
