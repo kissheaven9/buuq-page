@@ -3,8 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>document.documentElement.classList.add('js');</script>
   <title>Augsburg-Hotel Sonnenhof, Gersthofen · 95 Zimmer mit Balkon, Henry's Panorama Restaurant</title>
-  <meta name="description" content="Business-Hotel in Gersthofen bei Augsburg, direkt am Kreuz Augsburg-West: 95 klimatisierte Zimmer mit Balkon und Minibar inklusive, Frühstück im Panorama-Restaurant im 5. Stock, drei Tagungsräume, Fitnessstudio kostenfrei.">
+  <meta name="description" content="Business-Hotel in Gersthofen bei Augsburg, direkt am Kreuz Augsburg-West: 95 klimatisierte Zimmer mit Balkon und Minibar inklusive, Frühstück ab 6 Uhr im Panorama-Restaurant im 5. Stock, drei Tagungsräume, Fitnessstudio kostenfrei.">
   <!-- Beta-Vorschau unter buuq.de/sonnenhof-gersthofen/: nicht indexieren. Beim Umzug auf sonnenhof-augsburg.de canonical/OG/hreflang umstellen -->
   <meta name="robots" content="noindex, nofollow">
   <link rel="canonical" href="https://buuq.de/sonnenhof-gersthofen/">
@@ -22,10 +23,10 @@
   <meta property="og:image" content="https://buuq.de/sonnenhof-gersthofen/assets/img/og-image.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Dachterrasse des Augsburg-Hotels Sonnenhof mit Blick über Gersthofen und Augsburg">
+  <meta property="og:image:alt" content="Panorama-Restaurant des Augsburg-Hotels Sonnenhof mit Blick über Gersthofen und Augsburg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Augsburg-Hotel Sonnenhof, Gersthofen · Beta-Vorschau">
-  <meta name="twitter:description" content="95 Zimmer mit Balkon, Minibar inklusive, Frühstück im 5. Stock, drei Tagungsräume – direkt am Kreuz Augsburg-West.">
+  <meta name="twitter:description" content="95 Zimmer mit Balkon, Minibar inklusive, Frühstück ab 6 Uhr im 5. Stock, drei Tagungsräume – direkt am Kreuz Augsburg-West.">
   <meta name="twitter:image" content="https://buuq.de/sonnenhof-gersthofen/assets/img/og-image.jpg">
 
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -36,7 +37,7 @@
   <link rel="preload" href="assets/fonts/BricolageGrotesque-var-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/DMSans-var-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" as="image" type="image/webp" imagesrcset="assets/img/terrasse-panorama-800.webp 800w, assets/img/terrasse-panorama-1200.webp 1200w, assets/img/terrasse-panorama-1800.webp 1800w" imagesizes="(max-width: 999px) 100vw, 58vw">
-  <link rel="stylesheet" href="assets/css/styles.css?v=1">
+  <link rel="stylesheet" href="assets/css/styles.css?v=2">
 
   <script type="application/ld+json">
   {
@@ -92,11 +93,10 @@
     </a>
     <nav class="nav" aria-label="Hauptnavigation">
       <ul class="nav__links">
-        <li><a href="#zimmer" data-i18n="nav.zimmer">Zimmer</a></li>
-        <li><a href="#restaurant" data-i18n="nav.restaurant">Restaurant</a></li>
-        <li><a href="#buffets" data-i18n="nav.buffets">Buffets</a></li>
-        <li><a href="#tagungen" data-i18n="nav.tagungen">Tagungen</a></li>
         <li><a href="#haus" data-i18n="nav.haus">Das Haus</a></li>
+        <li><a href="#zimmer" data-i18n="nav.zimmer">Zimmer</a></li>
+        <li><a href="#restaurant" data-i18n="nav.restaurant">Henry's</a></li>
+        <li><a href="#tagungen" data-i18n="nav.tagungen">Tagungen</a></li>
         <li><a href="#lage" data-i18n="nav.lage">Lage</a></li>
       </ul>
       <div class="langs" role="group" aria-label="Sprache" data-i18n-aria="lang.aria">
@@ -110,11 +110,11 @@
     </nav>
     <div class="menu" id="menu" hidden>
       <ul>
+        <li><a href="#haus" data-i18n="nav.haus">Das Haus</a></li>
         <li><a href="#zimmer" data-i18n="nav.zimmer">Zimmer</a></li>
-        <li><a href="#restaurant" data-i18n="nav.restaurant">Restaurant</a></li>
+        <li><a href="#restaurant" data-i18n="nav.restaurant">Henry's</a></li>
         <li><a href="#buffets" data-i18n="nav.buffets">Buffets</a></li>
         <li><a href="#tagungen" data-i18n="nav.tagungen">Tagungen</a></li>
-        <li><a href="#haus" data-i18n="nav.haus">Das Haus</a></li>
         <li><a href="#lage" data-i18n="nav.lage">Lage</a></li>
       </ul>
       <button class="btn btn--primary" type="button" data-book data-i18n="nav.book">Zimmer buchen</button>
@@ -127,7 +127,7 @@
 </header>
 
 <main>
-  <!-- Erster Bildschirm: Text links, Dachterrasse angeschnitten rechts -->
+  <!-- Erster Bildschirm: Text links, Panorama-Restaurant angeschnitten rechts -->
   <section class="hero" aria-labelledby="h1">
     <div class="hero__text">
       <p class="kicker" data-i18n="hero.kicker">Business- &amp; Stadthotel seit 2019 · Gersthofen bei Augsburg</p>
@@ -152,19 +152,76 @@
     </div>
     <picture class="hero__img">
       <source type="image/webp" srcset="assets/img/terrasse-panorama-800.webp 800w, assets/img/terrasse-panorama-1200.webp 1200w, assets/img/terrasse-panorama-1800.webp 1800w" sizes="(max-width: 999px) 100vw, 58vw">
-      <img src="assets/img/terrasse-panorama-1200.jpg" srcset="assets/img/terrasse-panorama-800.jpg 800w, assets/img/terrasse-panorama-1200.jpg 1200w, assets/img/terrasse-panorama-1800.jpg 1800w" sizes="(max-width: 999px) 100vw, 58vw" width="1800" height="1024" fetchpriority="high" alt="Dachterrasse des Hotels mit grünen Stühlen und weitem Blick über Gersthofen und Augsburg" data-i18n-alt="hero.alt">
+      <img src="assets/img/terrasse-panorama-1200.jpg" srcset="assets/img/terrasse-panorama-800.jpg 800w, assets/img/terrasse-panorama-1200.jpg 1200w, assets/img/terrasse-panorama-1800.jpg 1800w" sizes="(max-width: 999px) 100vw, 58vw" width="1800" height="1024" fetchpriority="high" alt="Henry's Panorama Restaurant im 5. Stock mit grünen Stühlen und weitem Blick über Gersthofen" data-i18n-alt="hero.alt">
     </picture>
+  </section>
+
+  <!-- Zahlen zum Haus -->
+  <section class="statband" aria-label="Zahlen zum Haus" data-i18n-aria="stats.aria">
+    <div class="wrap">
+      <dl class="stats" data-rv-group>
+        <div class="stat rv"><dt data-i18n="stats.n1">95</dt><dd data-i18n="stats.l1">Zimmer, jedes mit eigenem Balkon</dd></div>
+        <div class="stat rv"><dt data-i18n="stats.n2">2019</dt><dd data-i18n="stats.l2">Neubau, eröffnet im Sommer</dd></div>
+        <div class="stat rv"><dt data-i18n="stats.n3">5. Stock</dt><dd data-i18n="stats.l3">Henry's Panorama Restaurant mit Sonnenterrasse</dd></div>
+        <div class="stat rv"><dt data-i18n="stats.n4">ab 6 Uhr</dt><dd data-i18n="stats.l4">Frühstücksbuffet, Montag bis Freitag</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- Das Haus -->
+  <section class="section" id="haus" aria-labelledby="h-haus">
+    <div class="wrap">
+      <div class="grid grid--7-5">
+        <div class="haus__text" data-rv-group>
+          <p class="kicker rv" data-i18n="haus.kicker">01 · Das Haus</p>
+          <h2 id="h-haus" class="rv" data-i18n="haus.h2">Ein Neubau von 2019 – und alles unter einem Dach</h2>
+          <p class="rv" style="margin-top:22px" data-i18n="haus.p1">Seit dem Sommer 2019 steht das Augsburg-Hotel Sonnenhof im Gewerbepark B2 in Gersthofen: 95 großzügige Doppelzimmer, dazu eine Suite, ein Panorama-Restaurant im 5. Stock, drei Tagungsräume und ein Fitnessstudio – alles im selben Haus.</p>
+          <p class="rv" data-i18n="haus.p2">Die Minibar ist bei jeder Buchung inklusive und wird täglich nachgefüllt. Jedes Zimmer hat Klimaanlage, Lärmschutzfenster und einen eigenen Balkon mit Blick auf die Stadt oder die Lechauen.</p>
+          <dl class="facts rv">
+            <dt data-i18n="haus.f1">Eröffnet</dt><dd data-i18n="haus.f1v">Sommer 2019</dd>
+            <dt data-i18n="haus.f2">Zimmer</dt><dd data-i18n="haus.f2v">95 Doppelzimmer, dazu eine Suite</dd>
+            <dt data-i18n="haus.f3">Balkon</dt><dd data-i18n="haus.f3v">in jedem Zimmer</dd>
+            <dt data-i18n="haus.f4">Restaurant</dt><dd data-i18n="haus.f4v">Henry's im 5. Stock, mit Sonnenterrasse</dd>
+            <dt data-i18n="haus.f5">Tagungsräume</dt><dd data-i18n="haus.f5v">drei, teilbar auf sechs</dd>
+            <dt data-i18n="haus.f6">Fitnessstudio</dt><dd data-i18n="haus.f6v">im Haus, für Hotelgäste kostenfrei</dd>
+            <dt data-i18n="haus.f7">Rezeption</dt><dd data-i18n="haus.f7v">täglich 7 – 22 Uhr</dd>
+            <dt data-i18n="haus.f8">Check-in / Check-out</dt><dd data-i18n="haus.f8v">ab 15 Uhr / bis 11 Uhr</dd>
+          </dl>
+          <ul class="quicklinks rv">
+            <li><a href="https://www.sonnenhof-fitness.de" target="_blank" rel="noopener" data-i18n="haus.l1">Sonnenhof Fitnessstudio (sonnenhof-fitness.de)</a></li>
+            <li><a href="https://secure.bonvito.net/consumer/discounts.php/voucherOnlineOrder/46270" target="_blank" rel="noopener" data-i18n="haus.l2">Gutscheine online bestellen</a></li>
+          </ul>
+        </div>
+        <div class="picstack sticky-col" data-rv-group>
+          <figure class="img--4-3 rv">
+            <picture>
+              <source type="image/webp" srcset="assets/img/lobby-lounge-800.webp 800w, assets/img/lobby-lounge-1200.webp 1200w" sizes="(max-width: 999px) 100vw, 40vw">
+              <img src="assets/img/lobby-lounge-1200.jpg" srcset="assets/img/lobby-lounge-800.jpg 800w, assets/img/lobby-lounge-1200.jpg 1200w" sizes="(max-width: 999px) 100vw, 40vw" width="1200" height="900" loading="lazy" alt="Sitzecke in der Lobby mit Sofa, Sesseln und Bücherregalen" data-i18n-alt="haus.alt1">
+            </picture>
+            <figcaption data-i18n="haus.cap1">Die Lobby mit Bibliothek</figcaption>
+          </figure>
+          <figure class="img--16-9 rv">
+            <picture>
+              <source type="image/webp" srcset="assets/img/lobby-service-800.webp">
+              <img src="assets/img/lobby-service-800.jpg" width="800" height="455" loading="lazy" alt="Kaffee wird am Tisch in der Lobby serviert" data-i18n-alt="haus.alt2">
+            </picture>
+            <figcaption data-i18n="haus.cap2">Service im Haus</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
   </section>
 
   <!-- Zimmer -->
   <section class="section" id="zimmer" aria-labelledby="h-zimmer">
     <div class="wrap">
-      <div class="section__head">
-        <p class="kicker" data-i18n="zimmer.kicker">Zimmer · 95 Doppelzimmer und eine Suite</p>
-        <h2 id="h-zimmer" data-i18n="zimmer.h2">Großzügige Zimmer, jedes mit eigenem Balkon</h2>
-        <p data-i18n="zimmer.p">Ein Neubau von 2019: Alle Zimmer haben Klimaanlage, Bad mit Dusche und WC, Kabel-TV, WLAN, Lärmschutzfenster, elektrische abdunkelnde Jalousien, Schreibtisch, Safe und einen kleinen privaten Balkon mit Blick auf die Stadt oder die Lechauen. Die Minibar ist bei jeder Buchung inklusive und wird täglich nachgefüllt.</p>
+      <div class="section__head" data-rv-group>
+        <p class="kicker rv" data-i18n="zimmer.kicker">02 · Zimmer</p>
+        <h2 id="h-zimmer" class="rv" data-i18n="zimmer.h2">Großzügige Zimmer, jedes mit eigenem Balkon</h2>
+        <p class="rv" data-i18n="zimmer.p">Vier Zimmerarten auf fünf Etagen – vom Standard-Doppelzimmer bis zur barrierefreien Suite mit 52 m². Der Blick geht auf die Stadt oder auf die Lechauen.</p>
       </div>
-      <table class="ztable">
+      <p class="chips rv" data-i18n="zimmer.chips">In jedem Zimmer: Klimaanlage · Boxspringbett · Bad mit Dusche und WC · Lärmschutzfenster · elektrische Verdunkelung · Schreibtisch · Safe · Kabel-TV · WLAN · Telefon · digitale Zimmermappe · Minibar inklusive · eigener Balkon</p>
+      <table class="ztable rv">
         <thead>
           <tr>
             <th scope="col" data-i18n="zimmer.th1">Zimmer</th>
@@ -200,88 +257,206 @@
           </tr>
         </tbody>
       </table>
-      <ul class="znotes">
+      <ul class="znotes rv">
         <li data-i18n="zimmer.n1">Die Zimmerpreise sind nicht öffentlich – das Haus bestätigt Ihnen den Preis für Ihren Termin mit der Buchungsbestätigung.</li>
         <li data-i18n="zimmer.n2">Minibar bei jeder Buchung inklusive, täglich nachgefüllt. Check-in ab 15 Uhr, Check-out bis 11 Uhr.</li>
         <li data-i18n="zimmer.n3">Tageszimmer (Dayuse) für bis zu 4 Stunden auf Anfrage – bis zu 70 % günstiger als die Übernachtung.</li>
       </ul>
-      <h3 class="tiles__h" data-i18n="zimmer.galH">Die vier Zimmerarten</h3>
-      <div class="tiles" id="roomTiles"></div>
+      <h3 class="tiles__h rv" data-i18n="zimmer.galH">Die vier Zimmerarten</h3>
+      <div class="tiles" id="roomTiles" data-rv-group></div>
+      <div class="zdetail" data-rv-group>
+        <figure class="img--3-2 rv">
+          <picture>
+            <source type="image/webp" srcset="assets/img/zimmer-bad-800.webp 800w, assets/img/zimmer-bad-1400.webp 1400w" sizes="(max-width: 999px) 100vw, 50vw">
+            <img src="assets/img/zimmer-bad-1400.jpg" srcset="assets/img/zimmer-bad-800.jpg 800w, assets/img/zimmer-bad-1400.jpg 1400w" sizes="(max-width: 999px) 100vw, 50vw" width="1400" height="933" loading="lazy" alt="Bad mit ebenerdiger Dusche, Waschbecken und Handtuchheizkörper" data-i18n-alt="zimmer.altA">
+          </picture>
+          <figcaption data-i18n="zimmer.capA">Bad mit Dusche und WC – in jedem Zimmer</figcaption>
+        </figure>
+        <figure class="img--3-2 rv">
+          <picture>
+            <source type="image/webp" srcset="assets/img/zimmer-standard-2-800.webp 800w, assets/img/zimmer-standard-2-1400.webp 1400w" sizes="(max-width: 999px) 100vw, 50vw">
+            <img src="assets/img/zimmer-standard-2-1400.jpg" srcset="assets/img/zimmer-standard-2-800.jpg 800w, assets/img/zimmer-standard-2-1400.jpg 1400w" sizes="(max-width: 999px) 100vw, 50vw" width="1400" height="933" loading="lazy" alt="Holzbrett mit Kaffee, Tee und Getränken aus der Minibar im Zimmer" data-i18n-alt="zimmer.altB">
+          </picture>
+          <figcaption data-i18n="zimmer.capB">Die Minibar ist inklusive und wird täglich nachgefüllt</figcaption>
+        </figure>
+      </div>
     </div>
   </section>
 
-  <!-- Restaurant -->
+  <!-- Bildstreifen: Hausbäckerei -->
+  <figure class="interlude rv">
+    <picture>
+      <source type="image/webp" srcset="assets/img/baeckerei-band-800.webp 800w, assets/img/baeckerei-band-1200.webp 1200w, assets/img/baeckerei-band-1800.webp 1800w" sizes="100vw">
+      <img src="assets/img/baeckerei-band-1200.jpg" srcset="assets/img/baeckerei-band-800.jpg 800w, assets/img/baeckerei-band-1200.jpg 1200w, assets/img/baeckerei-band-1800.jpg 1800w" sizes="100vw" width="1800" height="771" loading="lazy" alt="Körbe mit Brot und Semmeln am Frühstücksbuffet" data-i18n-alt="inter.alt2">
+    </picture>
+    <figcaption class="wrap" data-i18n="inter.cap2">Brot und Semmeln kommen aus der eigenen Hausbäckerei – ab 6 Uhr im 5. Stock.</figcaption>
+  </figure>
+
+  <!-- Henry's -->
   <section class="section" id="restaurant" aria-labelledby="h-rest">
     <div class="wrap">
       <div class="grid grid--7-5">
-        <figure class="img--4-3">
+        <figure class="img--4-3 rv">
           <picture>
             <source type="image/webp" srcset="assets/img/restaurant-henrys-800.webp 800w, assets/img/restaurant-henrys-1200.webp 1200w" sizes="(max-width: 999px) 100vw, 58vw">
             <img src="assets/img/restaurant-henrys-1200.jpg" srcset="assets/img/restaurant-henrys-800.jpg 800w, assets/img/restaurant-henrys-1200.jpg 1200w" sizes="(max-width: 999px) 100vw, 58vw" width="1200" height="683" loading="lazy" alt="Henry's Panorama Restaurant im 5. Stock mit gedeckten Tischen und Deckenleuchten" data-i18n-alt="rest.alt1">
           </picture>
         </figure>
-        <div class="rest__text">
-          <p class="kicker" data-i18n="rest.kicker">Restaurant · 5. Stock</p>
-          <h2 id="h-rest" data-i18n="rest.h2">Henry's Panorama Restaurant</h2>
-          <p style="margin-top:22px" data-i18n="rest.p1"><b>Über den Dächern</b> – das Restaurant liegt erhaben im 5. Stock des Hotels. Im Westen die Lechauen, im Süden die Landmarken von Gersthofen und Augsburg, in der Ferne die Gipfel der nördlichen Alpenkette.</p>
-          <p data-i18n="rest.p2"><b>Sonnenterrasse</b> – die große Terrasse lädt zum Speisen und Verweilen ein, mit weitem, unverbautem Blick über die Landschaft.</p>
-          <p data-i18n="rest.p3"><b>Aus der Küche</b> – frisch zubereitete Burger, Pizza mit 35 cm Durchmesser, Salate und Crêpes; Buffets mit Getränken inklusive. Happy Hour an der Bar von 18 bis 20 Uhr.</p>
-          <p class="rest__music" data-i18n="rest.music">Kaffeetrinker genießen einen Latte Macchiato, frisch am Siebträger zubereitet.</p>
+        <div class="rest__text sticky-col" data-rv-group>
+          <p class="kicker rv" data-i18n="rest.kicker">03 · Henry's</p>
+          <h2 id="h-rest" class="rv" data-i18n="rest.h2">Panorama Restaurant im 5. Stock</h2>
+          <p class="rv" style="margin-top:22px" data-i18n="rest.p1"><b>Über den Dächern</b> – im Westen die Lechauen, im Süden die Landmarken von Gersthofen und Augsburg, in der Ferne die Gipfel der nördlichen Alpenkette.</p>
+          <p class="rv" data-i18n="rest.p2"><b>Sonnenterrasse</b> – die große Terrasse lädt zum Speisen und Verweilen ein, mit weitem, unverbautem Blick über die Landschaft.</p>
+          <p class="rv" data-i18n="rest.p3"><b>Aus der Küche</b> – frisch zubereitete Burger, Pizza mit 35 cm Durchmesser, Salate und Crêpes. Happy Hour an der Bar von 18 bis 20 Uhr.</p>
+          <p class="rest__music rv" data-i18n="rest.music">Kaffeetrinker genießen einen Latte Macchiato, frisch am Siebträger zubereitet.</p>
         </div>
       </div>
-      <div class="rest__row2">
-        <figure class="img--16-9">
+      <div class="strip strip--4" data-rv-group>
+        <figure class="img--3-2 rv">
           <picture>
-            <source type="image/webp" srcset="assets/img/buffet-warm-800.webp 800w, assets/img/buffet-warm-1200.webp 1200w" sizes="(max-width: 999px) 100vw, 66vw">
-            <img src="assets/img/buffet-warm-1200.jpg" srcset="assets/img/buffet-warm-800.jpg 800w, assets/img/buffet-warm-1200.jpg 1200w" sizes="(max-width: 999px) 100vw, 66vw" width="1200" height="683" loading="lazy" alt="Warme Speisen am Buffet in beheizten Vitrinen" data-i18n-alt="rest.alt2">
+            <source type="image/webp" srcset="assets/img/henrys-pizza-800.webp 800w, assets/img/henrys-pizza-1200.webp 1200w" sizes="(max-width: 999px) 50vw, 25vw">
+            <img src="assets/img/henrys-pizza-800.jpg" srcset="assets/img/henrys-pizza-800.jpg 800w, assets/img/henrys-pizza-1200.jpg 1200w" sizes="(max-width: 999px) 50vw, 25vw" width="800" height="533" loading="lazy" alt="Pizza und ein Glas Wein auf einem Tisch im Henry's" data-i18n-alt="karte.alt1">
           </picture>
+          <figcaption data-i18n="rest.cap1">Pizza mit 35 cm Durchmesser</figcaption>
         </figure>
-        <figure class="img--3-4">
+        <figure class="img--3-2 rv">
+          <picture>
+            <source type="image/webp" srcset="assets/img/henrys-crepes-800.webp">
+            <img src="assets/img/henrys-crepes-800.jpg" width="800" height="533" loading="lazy" alt="Crêpes mit Beeren und ein Glas Aperol auf der Terrasse" data-i18n-alt="karte.alt3">
+          </picture>
+          <figcaption data-i18n="rest.cap2">Crêpes auf der Sonnenterrasse</figcaption>
+        </figure>
+        <figure class="img--3-2 rv">
           <picture>
             <source type="image/webp" srcset="assets/img/kaffee-siebtraeger-800.webp">
             <img src="assets/img/kaffee-siebtraeger-800.jpg" width="800" height="533" loading="lazy" alt="Mitarbeiterin bereitet Kaffee am Siebträger zu" data-i18n-alt="rest.alt3">
           </picture>
+          <figcaption data-i18n="rest.cap3">Latte Macchiato vom Siebträger</figcaption>
+        </figure>
+        <figure class="img--3-2 rv">
+          <picture>
+            <source type="image/webp" srcset="assets/img/getraenke-zapfen-800.webp 800w, assets/img/getraenke-zapfen-1200.webp 1200w" sizes="(max-width: 999px) 50vw, 25vw">
+            <img src="assets/img/getraenke-zapfen-800.jpg" srcset="assets/img/getraenke-zapfen-800.jpg 800w, assets/img/getraenke-zapfen-1200.jpg 1200w" sizes="(max-width: 999px) 50vw, 25vw" width="800" height="533" loading="lazy" alt="Wein wird am Buffet selbst aus dem Fass gezapft" data-i18n-alt="buf.alt4">
+          </picture>
+          <figcaption data-i18n="rest.cap4">Getränke zum Selberzapfen</figcaption>
         </figure>
       </div>
     </div>
   </section>
 
   <!-- Buffets -->
-  <section class="section" id="buffets" aria-labelledby="h-buffets">
+  <section class="section section--tint" id="buffets" aria-labelledby="h-buffets">
     <div class="wrap">
-      <div class="section__head">
-        <p class="kicker" data-i18n="karte.kicker">Essen &amp; Trinken · laut Angaben des Hauses</p>
-        <h2 id="h-buffets" data-i18n="karte.h2">Buffets mit Getränken inklusive</h2>
-        <p data-i18n="karte.p">Alle Buffets sind inklusive Getränke (Alkoholfreies, Henrys Kaffee, Tee, Bier, Hauswein) zum Selberzapfen. Kinder bis 4 Jahre speisen kostenfrei, 5 bis 10 Jahre mit 50 % Rabatt. Preise laut sonnenhof-augsburg.de, Stand 25. November 2026.</p>
-      </div>
-      <div class="karte">
-        <div>
-          <div class="karte__groups">
-            <div class="karte__group"><h3 data-i18n="karte.g1">Frühstücksbuffet</h3><ul id="menu-fruehstueck"></ul></div>
-            <div class="karte__group"><h3 data-i18n="karte.g2">Mittagsbuffet</h3><ul id="menu-mittag"></ul></div>
-            <div class="karte__group"><h3 data-i18n="karte.g3">Abendbuffet</h3><ul id="menu-abend"></ul></div>
-            <div class="karte__group"><h3 data-i18n="karte.g4">Henry's Karte &amp; Bar</h3><ul id="menu-karte"></ul></div>
-          </div>
-          <p class="karte__note" data-i18n="karte.note">Gruppen und Veranstaltungen werden nach Absprache bewirtet – bitte kommen Sie auf das Haus zu.</p>
+      <div class="buf">
+        <div data-rv-group>
+          <p class="kicker rv" data-i18n="buf.kicker">04 · Buffets</p>
+          <h2 id="h-buffets" class="rv" data-i18n="buf.h2">Buffets mit Getränken inklusive</h2>
+          <p class="rv" style="margin-top:22px" data-i18n="buf.p">Alkoholfreies, Henry's Kaffee, Tee, Bier und Hauswein sind bei jedem Buffet dabei – zum Selberzapfen. Kinder bis 4 Jahre essen kostenfrei, von 5 bis 10 Jahren zum halben Preis.</p>
+          <table class="btable rv">
+            <thead>
+              <tr>
+                <th scope="col" data-i18n="buf.th1">Buffet</th>
+                <th scope="col" data-i18n="buf.th2">Zeiten</th>
+                <th scope="col" class="num" data-i18n="buf.th3">pro Person</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row" data-i18n="buf.r1">Frühstücksbuffet</th>
+                <td data-i18n="buf.r1t">Montag bis Freitag, 6 – 10 Uhr</td>
+                <td class="num">21,00 €</td>
+              </tr>
+              <tr>
+                <th scope="row" data-i18n="buf.r2">Frühstücksbuffet</th>
+                <td data-i18n="buf.r2t">Samstag, Sonn- und Feiertage, 7 – 13 Uhr</td>
+                <td class="num">24,90 €</td>
+              </tr>
+              <tr>
+                <th scope="row" data-i18n="buf.r3">Mittagsbuffet</th>
+                <td data-i18n="buf.r3t">Montag bis Freitag, 12 – 14 Uhr</td>
+                <td class="num" data-i18n="buf.r3p">auf Anfrage</td>
+              </tr>
+              <tr>
+                <th scope="row" data-i18n="buf.r4">Abendbuffet</th>
+                <td data-i18n="buf.r4t">Montag bis Samstag, 18 – 21 Uhr</td>
+                <td class="num">20,00 €</td>
+              </tr>
+            </tbody>
+          </table>
+          <ul class="znotes rv">
+            <li data-i18n="buf.n1">Zum Frühstück: Eierspeisen frisch vom Koch, Brot und Semmeln aus der Hausbäckerei, Müsli, Obst, Wurst und Käse, Heißgetränke und Säfte inklusive.</li>
+            <li data-i18n="buf.n2">Abends: Salate, Suppen, Vorspeisen, warme Speisen – auch vegetarisch und vegan – und Desserts.</li>
+            <li data-i18n="buf.n3">Das Mittagsbuffet richtet das Haus vor allem für Gruppen aus; bitte vorher anfragen. Preise laut sonnenhof-augsburg.de, Stand 25. November 2026.</li>
+          </ul>
         </div>
-        <div class="karte__pics">
-          <figure class="img--3-2">
+        <div class="buf__pics" data-rv-group>
+          <figure class="img--16-9 rv">
             <picture>
-              <source type="image/webp" srcset="assets/img/henrys-pizza-800.webp 800w, assets/img/henrys-pizza-1200.webp 1200w" sizes="(max-width: 999px) 100vw, 40vw">
-              <img src="assets/img/henrys-pizza-1200.jpg" srcset="assets/img/henrys-pizza-800.jpg 800w, assets/img/henrys-pizza-1200.jpg 1200w" sizes="(max-width: 999px) 100vw, 40vw" width="1200" height="800" loading="lazy" alt="Pizza und ein Glas Wein auf einem Tisch im Henry's" data-i18n-alt="karte.alt1">
+              <source type="image/webp" srcset="assets/img/buffet-theke-800.webp 800w, assets/img/buffet-theke-1200.webp 1200w" sizes="(max-width: 999px) 100vw, 46vw">
+              <img src="assets/img/buffet-theke-1200.jpg" srcset="assets/img/buffet-theke-800.jpg 800w, assets/img/buffet-theke-1200.jpg 1200w" sizes="(max-width: 999px) 100vw, 46vw" width="1200" height="675" loading="lazy" alt="Die Buffettheken im Henry's mit gekühlten und beheizten Vitrinen" data-i18n-alt="buf.alt1">
             </picture>
           </figure>
-          <figure class="img--4-3">
+          <figure class="img--4-3 rv">
             <picture>
-              <source type="image/webp" srcset="assets/img/henrys-burger-800.webp">
-              <img src="assets/img/henrys-burger-800.jpg" width="800" height="533" loading="lazy" alt="Burger mit Pommes und Salat auf einem Teller" data-i18n-alt="karte.alt2">
+              <source type="image/webp" srcset="assets/img/buffet-warm-800.webp 800w, assets/img/buffet-warm-1200.webp 1200w" sizes="(max-width: 999px) 50vw, 23vw">
+              <img src="assets/img/buffet-warm-800.jpg" srcset="assets/img/buffet-warm-800.jpg 800w, assets/img/buffet-warm-1200.jpg 1200w" sizes="(max-width: 999px) 50vw, 23vw" width="800" height="455" loading="lazy" alt="Warme Speisen am Buffet in beheizten Vitrinen" data-i18n-alt="buf.alt2">
             </picture>
           </figure>
-          <figure class="img--4-3">
+          <figure class="img--4-3 rv">
             <picture>
-              <source type="image/webp" srcset="assets/img/henrys-crepes-800.webp">
-              <img src="assets/img/henrys-crepes-800.jpg" width="800" height="533" loading="lazy" alt="Crêpes mit Beeren und ein Glas Aperol auf der Terrasse" data-i18n-alt="karte.alt3">
+              <source type="image/webp" srcset="assets/img/buffet-salat-800.webp">
+              <img src="assets/img/buffet-salat-800.jpg" width="800" height="533" loading="lazy" alt="Salatbuffet mit Tomaten, Gurken, Melone und Kräutern" data-i18n-alt="buf.alt3">
             </picture>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bildstreifen -->
+  <figure class="interlude rv">
+    <picture>
+      <source type="image/webp" srcset="assets/img/lobby-lesen-800.webp 800w, assets/img/lobby-lesen-1200.webp 1200w, assets/img/lobby-lesen-1800.webp 1800w" sizes="100vw">
+      <img src="assets/img/lobby-lesen-1200.jpg" srcset="assets/img/lobby-lesen-800.jpg 800w, assets/img/lobby-lesen-1200.jpg 1200w, assets/img/lobby-lesen-1800.jpg 1800w" sizes="100vw" width="1800" height="1012" loading="lazy" alt="Bibliothek in der Lobby mit Regalwand, Sesseln und einem Gast vor den Büchern" data-i18n-alt="inter.alt1">
+    </picture>
+    <figcaption class="wrap" data-i18n="inter.cap1">Die Bibliothek in der Lobby – zum Lesen, Arbeiten oder Warten auf den nächsten Termin.</figcaption>
+  </figure>
+
+  <!-- Geschäftsreise -->
+  <section class="section" id="geschaeft" aria-labelledby="h-geschaeft">
+    <div class="wrap">
+      <div class="grid grid--7-5">
+        <div data-rv-group>
+          <p class="kicker rv" data-i18n="biz.kicker">05 · Geschäftsreise</p>
+          <h2 id="h-geschaeft" class="rv" data-i18n="biz.h2">Früh raus, schnell weiter</h2>
+          <p class="rv" style="margin-top:22px" data-i18n="biz.p">Wer morgens einen Termin hat, frühstückt ab 6 Uhr im 5. Stock und steht kurz darauf auf der B2. Zur A8 sind es wenige Minuten, in die Augsburger Innenstadt rund 11 km, zur Messe Augsburg rund 17 km.</p>
+          <dl class="facts rv">
+            <dt data-i18n="biz.f1">Frühstück ab 6 Uhr</dt><dd data-i18n="biz.f1v">Montag bis Freitag, 6 – 10 Uhr</dd>
+            <dt data-i18n="biz.f2">Rezeption</dt><dd data-i18n="biz.f2v">täglich 7 – 22 Uhr</dd>
+            <dt data-i18n="biz.f3">Arbeiten im Zimmer</dt><dd data-i18n="biz.f3v">Schreibtisch, WLAN, Lärmschutzfenster, Klimaanlage</dd>
+            <dt data-i18n="biz.f4">Fitnessstudio</dt><dd data-i18n="biz.f4v">im Haus, kostenfrei für Hotelgäste</dd>
+            <dt data-i18n="biz.f5">Tageszimmer</dt><dd data-i18n="biz.f5v">bis 4 Stunden, bis zu 70 % günstiger</dd>
+            <dt data-i18n="biz.f6">Abends im Haus</dt><dd data-i18n="biz.f6v">Abendbuffet 18 – 21 Uhr, Bar mit Happy Hour</dd>
+          </dl>
+          <div class="feste__actions rv">
+            <a class="btn" href="mailto:info@sonnenhof-augsburg.de?subject=Tageszimmer" data-i18n="biz.ask">Tageszimmer anfragen</a>
+            <span data-i18n="biz.tel">oder anrufen: +49 821 2071210</span>
+          </div>
+        </div>
+        <div class="picstack sticky-col" data-rv-group>
+          <figure class="img--3-2 rv">
+            <picture>
+              <source type="image/webp" srcset="assets/img/fitness-cardio-800.webp 800w, assets/img/fitness-cardio-1200.webp 1200w" sizes="(max-width: 999px) 50vw, 29vw">
+              <img src="assets/img/fitness-cardio-800.jpg" srcset="assets/img/fitness-cardio-800.jpg 800w, assets/img/fitness-cardio-1200.jpg 1200w" sizes="(max-width: 999px) 50vw, 29vw" width="800" height="600" loading="lazy" alt="Cardiogeräte im Sonnenhof Fitnessstudio im Haus" data-i18n-alt="biz.alt1">
+            </picture>
+            <figcaption data-i18n="biz.cap1">Das Fitnessstudio im Haus</figcaption>
+          </figure>
+          <figure class="img--16-9 rv">
+            <picture>
+              <source type="image/webp" srcset="assets/img/zimmer-komfort-2-800.webp 800w, assets/img/zimmer-komfort-2-1400.webp 1400w" sizes="(max-width: 999px) 50vw, 29vw">
+              <img src="assets/img/zimmer-komfort-2-800.jpg" srcset="assets/img/zimmer-komfort-2-800.jpg 800w, assets/img/zimmer-komfort-2-1400.jpg 1400w" sizes="(max-width: 999px) 50vw, 29vw" width="800" height="455" loading="lazy" alt="Schreibtisch mit Sitzecke und Fernseher im Zimmer" data-i18n-alt="biz.alt2">
+            </picture>
+            <figcaption data-i18n="biz.cap2">Schreibtisch in jedem Zimmer</figcaption>
           </figure>
         </div>
       </div>
@@ -289,86 +464,74 @@
   </section>
 
   <!-- Tagungen -->
-  <section class="section" id="tagungen" aria-labelledby="h-tagungen">
+  <section class="section section--tint" id="tagungen" aria-labelledby="h-tagungen">
     <div class="wrap">
       <div class="grid grid--5-7">
-        <div>
-          <p class="kicker" data-i18n="tagungen.kicker">Tagungen &amp; Events</p>
-          <h2 id="h-tagungen" data-i18n="tagungen.h2">Drei Räume, teilbar auf sechs – ab 20 € pro Person</h2>
-          <p style="margin-top:22px" data-i18n="tagungen.p1">Drei klimatisierte Tagungsräume mit moderner Technik; jeder lässt sich durch eine Trennwand in zwei Räume teilen – bis zu sechs getrennte Bereiche. Die Tagungspauschale inklusive Getränken und Basis-Equipment gibt es ab 20 € pro Person. Auch Hochzeiten, Geburtstage und Firmenfeiern finden hier den passenden Rahmen.</p>
-          <dl class="cap">
+        <div data-rv-group>
+          <p class="kicker rv" data-i18n="tagungen.kicker">06 · Tagungen &amp; Feiern</p>
+          <h2 id="h-tagungen" class="rv" data-i18n="tagungen.h2">Drei Räume, teilbar auf sechs – ab 20 € pro Person</h2>
+          <p class="rv" style="margin-top:22px" data-i18n="tagungen.p1">Drei klimatisierte Tagungsräume mit moderner Technik; jeder lässt sich durch eine Trennwand teilen – so entstehen bis zu sechs getrennte Bereiche. Die Tagungspauschale inklusive Getränken und Basis-Equipment gibt es ab 20 € pro Person.</p>
+          <p class="rv" data-i18n="tagungen.p2">Tagung, Buffet und Übernachtung liegen im selben Haus – Ihre Gäste wechseln für nichts das Gebäude. Auch Hochzeiten, Geburtstage und Firmenfeiern finden hier den passenden Rahmen.</p>
+          <dl class="facts rv">
             <dt data-i18n="tagungen.c1">Tagungsraum Sky (5. OG)</dt><dd data-i18n="tagungen.c1v">192 m², bis 150 Personen</dd>
             <dt data-i18n="tagungen.c2">Raum Augsburg (EG)</dt><dd data-i18n="tagungen.c2v">63 m² oder 2 × 31,5 m²</dd>
             <dt data-i18n="tagungen.c3">Raum Bodensee (EG)</dt><dd data-i18n="tagungen.c3v">58 m² oder 2 × 29 m²</dd>
             <dt data-i18n="tagungen.c4">Tagungspauschale</dt><dd data-i18n="tagungen.c4v">ab 20 € pro Person</dd>
+            <dt data-i18n="tagungen.c5">Verpflegung</dt><dd data-i18n="tagungen.c5v">Buffets aus dem eigenen Haus</dd>
           </dl>
-          <div class="feste__actions">
+          <div class="feste__actions rv">
             <a class="btn" href="mailto:info@sonnenhof-augsburg.de?subject=Tagungsanfrage" data-i18n="tagungen.ask">Tagung anfragen</a>
             <span data-i18n="tagungen.tel">oder anrufen: +49 821 2071210</span>
           </div>
         </div>
-        <figure class="img--4-3">
+        <figure class="img--4-3 rv">
           <picture>
             <source type="image/webp" srcset="assets/img/tagung-sky-800.webp 800w, assets/img/tagung-sky-1400.webp 1400w" sizes="(max-width: 999px) 100vw, 58vw">
-            <img src="assets/img/tagung-sky-1400.jpg" srcset="assets/img/tagung-sky-800.jpg 800w, assets/img/tagung-sky-1400.jpg 1400w" sizes="(max-width: 999px) 100vw, 58vw" width="1400" height="796" loading="lazy" alt="Der Tagungsraum Sky im 5. OG mit Parkettboden und Fensterfront" data-i18n-alt="tagungen.alt1">
+            <img src="assets/img/tagung-sky-1400.jpg" srcset="assets/img/tagung-sky-800.jpg 800w, assets/img/tagung-sky-1400.jpg 1400w" sizes="(max-width: 999px) 100vw, 58vw" width="1400" height="796" loading="lazy" alt="Der Tagungsraum Sky im 5. OG mit Stuhlreihen und Fensterfront" data-i18n-alt="tagungen.alt1">
           </picture>
+          <figcaption data-i18n="tagungen.cap1">Tagungsraum Sky im 5. OG – bis 150 Personen</figcaption>
         </figure>
       </div>
-      <div class="feste__pics">
-        <figure class="img--3-2">
+      <div class="strip strip--3" data-rv-group>
+        <figure class="img--3-2 rv">
           <picture>
-            <source type="image/webp" srcset="assets/img/tagung-stuhlreihen-800.webp 800w, assets/img/tagung-stuhlreihen-1200.webp 1200w" sizes="(max-width: 999px) 100vw, 50vw">
-            <img src="assets/img/tagung-stuhlreihen-1200.jpg" srcset="assets/img/tagung-stuhlreihen-800.jpg 800w, assets/img/tagung-stuhlreihen-1200.jpg 1200w" sizes="(max-width: 999px) 100vw, 50vw" width="1200" height="800" loading="lazy" alt="Stuhlreihen in Grün, Orange und Gelb im Tagungsraum" data-i18n-alt="tagungen.alt2">
+            <source type="image/webp" srcset="assets/img/tagung-stuhlreihen-800.webp 800w, assets/img/tagung-stuhlreihen-1200.webp 1200w" sizes="(max-width: 999px) 50vw, 31vw">
+            <img src="assets/img/tagung-stuhlreihen-800.jpg" srcset="assets/img/tagung-stuhlreihen-800.jpg 800w, assets/img/tagung-stuhlreihen-1200.jpg 1200w" sizes="(max-width: 999px) 50vw, 31vw" width="800" height="533" loading="lazy" alt="Stuhlreihen in Grün, Orange und Gelb im Tagungsraum" data-i18n-alt="tagungen.alt2">
           </picture>
+          <figcaption data-i18n="tagungen.cap2">Reihenbestuhlung</figcaption>
         </figure>
-        <figure class="img--3-2">
+        <figure class="img--3-2 rv">
           <picture>
-            <source type="image/webp" srcset="assets/img/tagung-u-form-800.webp 800w, assets/img/tagung-u-form-1200.webp 1200w" sizes="(max-width: 999px) 100vw, 50vw">
-            <img src="assets/img/tagung-u-form-1200.jpg" srcset="assets/img/tagung-u-form-800.jpg 800w, assets/img/tagung-u-form-1200.jpg 1200w" sizes="(max-width: 999px) 100vw, 50vw" width="1200" height="683" loading="lazy" alt="Konferenztisch in U-Form mit bunten Stühlen und Unterlagen" data-i18n-alt="tagungen.alt3">
+            <source type="image/webp" srcset="assets/img/tagung-u-form-800.webp 800w, assets/img/tagung-u-form-1200.webp 1200w" sizes="(max-width: 999px) 50vw, 31vw">
+            <img src="assets/img/tagung-u-form-800.jpg" srcset="assets/img/tagung-u-form-800.jpg 800w, assets/img/tagung-u-form-1200.jpg 1200w" sizes="(max-width: 999px) 50vw, 31vw" width="800" height="455" loading="lazy" alt="Konferenztisch in U-Form mit bunten Stühlen und Unterlagen" data-i18n-alt="tagungen.alt3">
           </picture>
+          <figcaption data-i18n="tagungen.cap3">Konferenz in U-Form</figcaption>
+        </figure>
+        <figure class="img--3-2 rv">
+          <picture>
+            <source type="image/webp" srcset="assets/img/fruehstueck-tisch-800.webp 800w, assets/img/fruehstueck-tisch-1200.webp 1200w" sizes="(max-width: 999px) 50vw, 31vw">
+            <img src="assets/img/fruehstueck-tisch-800.jpg" srcset="assets/img/fruehstueck-tisch-800.jpg 800w, assets/img/fruehstueck-tisch-1200.jpg 1200w" sizes="(max-width: 999px) 50vw, 31vw" width="800" height="455" loading="lazy" alt="Gedeckter Tagungstisch mit Obst, Gläsern und Unterlagen" data-i18n-alt="tagungen.alt4">
+          </picture>
+          <figcaption data-i18n="tagungen.cap4">Obst und Getränke am Platz</figcaption>
         </figure>
       </div>
     </div>
   </section>
 
-  <!-- Das Haus -->
-  <section class="section" id="haus" aria-labelledby="h-haus">
+  <!-- Auszeichnungen -->
+  <section class="section" id="auszeichnungen" aria-labelledby="h-aus">
     <div class="wrap">
-      <div class="grid grid--7-5">
-        <div class="haus__pics">
-          <figure class="img--4-3" style="grid-column:1/-1">
-            <picture>
-              <source type="image/webp" srcset="assets/img/lobby-bibliothek-800.webp 800w, assets/img/lobby-bibliothek-1200.webp 1200w" sizes="(max-width: 999px) 100vw, 58vw">
-              <img src="assets/img/lobby-bibliothek-1200.jpg" srcset="assets/img/lobby-bibliothek-800.jpg 800w, assets/img/lobby-bibliothek-1200.jpg 1200w" sizes="(max-width: 999px) 100vw, 58vw" width="1200" height="683" loading="lazy" alt="Leseecke mit Bücherregalen und Sesseln im Hotel" data-i18n-alt="haus.alt1">
-            </picture>
-            <figcaption data-i18n="haus.cap1">Die Leseecke</figcaption>
-          </figure>
-          <figure class="img--4-3">
-            <picture>
-              <source type="image/webp" srcset="assets/img/fitness-geraete-800.webp">
-              <img src="assets/img/fitness-geraete-800.jpg" width="800" height="533" loading="lazy" alt="Trainingsgeräte im Sonnenhof Fitnessstudio" data-i18n-alt="haus.alt2">
-            </picture>
-            <figcaption data-i18n="haus.cap2">Das Sonnenhof Fitnessstudio</figcaption>
-          </figure>
-          <figure class="img--4-3">
-            <picture>
-              <source type="image/webp" srcset="assets/img/lobby-service-800.webp">
-              <img src="assets/img/lobby-service-800.jpg" width="800" height="455" loading="lazy" alt="Kaffee wird am Tisch in der Lobby serviert" data-i18n-alt="haus.alt3">
-            </picture>
-            <figcaption data-i18n="haus.cap3">Service im Haus</figcaption>
-          </figure>
-        </div>
-        <div class="haus__text">
-          <p class="kicker" data-i18n="haus.kicker">Das Haus</p>
-          <h2 id="h-haus" data-i18n="haus.h2">Neubau von 2019 – mit Fitnessstudio im Haus</h2>
-          <p style="margin-top:22px" data-i18n="haus.p1">Das Augsburg-Hotel Sonnenhof wurde im Sommer 2019 eröffnet: ein moderner Neubau mit 95 großzügigen Doppelzimmern und einer Suite im Gewerbepark B2 in Gersthofen.</p>
-          <p data-i18n="haus.p2">Das hauseigene Sonnenhof Fitnessstudio mit modernen MATRIX-Geräten steht Hotelgästen kostenfrei offen. Tageszimmer (Dayuse) gibt es für bis zu vier Stunden – ideal zwischen zwei Terminen oder vor dem Flug. Gutscheine für Hotel und Restaurant lassen sich online bestellen.</p>
-          <ul class="quicklinks">
-            <li><a href="https://www.sonnenhof-fitness.de" target="_blank" rel="noopener" data-i18n="haus.l1">Sonnenhof Fitnessstudio (sonnenhof-fitness.de)</a></li>
-            <li><a href="https://secure.bonvito.net/consumer/discounts.php/voucherOnlineOrder/46270" target="_blank" rel="noopener" data-i18n="haus.l2">Gutscheine online bestellen</a></li>
-          </ul>
-        </div>
+      <div class="section__head" data-rv-group>
+        <p class="kicker rv" data-i18n="award.kicker">Auszeichnungen</p>
+        <h2 id="h-aus" class="rv" data-i18n="award.h2">Ausgezeichnet und empfohlen</h2>
       </div>
+      <dl class="awards" data-rv-group>
+        <div class="award rv"><dt>8,9</dt><dd data-i18n="award.a1">Booking.com Traveller Review Award 2023</dd></div>
+        <div class="award rv"><dt>5,8 / 6</dt><dd data-i18n="award.a2">HolidayCheck «Recommended» 2022</dd></div>
+        <div class="award rv"><dt>2021 | 2022</dt><dd data-i18n="award.a3">Mitglied «Top 250 Tagungshotels Deutschland»</dd></div>
+        <div class="award rv"><dt data-i18n="award.n4">Travel Awards</dt><dd data-i18n="award.a4">KAYAK Travel Awards</dd></div>
+      </dl>
+      <p class="src rv" data-i18n="award.src">Quelle: die Auszeichnungs-Siegel auf sonnenhof-augsburg.de, abgerufen am 25. November 2026. Aktuelle Bewertungszahlen trägt das Haus nach.</p>
     </div>
   </section>
 
@@ -376,21 +539,25 @@
   <section class="section" id="lage" aria-labelledby="h-lage">
     <div class="wrap">
       <div class="grid grid--5-7">
-        <div>
-          <p class="kicker" data-i18n="lage.kicker">Lage &amp; Anreise</p>
-          <h2 id="h-lage" data-i18n="lage.h2">Direkt am Kreuz Augsburg-West</h2>
-          <p style="margin-top:22px" data-i18n="lage.p1">Das Hotel steht im Gewerbepark B2 in Gersthofen, mit direkter Anbindung an die B2 und die A8. Nach Augsburg hinein sind es rund 11 km, zur Messe Augsburg rund 17 km, nach München etwa 70 km – praktisch für Messegäste, Projektteams und alle, die morgens schnell weiterkommen wollen.</p>
-          <dl class="cap">
-            <dt data-i18n="lage.d1">Augsburger Innenstadt</dt><dd data-i18n="lage.d1v">rund 11 km</dd>
-            <dt data-i18n="lage.d2">Messe Augsburg</dt><dd data-i18n="lage.d2v">rund 17 km</dd>
-            <dt data-i18n="lage.d3">München</dt><dd data-i18n="lage.d3v">rund 70 km</dd>
+        <div data-rv-group>
+          <p class="kicker rv" data-i18n="lage.kicker">07 · Lage &amp; Anreise</p>
+          <h2 id="h-lage" class="rv" data-i18n="lage.h2">Direkt am Kreuz Augsburg-West</h2>
+          <p class="rv" style="margin-top:22px" data-i18n="lage.p1">Das Hotel steht im Gewerbepark B2 in Gersthofen, mit direkter Anbindung an die B2 und die A8. Nach Augsburg hinein, zur Messe oder weiter nach München geht es ohne Umweg durch die Stadt.</p>
+          <dl class="facts rv">
+            <dt data-i18n="lage.d1">Augsburg Hauptbahnhof</dt><dd data-i18n="lage.d1v">rund 11 km · 15 Min.</dd>
+            <dt data-i18n="lage.d2">Messe Augsburg</dt><dd data-i18n="lage.d2v">rund 17 km · 20 Min.</dd>
+            <dt data-i18n="lage.d3">München Hauptbahnhof</dt><dd data-i18n="lage.d3v">rund 70 km · 50 Min.</dd>
+            <dt data-i18n="lage.d4">Messe München</dt><dd data-i18n="lage.d4v">rund 90 km · 55 Min.</dd>
+            <dt data-i18n="lage.d5">Flughafen München</dt><dd data-i18n="lage.d5v">rund 92 km · 55 Min.</dd>
           </dl>
+          <p class="src rv" data-i18n="lage.src">Fahrzeiten mit dem Auto laut OpenStreetMap-Router, Stand 25. November 2026, ohne Verkehr.</p>
         </div>
-        <figure class="img--3-2">
+        <figure class="img--3-2 rv">
           <picture>
             <source type="image/webp" srcset="assets/img/haus-fassade-800.webp 800w, assets/img/haus-fassade-1400.webp 1400w" sizes="(max-width: 999px) 100vw, 58vw">
             <img src="assets/img/haus-fassade-1400.jpg" srcset="assets/img/haus-fassade-800.jpg 800w, assets/img/haus-fassade-1400.jpg 1400w" sizes="(max-width: 999px) 100vw, 58vw" width="1400" height="796" loading="lazy" alt="Die Fassade des Hotels mit einer Metallskulptur vor dem Eingang" data-i18n-alt="lage.alt1">
           </picture>
+          <figcaption data-i18n="lage.cap1">Das Haus im Gewerbepark B2</figcaption>
         </figure>
       </div>
       <div class="anreise" id="anreise">
@@ -463,7 +630,7 @@
   </div>
 </div>
 
-<script src="assets/js/i18n.js?v=1"></script>
-<script src="assets/js/app.js?v=1"></script>
+<script src="assets/js/i18n.js?v=2"></script>
+<script src="assets/js/app.js?v=2"></script>
 </body>
 </html>

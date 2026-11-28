@@ -20,6 +20,7 @@
   var LANGS = ['de', 'en'];
   var LOCALE = { de: 'de-DE', en: 'en-GB' };
   var lang = 'de';
+  var revealStarted = false;
   var memStore = {};
   function store(key, val) {
     try {
@@ -63,12 +64,12 @@
     document.title = meta.title;
     var md = $('meta[name="description"]');
     if (md) md.content = meta.desc;
-    renderMenu();
     renderRoomTiles();
     renderOpen();
     if (!$('#bookModal').hidden) renderBook();
     if (!$('#roomModal').hidden && roomOpen) renderRoomModal();
     typo(document.body);
+    if (revealStarted) initReveal();
   }
   function setLang(l) {
     lang = LANGS.indexOf(l) >= 0 ? l : 'de';
@@ -145,27 +146,13 @@
   }
   function roomById(id) { return ROOMS.filter(function (r) { return r.id === id; })[0]; }
 
-  /* ---------- Buffets ---------- */
-  function renderMenu() {
-    var li = { de: 0, en: 1 }[lang];
-    D.MENU.forEach(function (g) {
-      var box = $('#menu-' + g.id);
-      if (!box) return;
-      box.innerHTML = g.items.map(function (it) {
-        return '<li><span class="karte__name">' + esc(it[li]) + '</span>' +
-          (it[2] ? '<span class="karte__dots" aria-hidden="true"></span><span class="karte__price">' + esc(it[2]) + '</span>' : '') +
-          '</li>';
-      }).join('');
-    });
-  }
-
   /* ---------- Zimmer-Kacheln ---------- */
   function renderRoomTiles() {
     var box = $('#roomTiles');
     if (!box) return;
     box.innerHTML = ROOMS.map(function (r) {
       var l = L(r);
-      return '<article class="tile tile--' + r.id + '">' +
+      return '<article class="tile rv tile--' + r.id + '">' +
         '<button class="tile__img" type="button" data-room-open="' + r.id + '" aria-label="' + esc(t('room.details') + ': ' + l.name) + '">' +
         pic(r.imgs[0], r.id === 'standard' ? 1400 : 800, l.alts[0]) + '</button>' +
         '<div class="tile__text"><h3>' + esc(l.name) + '</h3><p>' + esc(l.cap) + '</p>' +
@@ -511,6 +498,28 @@
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', function () { if (window.innerWidth >= 1000) toggleMenu(false); });
 
+  /* ---------- Einblenden beim Scrollen ----------
+     Versteckt wird nur unter html.js (Inline-Skript im <head>); ohne JS ist alles sichtbar.
+     prefers-reduced-motion: alles sofort einblenden, keine Bewegung. */
+  function initReveal() {
+    revealStarted = true;
+    var all = $$('.rv');
+    if (!all.length) return;
+    if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      all.forEach(function (el) { el.classList.add('rv--in'); });
+      return;
+    }
+    $$('[data-rv-group]').forEach(function (g) {
+      $$('.rv', g).forEach(function (el, i) { el.style.transitionDelay = Math.min(i * 70, 420) + 'ms'; });
+    });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add('rv--in'); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -5% 0px' });
+    all.forEach(function (el) { io.observe(el); });
+  }
+
   /* ---------- Start ---------- */
   rememberGerman();
   var q = /[?&]lang=(de|en)\b/.exec(window.location.search);
@@ -519,5 +528,6 @@
   if (q) store('sonnenhof-lang', lang);
   applyLang();
   onScroll();
+  initReveal();
   setInterval(renderOpen, 60000);
 })();
