@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Stadthotel Garni Augsburger Hof · Landsberg am Lech · Mitten in der Altstadt, seit 1632</title>
-  <meta name="description" content="Familiengeführtes Stadthotel Garni in der Altstadt von Landsberg am Lech: Zimmer im Landhausstil, Apartment für bis zu 4 Personen, Frühstücksbuffet ab 6.30 Uhr, Self-Check-In. Rund 200 m vom Hauptplatz.">
+  <title>Stadthotel Garni Augsburger Hof · Landsberg am Lech · Altstadthaus von 1632</title>
+  <meta name="description" content="Stadthotel Garni in der Altstadt von Landsberg am Lech: Zimmer im Landhausstil, Apartment für bis zu 4 Personen, Frühstücksbuffet ab 6.30 Uhr, Self-Check-In. Rund 200 m vom Hauptplatz, das Haus wurde 1632 erstmals urkundlich erwähnt.">
   <!-- Beta-Vorschau unter buuq.de/augsburger-hof/: nicht indexieren. Beim Umzug auf die Domain des Hauses canonical/OG/hreflang umstellen -->
   <meta name="robots" content="noindex, nofollow">
   <link rel="canonical" href="https://buuq.de/augsburger-hof/">
@@ -16,7 +16,7 @@
   <meta property="og:locale" content="de_DE">
   <meta property="og:site_name" content="Stadthotel Garni Augsburger Hof">
   <meta property="og:title" content="Stadthotel Garni Augsburger Hof · Beta-Vorschau der neuen Website">
-  <meta property="og:description" content="Mitten in der Altstadt von Landsberg am Lech, seit 1632. Zimmer im Landhausstil, Frühstücksbuffet, Self-Check-In. Direkt anfragen.">
+  <meta property="og:description" content="Mitten in der Altstadt von Landsberg am Lech, in einem Haus von 1632. Zimmer im Landhausstil, Frühstück ab 6.30 Uhr, Self-Check-In.">
   <meta property="og:url" content="https://buuq.de/augsburger-hof/">
   <meta property="og:image" content="https://buuq.de/augsburger-hof/assets/img/og-image.jpg">
   <meta property="og:image:width" content="1200">
@@ -28,10 +28,12 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <meta name="theme-color" content="#f6f3ed">
 
+  <script>document.documentElement.classList.add('js');</script>
+
   <link rel="preload" href="assets/fonts/Geist-var-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/SourceSerif4-var-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/img/haus-1200.webp" as="image" type="image/webp" fetchpriority="high">
-  <link rel="stylesheet" href="assets/css/styles.css?v=1">
+  <link rel="preload" href="assets/img/fassade-1200.webp" as="image" type="image/webp" fetchpriority="high">
+  <link rel="stylesheet" href="assets/css/styles.css?v=2">
 
   <script type="application/ld+json">
   {
@@ -83,9 +85,10 @@
     <span class="brand__sub" data-i18n="brand.sub">Stadthotel Garni · Landsberg am Lech</span>
   </a>
   <nav class="nav" aria-label="Hauptnavigation">
+    <a href="#altstadt" data-i18n="nav.house">Das Haus</a>
     <a href="#zimmer" data-i18n="nav.rooms">Zimmer</a>
+    <a href="#fruehstueck" data-i18n="nav.breakfast">Frühstück</a>
     <a href="#parken" data-i18n="nav.parking">Parken</a>
-    <a href="#haus" data-i18n="nav.house">Frühstück &amp; Haus</a>
     <a href="#geschichte" data-i18n="nav.history">Geschichte</a>
     <a href="#anreise" data-i18n="nav.arrival">Anreise</a>
   </nav>
@@ -105,9 +108,10 @@
 
 <div class="menu" id="menu" hidden>
   <nav class="menu__nav" aria-label="Menü">
+    <a href="#altstadt" data-i18n="nav.house">Das Haus</a>
     <a href="#zimmer" data-i18n="nav.rooms">Zimmer</a>
+    <a href="#fruehstueck" data-i18n="nav.breakfast">Frühstück</a>
     <a href="#parken" data-i18n="nav.parking">Parken</a>
-    <a href="#haus" data-i18n="nav.house">Frühstück &amp; Haus</a>
     <a href="#geschichte" data-i18n="nav.history">Geschichte</a>
     <a href="#anreise" data-i18n="nav.arrival">Anreise</a>
   </nav>
@@ -122,228 +126,441 @@
 
 <main id="top">
 
-  <!-- Erster Bildschirm: Tafel mit Entfernungen und Zeiten + ein Foto des Hauses -->
+  <!-- 01 Erster Bildschirm: Text links, angeschnittenes Foto des Hauses rechts -->
   <section class="hero" aria-labelledby="h1">
     <div class="hero__text">
-      <p class="hero__kicker" data-i18n="hero.kicker">Stadthotel Garni Augsburger Hof · Altstadt von Landsberg am Lech</p>
-      <h1 id="h1" data-i18n="hero.title">Mitten in der Altstadt. In einem Haus, das seit 1632 Gäste kennt.</h1>
-      <p class="hero__lead" data-i18n="hero.lead">Ein familiengeführtes Stadthotel Garni in der Schlossergasse: Zimmer im Landhausstil,
-        ein Apartment für bis zu vier Personen und ein Frühstücksbuffet mit regionalen Produkten. Gäste bewerten das Haus
-        auf TripAdvisor mit 4,4 von 5.</p>
-
-      <dl class="board" aria-label="Entfernungen und Zeiten">
-        <div class="board__row">
-          <dt><span data-i18n="board.r1">Hauptplatz mit historischem Rathaus</span><small data-i18n="board.r1s">rund 3 Minuten zu Fuß</small></dt>
-          <dd data-i18n="board.r1v">200 m</dd>
-        </div>
-        <div class="board__row">
-          <dt><span data-i18n="board.r2">Bahnhof Landsberg (Lech)</span><small data-i18n="board.r2s">rund 9 Minuten zu Fuß</small></dt>
-          <dd data-i18n="board.r2v">750 m</dd>
-        </div>
-        <div class="board__row">
-          <dt><span data-i18n="board.r3">Self-Check-In</span><small data-i18n="board.r3s">anreisen, wann es Ihnen passt</small></dt>
-          <dd data-i18n="board.r3v">ab 15 Uhr</dd>
-        </div>
-        <div class="board__row">
-          <dt><span data-i18n="board.r4">Frühstücksbuffet unter der Woche</span><small data-i18n="board.r4s">Sa, So und feiertags ab 7.30 Uhr</small></dt>
-          <dd data-i18n="board.r4v">ab 6.30 Uhr</dd>
-        </div>
-      </dl>
-
+      <p class="hero__kicker" data-i18n="hero.kicker">Stadthotel Garni · Schlossergasse 378 · Landsberg am Lech</p>
+      <h1 id="h1" data-i18n="hero.title">Ein Haus von 1632, zwei Gassen vom Hauptplatz.</h1>
+      <p class="hero__lead" data-i18n="hero.lead">Vier Zimmerkategorien im Landhausstil und ein Apartment für bis zu vier Personen.
+        Frühstücksbuffet ab 6.30 Uhr, Self-Check-In statt Rezeptionszeiten, abschließbarer Fahrradraum. Vom Haustor sind
+        es rund 200 Meter bis zum Hauptplatz.</p>
       <div class="hero__actions">
         <button class="btn btn--primary" type="button" data-book data-i18n="hero.book">Zimmer anfragen</button>
         <a class="btn" href="#zimmer" data-i18n="hero.rooms">Zimmer ansehen</a>
       </div>
+      <p class="hero__note" data-i18n="hero.note">Keine Vorkasse, keine Portalgebühr: Sie fragen direkt beim Haus an.</p>
     </div>
     <figure class="hero__photo">
       <picture>
-        <source type="image/webp" srcset="assets/img/haus-600.webp 600w, assets/img/haus-1200.webp 1200w, assets/img/haus-1400.webp 1400w" sizes="(min-width: 1024px) 50vw, 100vw">
-        <img src="assets/img/haus-1200.jpg" srcset="assets/img/haus-600.jpg 600w, assets/img/haus-1200.jpg 1200w, assets/img/haus-1400.jpg 1400w" sizes="(min-width: 1024px) 50vw, 100vw"
-             width="1200" height="800" fetchpriority="high" decoding="async"
-             alt="Stadthotel Garni Augsburger Hof: gelbes Altstadthaus mit grünen Fensterläden und Blumenkästen in der Schlossergasse" data-i18n-alt="hero.alt">
+        <source type="image/webp" srcset="assets/img/fassade-600.webp 600w, assets/img/fassade-1200.webp 1200w, assets/img/fassade-1600.webp 1600w" sizes="(min-width: 1024px) 52vw, 100vw">
+        <img src="assets/img/fassade-1200.jpg" srcset="assets/img/fassade-600.jpg 600w, assets/img/fassade-1200.jpg 1200w, assets/img/fassade-1600.jpg 1600w" sizes="(min-width: 1024px) 52vw, 100vw"
+             width="1600" height="900" fetchpriority="high" decoding="async"
+             alt="Der Augsburger Hof in der Schlossergasse: gelbes Altstadthaus mit grünen Fensterläden und Blumenkästen" data-i18n-alt="hero.alt">
       </picture>
-      <figcaption data-i18n="hero.cap">Schlossergasse 378: das gelbe Haus mit den grünen Fensterläden, zwei Gassen vom Hauptplatz.</figcaption>
+      <figcaption data-i18n="hero.cap">Schlossergasse 378, Landsberg am Lech.</figcaption>
     </figure>
   </section>
 
-  <!-- Zimmer: vier Kategorien, Preise bewusst auf Anfrage -->
-  <section class="sec" id="zimmer" aria-labelledby="h-zimmer">
-    <div class="sec__head">
-      <h2 id="h-zimmer" data-i18n="rooms.title">Zimmer und Apartment</h2>
-      <p class="lead" data-i18n="rooms.lead">Vier Zimmerkategorien im Landhausstil – dazu ein großzügiges Apartment mit Kitchenette für
-        bis zu vier Personen. Preise und Verfügbarkeit bestätigt das Haus auf Ihre Anfrage; diese Vorschau nennt bewusst keine Preise.</p>
-    </div>
-    <div class="prices">
-      <div class="prices__table">
-      <table class="pt">
-        <thead>
-          <tr>
-            <th scope="col" data-i18n="rooms.h1">Kategorie</th>
-            <th scope="col" data-i18n="rooms.h2">Betten</th>
-            <th scope="col" data-i18n="rooms.h3">Geeignet für</th>
-            <th scope="col"><span class="vh" data-i18n="rooms.h5">Aktionen</span></th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <th scope="row"><button type="button" class="pt__name" data-room-open="ez"><b data-i18n="rooms.ez">Einzelzimmer</b>
-              <small data-i18n="rooms.ez.s">kompakt · neues Bett, 1,40 m breit</small></button></th>
-            <td data-label="Betten" data-i18n-label="rooms.h2"><b data-i18n="rooms.ez.b">1 Bett, 1,40 × 2,00 m</b></td>
-            <td data-label="Geeignet für" data-i18n-label="rooms.h3" data-i18n="rooms.ez.g">1 Person</td>
-            <td class="pt__act"><button type="button" class="link" data-room-open="ez" data-i18n="rooms.details">Details</button>
-              <button type="button" class="btn btn--primary btn--small" data-book data-room="ez" data-i18n="rooms.book">Anfragen</button></td>
-          </tr>
-          <tr>
-            <th scope="row"><button type="button" class="pt__name" data-room-open="dz"><b data-i18n="rooms.dz">Doppelzimmer</b>
-              <small data-i18n="rooms.dz.s">Landhausstil · Doppelbett</small></button></th>
-            <td data-label="Betten" data-i18n-label="rooms.h2"><b data-i18n="rooms.dz.b">Doppelbett, 1,80 × 2,00 m</b></td>
-            <td data-label="Geeignet für" data-i18n-label="rooms.h3" data-i18n="rooms.dz.g">1–2 Personen</td>
-            <td class="pt__act"><button type="button" class="link" data-room-open="dz" data-i18n="rooms.details">Details</button>
-              <button type="button" class="btn btn--primary btn--small" data-book data-room="dz" data-i18n="rooms.book">Anfragen</button></td>
-          </tr>
-          <tr>
-            <th scope="row"><button type="button" class="pt__name" data-room-open="zweibett"><b data-i18n="rooms.tw">Zweibett-Zimmer</b>
-              <small data-i18n="rooms.tw.s">zwei getrennte Betten</small></button></th>
-            <td data-label="Betten" data-i18n-label="rooms.h2"><b data-i18n="rooms.tw.b">2 Betten, je 1,00 × 2,00 m</b></td>
-            <td data-label="Geeignet für" data-i18n-label="rooms.h3" data-i18n="rooms.tw.g">2 Personen</td>
-            <td class="pt__act"><button type="button" class="link" data-room-open="zweibett" data-i18n="rooms.details">Details</button>
-              <button type="button" class="btn btn--primary btn--small" data-book data-room="zweibett" data-i18n="rooms.book">Anfragen</button></td>
-          </tr>
-          <tr>
-            <th scope="row"><button type="button" class="pt__name" data-room-open="fam"><b data-i18n="rooms.fam">Familienzimmer</b>
-              <small data-i18n="rooms.fam.s">Doppelbett und Etagenbett</small></button></th>
-            <td data-label="Betten" data-i18n-label="rooms.h2"><b data-i18n="rooms.fam.b">1,80 × 2,00 m + Etagenbett</b></td>
-            <td data-label="Geeignet für" data-i18n-label="rooms.h3" data-i18n="rooms.fam.g">bis 4 Personen</td>
-            <td class="pt__act"><button type="button" class="link" data-room-open="fam" data-i18n="rooms.details">Details</button>
-              <button type="button" class="btn btn--primary btn--small" data-book data-room="fam" data-i18n="rooms.book">Anfragen</button></td>
-          </tr>
-        </tbody>
-      </table>
-      <p class="prices__note" data-i18n="rooms.note">Check-in ab 15 Uhr (Self-Check-In), Early Check-in gegen Aufpreis. Check-out unter der
-        Woche bis 10 Uhr, am Wochenende bis 10.30 Uhr. Das Apartment mit Kitchenette für bis zu vier Personen gibt es auf Anfrage.</p>
+  <!-- 02 Zahlenleiste: nur Belegtes -->
+  <section class="stats" aria-label="Zahlen zum Haus" data-rv-group>
+    <dl class="stats__row">
+      <div class="stats__i rv"><dt data-i18n="st.1">1632</dt><dd data-i18n="st.1s">erste urkundliche Erwähnung des Hauses</dd></div>
+      <div class="stats__i rv"><dt data-i18n="st.2">200 m</dt><dd data-i18n="st.2s">bis zum Hauptplatz mit dem Rathaus</dd></div>
+      <div class="stats__i rv"><dt data-i18n="st.3">ab 15 Uhr</dt><dd data-i18n="st.3s">Self-Check-In, ohne Rezeptionszeiten</dd></div>
+      <div class="stats__i rv"><dt data-i18n="st.4">ab 6.30 Uhr</dt><dd data-i18n="st.4s">Frühstücksbuffet von Montag bis Freitag</dd></div>
+    </dl>
+  </section>
+
+  <!-- 03 Vollbild-Band: Fassade im Sommer -->
+  <figure class="band rv">
+    <picture>
+      <source type="image/webp" srcset="assets/img/band-fassade-900.webp 900w, assets/img/band-fassade-1500.webp 1500w" sizes="100vw">
+      <img src="assets/img/band-fassade-1500.jpg" srcset="assets/img/band-fassade-900.jpg 900w, assets/img/band-fassade-1500.jpg 1500w" sizes="100vw"
+           width="1500" height="625" loading="lazy" decoding="async"
+           alt="Fassade des Augsburger Hofs mit grünen Fensterläden, Blumenkästen und bayerischer Fahne" data-i18n-alt="band1.alt">
+    </picture>
+    <figcaption class="band__cap"><b data-i18n="band1.t">Die Schlossergasse im Sommer</b>
+      <small data-i18n="band1.s">Fensterläden, Geranien und die bayerische Fahne – das Haus zeigt sich, wie es ist.</small></figcaption>
+  </figure>
+
+  <!-- 04 Lage und Haus: kurze Spalte bleibt stehen -->
+  <section class="sec" id="altstadt" aria-labelledby="h-alt">
+    <div class="split">
+      <div class="split__text sticky-col rv">
+        <p class="eyebrow" data-i18n="alt.kick">01 — Die Lage</p>
+        <h2 id="h-alt" data-i18n="alt.title">Mitten in der Altstadt, trotzdem ruhig</h2>
+        <p data-i18n="alt.p1">Die Schlossergasse liegt oberhalb des Hauptplatzes, abseits der Durchfahrt. Restaurants, Cafés und
+          die Sehenswürdigkeiten der Altstadt erreichen Sie zu Fuß; das Auto bleibt, wo es steht.</p>
+        <dl class="mini">
+          <div><dt data-i18n="alt.d1">Hauptplatz mit Rathaus</dt><dd data-i18n="alt.d1v">rund 200 m</dd></div>
+          <div><dt data-i18n="alt.d2">Bahnhof Landsberg (Lech)</dt><dd data-i18n="alt.d2v">rund 750 m</dd></div>
+          <div><dt data-i18n="alt.d3">Parkgarage Schlossberg</dt><dd data-i18n="alt.d3v">rund 150 m</dd></div>
+          <div><dt data-i18n="alt.d4">Fahrradraum, abschließbar</dt><dd data-i18n="alt.d4v">im Haus</dd></div>
+        </dl>
+        <p class="fine" data-i18n="alt.fine">Zertifizierter Bett+Bike-Gastbetrieb: Fahrräder stellen Sie kostenfrei am oder im Hotel ab.</p>
       </div>
-      <div class="prices__photos">
-        <button type="button" class="photo-btn" data-room-open="ez">
+      <div class="split__media" data-rv-group>
+        <figure class="rv">
           <picture>
-            <source type="image/webp" srcset="assets/img/ez-classic-800.webp">
-            <img src="assets/img/ez-classic-800.jpg" width="800" height="600" loading="lazy" decoding="async"
-                 alt="Einzelzimmer mit Holzbett, grüner Wand und Hirsch-Motiv" data-i18n-alt="rooms.alt1">
+            <source type="image/webp" srcset="assets/img/zi-gruen-800.webp 800w, assets/img/zi-gruen-1400.webp 1400w" sizes="(min-width: 1024px) 46vw, 100vw">
+            <img src="assets/img/zi-gruen-1400.jpg" srcset="assets/img/zi-gruen-800.jpg 800w, assets/img/zi-gruen-1400.jpg 1400w" sizes="(min-width: 1024px) 46vw, 100vw"
+                 width="1400" height="1050" loading="lazy" decoding="async"
+                 alt="Doppelzimmer mit dunkelgrüner Wand, Hirsch-Motiv, Massivholzbett und offener Tür zum Bad" data-i18n-alt="alt.alt1">
           </picture>
-        </button>
-        <button type="button" class="photo-btn photo-btn--tall" data-room-open="fam">
-          <picture>
-            <source type="image/webp" srcset="assets/img/familienzimmer-800.webp">
-            <img src="assets/img/familienzimmer-800.jpg" width="800" height="600" loading="lazy" decoding="async"
-                 alt="Familienzimmer mit zwei Betten und Etagenbett unter Holzbalken" data-i18n-alt="rooms.alt2">
-          </picture>
-        </button>
+          <figcaption data-i18n="alt.cap1">Doppelzimmer mit eigenem Bad.</figcaption>
+        </figure>
+        <div class="split__pair">
+          <figure class="rv">
+            <picture>
+              <source type="image/webp" srcset="assets/img/gasse-700.webp">
+              <img src="assets/img/gasse-700.jpg" width="697" height="697" loading="lazy" decoding="async"
+                   alt="Gepflasterte Gasse neben dem Hotel, gelbe Altstadthäuser mit Fensterläden" data-i18n-alt="alt.alt2">
+            </picture>
+            <figcaption data-i18n="alt.cap2">Die Gasse hinter dem Haus.</figcaption>
+          </figure>
+          <figure class="rv">
+            <picture>
+              <source type="image/webp" srcset="assets/img/zi-tuer-560.webp">
+              <img src="assets/img/zi-tuer-560.jpg" width="558" height="372" loading="lazy" decoding="async"
+                   alt="Zimmertür aus Holz mit Messinggriff, dahinter das grüne Doppelzimmer" data-i18n-alt="alt.alt3">
+            </picture>
+            <figcaption data-i18n="alt.cap3">Alte Türen, neue Betten.</figcaption>
+          </figure>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- Parken: die praktischste Frage in der Altstadt, als Tafel mit echten Gebühren des Hauses -->
+  <!-- 05 Zimmer: jede Kategorie mit eigenem Foto -->
+  <section class="sec sec--wood" id="zimmer" aria-labelledby="h-zimmer">
+    <div class="sec__head">
+      <p class="eyebrow" data-i18n="rooms.kick">02 — Zimmer</p>
+      <h2 id="h-zimmer" data-i18n="rooms.title">Vier Kategorien und ein Apartment</h2>
+      <p class="lead" data-i18n="rooms.lead">Alle Zimmer sind im Landhausstil eingerichtet: Massivholz, helle Wände, dunkler Boden.
+        Preise und Verfügbarkeit bestätigt das Haus auf Ihre Anfrage – diese Vorschau nennt bewusst keine Preise.</p>
+    </div>
+
+    <div class="rooms" data-rv-group>
+      <article class="room rv">
+        <button type="button" class="room__img" data-room-open="ez" aria-label="Einzelzimmer: Fotos und Details" data-i18n-aria="rooms.a.ez">
+          <picture>
+            <source type="image/webp" srcset="assets/img/zi-einzel-800.webp 800w, assets/img/zi-einzel-1400.webp 1400w" sizes="(min-width: 1024px) 44vw, 100vw">
+            <img src="assets/img/zi-einzel-800.jpg" srcset="assets/img/zi-einzel-800.jpg 800w, assets/img/zi-einzel-1400.jpg 1400w" sizes="(min-width: 1024px) 44vw, 100vw"
+                 width="800" height="600" loading="lazy" decoding="async"
+                 alt="Einzelzimmer mit Massivholzbett vor grüner Wand und großem Hirsch-Motiv" data-i18n-alt="rooms.alt.ez">
+          </picture>
+        </button>
+        <div class="room__body">
+          <h3 data-i18n="rooms.ez">Einzelzimmer</h3>
+          <p data-i18n="rooms.ez.t">Klein, ruhig und vollständig: neues Bett mit 1,40 m Breite, Massivholzmöbel, eigenes Bad.
+            Für Alleinreisende, die mehr brauchen als eine Schlafkoje.</p>
+          <dl class="room__facts">
+            <div><dt data-i18n="rooms.f.bed">Bett</dt><dd data-i18n="rooms.ez.b">1,40 × 2,00 m</dd></div>
+            <div><dt data-i18n="rooms.f.for">Für</dt><dd data-i18n="rooms.ez.g">1 Person</dd></div>
+            <div><dt data-i18n="rooms.f.price">Preis</dt><dd data-i18n="rooms.f.req">auf Anfrage</dd></div>
+          </dl>
+          <div class="room__act">
+            <button type="button" class="link" data-room-open="ez" data-i18n="rooms.details">Fotos und Details</button>
+            <button type="button" class="btn btn--primary btn--small" data-book data-room="ez" data-i18n="rooms.book">Anfragen</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="room rv">
+        <button type="button" class="room__img" data-room-open="dz" aria-label="Doppelzimmer: Fotos und Details" data-i18n-aria="rooms.a.dz">
+          <picture>
+            <source type="image/webp" srcset="assets/img/zi-doppel-800.webp 800w, assets/img/zi-doppel-1400.webp 1400w" sizes="(min-width: 1024px) 44vw, 100vw">
+            <img src="assets/img/zi-doppel-800.jpg" srcset="assets/img/zi-doppel-800.jpg 800w, assets/img/zi-doppel-1400.jpg 1400w" sizes="(min-width: 1024px) 44vw, 100vw"
+                 width="800" height="600" loading="lazy" decoding="async"
+                 alt="Doppelzimmer mit Bauernschrank, Fernseher und Massivholzbett" data-i18n-alt="rooms.alt.dz">
+          </picture>
+        </button>
+        <div class="room__body">
+          <h3 data-i18n="rooms.dz">Doppelzimmer</h3>
+          <p data-i18n="rooms.dz.t">Das größte der Standardzimmer: Doppelbett 1,80 × 2,00 m, Bauernschrank, Platz zum Auspacken.
+            Auch für Alleinreisende, die länger bleiben.</p>
+          <dl class="room__facts">
+            <div><dt data-i18n="rooms.f.bed">Bett</dt><dd data-i18n="rooms.dz.b">1,80 × 2,00 m</dd></div>
+            <div><dt data-i18n="rooms.f.for">Für</dt><dd data-i18n="rooms.dz.g">1–2 Personen</dd></div>
+            <div><dt data-i18n="rooms.f.price">Preis</dt><dd data-i18n="rooms.f.req">auf Anfrage</dd></div>
+          </dl>
+          <div class="room__act">
+            <button type="button" class="link" data-room-open="dz" data-i18n="rooms.details">Fotos und Details</button>
+            <button type="button" class="btn btn--primary btn--small" data-book data-room="dz" data-i18n="rooms.book">Anfragen</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="room rv">
+        <button type="button" class="room__img" data-room-open="zweibett" aria-label="Zweibett-Zimmer: Fotos und Details" data-i18n-aria="rooms.a.tw">
+          <picture>
+            <source type="image/webp" srcset="assets/img/zi-zweibett-800.webp 800w, assets/img/zi-zweibett-1400.webp 1400w" sizes="(min-width: 1024px) 44vw, 100vw">
+            <img src="assets/img/zi-zweibett-800.jpg" srcset="assets/img/zi-zweibett-800.jpg 800w, assets/img/zi-zweibett-1400.jpg 1400w" sizes="(min-width: 1024px) 44vw, 100vw"
+                 width="800" height="600" loading="lazy" decoding="async"
+                 alt="Zweibett-Zimmer mit Holzbett, Schreibtisch und Stuhl am Fenster" data-i18n-alt="rooms.alt.tw">
+          </picture>
+        </button>
+        <div class="room__body">
+          <h3 data-i18n="rooms.tw">Zweibett-Zimmer</h3>
+          <p data-i18n="rooms.tw.t">Zwei getrennte Betten zu je 1,00 × 2,00 m, Tisch und Stühle am Fenster. Für Kollegen auf
+            Montage, Freunde und alle, die getrennt schlafen möchten.</p>
+          <dl class="room__facts">
+            <div><dt data-i18n="rooms.f.beds">Betten</dt><dd data-i18n="rooms.tw.b">2 × 1,00 × 2,00 m</dd></div>
+            <div><dt data-i18n="rooms.f.for">Für</dt><dd data-i18n="rooms.tw.g">2 Personen</dd></div>
+            <div><dt data-i18n="rooms.f.price">Preis</dt><dd data-i18n="rooms.f.req">auf Anfrage</dd></div>
+          </dl>
+          <div class="room__act">
+            <button type="button" class="link" data-room-open="zweibett" data-i18n="rooms.details">Fotos und Details</button>
+            <button type="button" class="btn btn--primary btn--small" data-book data-room="zweibett" data-i18n="rooms.book">Anfragen</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="room rv">
+        <button type="button" class="room__img" data-room-open="fam" aria-label="Familienzimmer: Fotos und Details" data-i18n-aria="rooms.a.fam">
+          <picture>
+            <source type="image/webp" srcset="assets/img/zi-familie-800.webp 800w, assets/img/zi-familie-1400.webp 1400w" sizes="(min-width: 1024px) 44vw, 100vw">
+            <img src="assets/img/zi-familie-800.jpg" srcset="assets/img/zi-familie-800.jpg 800w, assets/img/zi-familie-1400.jpg 1400w" sizes="(min-width: 1024px) 44vw, 100vw"
+                 width="800" height="600" loading="lazy" decoding="async"
+                 alt="Familienzimmer unter Holzbalken mit Doppelbett und Etagenbett hinter einer Holzwand" data-i18n-alt="rooms.alt.fam">
+          </picture>
+        </button>
+        <div class="room__body">
+          <h3 data-i18n="rooms.fam">Familienzimmer</h3>
+          <p data-i18n="rooms.fam.t">Doppelbett und Etagenbett, getrennt durch eine Holzwand, darüber die alten Deckenbalken.
+            Platz für vier Personen in einem Raum.</p>
+          <dl class="room__facts">
+            <div><dt data-i18n="rooms.f.beds">Betten</dt><dd data-i18n="rooms.fam.b">1,80 × 2,00 m + Etagenbett</dd></div>
+            <div><dt data-i18n="rooms.f.for">Für</dt><dd data-i18n="rooms.fam.g">bis 4 Personen</dd></div>
+            <div><dt data-i18n="rooms.f.price">Preis</dt><dd data-i18n="rooms.f.req">auf Anfrage</dd></div>
+          </dl>
+          <div class="room__act">
+            <button type="button" class="link" data-room-open="fam" data-i18n="rooms.details">Fotos und Details</button>
+            <button type="button" class="btn btn--primary btn--small" data-book data-room="fam" data-i18n="rooms.book">Anfragen</button>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <div class="apart rv">
+      <div class="apart__text">
+        <h3 data-i18n="apart.title">Das Apartment</h3>
+        <p data-i18n="apart.t">Zusätzlich zu den Zimmern vermietet das Haus ein großzügiges Apartment mit Kitchenette für bis zu
+          vier Personen – passend für längere Aufenthalte und für Gäste, die selbst kochen möchten. Fotos des Apartments
+          liegen noch nicht vor; Grundriss, Ausstattung und Preis nennt Ihnen das Haus auf Anfrage.</p>
+      </div>
+      <div class="apart__act">
+        <button class="btn btn--primary" type="button" data-book data-i18n="apart.btn">Apartment anfragen</button>
+      </div>
+    </div>
+
+    <p class="sec__note" data-i18n="rooms.note">Check-in ab 15 Uhr per Self-Check-In, Early Check-in gegen Aufpreis. Check-out
+      unter der Woche bis 10 Uhr, am Wochenende bis 10.30 Uhr. Haustiere nach vorheriger Absprache.</p>
+  </section>
+
+  <!-- 06 Collage: Blick ins Haus -->
+  <section class="sec" id="galerie" aria-labelledby="h-gal">
+    <div class="sec__head sec__head--row">
+      <div>
+        <p class="eyebrow" data-i18n="gal.kick">03 — Blick ins Haus</p>
+        <h2 id="h-gal" data-i18n="gal.title">Holz, Grün und weiße Betten</h2>
+      </div>
+      <p class="lead" data-i18n="gal.lead">Die Zimmer unterscheiden sich in Größe und Schnitt, nicht im Stil: Massivholz aus der
+        Region, grüne Wand hinter dem Bett, Hirsch-Motiv, dunkler Dielenboden.</p>
+    </div>
+    <div class="collage" data-rv-group>
+      <figure class="collage__a rv">
+        <picture>
+          <source type="image/webp" srcset="assets/img/zi-doppel-gruen-800.webp 800w, assets/img/zi-doppel-gruen-1400.webp 1400w" sizes="(min-width: 768px) 50vw, 100vw">
+          <img src="assets/img/zi-doppel-gruen-800.jpg" srcset="assets/img/zi-doppel-gruen-800.jpg 800w, assets/img/zi-doppel-gruen-1400.jpg 1400w" sizes="(min-width: 768px) 50vw, 100vw"
+               width="800" height="600" loading="lazy" decoding="async"
+               alt="Doppelzimmer mit geschnitztem Massivholzbett vor dunkelgrüner Wand" data-i18n-alt="gal.alt1">
+        </picture>
+      </figure>
+      <figure class="collage__b rv">
+        <picture>
+          <source type="image/webp" srcset="assets/img/zi-einzel-plus-800.webp">
+          <img src="assets/img/zi-einzel-plus-800.jpg" width="800" height="600" loading="lazy" decoding="async"
+               alt="Einzelzimmer mit Bauernschrank, Ablage und Hirschkopf an der Wand" data-i18n-alt="gal.alt2">
+        </picture>
+      </figure>
+      <figure class="collage__c rv">
+        <picture>
+          <source type="image/webp" srcset="assets/img/zi-schrank-800.webp">
+          <img src="assets/img/zi-schrank-800.jpg" width="800" height="533" loading="lazy" decoding="async"
+               alt="Zimmer mit Kleiderschrank, Schreibtisch, Fernseher und grünen Vorhängen" data-i18n-alt="gal.alt3">
+        </picture>
+      </figure>
+      <figure class="collage__d rv">
+        <picture>
+          <source type="image/webp" srcset="assets/img/zi-bad-800.webp">
+          <img src="assets/img/zi-bad-800.jpg" width="800" height="533" loading="lazy" decoding="async"
+               alt="Doppelbett vor grüner Wand, daneben die offene Tür zum eigenen Bad" data-i18n-alt="gal.alt4">
+        </picture>
+      </figure>
+      <figure class="collage__e rv">
+        <picture>
+          <source type="image/webp" srcset="assets/img/zi-einzelbett-800.webp">
+          <img src="assets/img/zi-einzelbett-800.jpg" width="800" height="533" loading="lazy" decoding="async"
+               alt="Einzelbett mit Holzrahmen, grüne Vorhänge und Hirsch-Motiv an der Wand" data-i18n-alt="gal.alt5">
+        </picture>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 07 Frühstück und Self-Check-In -->
+  <section class="sec sec--wood" id="fruehstueck" aria-labelledby="h-fr">
+    <div class="split split--rev">
+      <div class="split__text sticky-col rv">
+        <p class="eyebrow" data-i18n="fr.kick">04 — Frühstück</p>
+        <h2 id="h-fr" data-i18n="fr.title">Um 6.30 Uhr steht das Buffet</h2>
+        <p data-i18n="fr.p1">Wer um sieben beim Kunden sein muss, frühstückt hier trotzdem in Ruhe: Von Montag bis Freitag
+          ist das Buffet ab 6.30 Uhr aufgebaut. Am Wochenende wird später begonnen – und länger gesessen.</p>
+        <table class="times">
+          <caption class="vh" data-i18n="fr.cap">Frühstückszeiten</caption>
+          <tbody>
+            <tr><th scope="row" data-i18n="fr.t1">Montag bis Freitag</th><td data-i18n="fr.t1v">6.30 – 9.30 Uhr</td></tr>
+            <tr><th scope="row" data-i18n="fr.t2">Samstag, Sonntag, Feiertage</th><td data-i18n="fr.t2v">7.30 – 10.30 Uhr</td></tr>
+          </tbody>
+        </table>
+        <p data-i18n="fr.p2">Das Buffet ist reichhaltig und wird überwiegend aus regionalen Produkten von ortsansässigen
+          Partnern zusammengestellt.</p>
+      </div>
+      <div class="split__media" data-rv-group>
+        <figure class="rv">
+          <picture>
+            <source type="image/webp" srcset="assets/img/zi-offen-800.webp">
+            <img src="assets/img/zi-offen-800.jpg" width="800" height="533" loading="lazy" decoding="async"
+                 alt="Doppelzimmer am Morgen, Tageslicht fällt durch das Fenster auf das weiße Bett" data-i18n-alt="fr.alt1">
+          </picture>
+        </figure>
+        <figure class="rv">
+          <picture>
+            <source type="image/webp" srcset="assets/img/zi-lampe-800.webp">
+            <img src="assets/img/zi-lampe-800.jpg" width="800" height="533" loading="lazy" decoding="async"
+                 alt="Bett mit Leselampe vor grüner Wand, daneben das helle Fenster" data-i18n-alt="fr.alt2">
+          </picture>
+        </figure>
+      </div>
+    </div>
+
+    <div class="check rv" data-rv-group>
+      <div class="check__i rv"><h3 data-i18n="ck.1">Self-Check-In</h3><p data-i18n="ck.1t">Ankommen ab 15 Uhr, ohne auf eine
+        Rezeption zu warten. Early Check-in ist gegen Aufpreis möglich, Gepäck können Sie nach Absprache vorher abgeben.</p></div>
+      <div class="check__i rv"><h3 data-i18n="ck.2">Check-out</h3><p data-i18n="ck.2t">Unter der Woche bis 10 Uhr, am Wochenende
+        bis 10.30 Uhr – damit das Zimmer für den nächsten Gast fertig wird.</p></div>
+      <div class="check__i rv"><h3 data-i18n="ck.3">Fahrrad und Haustier</h3><p data-i18n="ck.3t">Zertifizierter
+        Bett+Bike-Gastbetrieb mit abschließbarem Unterstellplatz. Haustiere sind nach vorheriger Absprache willkommen.</p></div>
+    </div>
+  </section>
+
+  <!-- 08 Vollbild-Band: Zimmer -->
+  <figure class="band rv">
+    <picture>
+      <source type="image/webp" srcset="assets/img/band-zimmer-900.webp 900w, assets/img/band-zimmer-1500.webp 1500w" sizes="100vw">
+      <img src="assets/img/band-zimmer-1500.jpg" srcset="assets/img/band-zimmer-900.jpg 900w, assets/img/band-zimmer-1500.jpg 1500w" sizes="100vw"
+           width="1500" height="625" loading="lazy" decoding="async"
+           alt="Breiter Blick in ein Doppelzimmer mit grüner Wand, Hirsch-Motiv und offener Badezimmertür" data-i18n-alt="band2.alt">
+    </picture>
+    <figcaption class="band__cap"><b data-i18n="band2.t">Doppelzimmer, 1. Stock</b>
+      <small data-i18n="band2.s">Massivholzbett, eigenes Bad, Fenster zur Gasse.</small></figcaption>
+  </figure>
+
+  <!-- 09 Parken: die praktischste Frage in der Altstadt -->
   <section class="sec sec--green" id="parken" aria-labelledby="h-parken">
-    <div class="incl">
-      <div class="incl__text">
-        <h2 id="h-parken" data-i18n="park.title">Ankommen, parken, zu Fuß weiter</h2>
-        <p class="lead" data-i18n="park.lead">Die Altstadt von Landsberg gehört den Fußgängern – Ihr Auto parkt trotzdem gleich in der
-          Nähe. Direkt am Hotel gibt es Stellplätze nach Verfügbarkeit, zwei Parkgaragen liegen wenige Gehminuten entfernt.</p>
+    <div class="park">
+      <div class="park__text rv">
+        <p class="eyebrow" data-i18n="park.kick">05 — Ankommen</p>
+        <h2 id="h-parken" data-i18n="park.title">Wohin mit dem Auto?</h2>
+        <p class="lead" data-i18n="park.lead">Die Altstadt gehört den Fußgängern. Direkt am Haus gibt es Stellplätze nach
+          Verfügbarkeit, zwei Parkgaragen liegen wenige Minuten entfernt – hier alle Möglichkeiten mit den Gebühren,
+          die das Haus nennt.</p>
         <table class="it">
           <thead>
             <tr><th scope="col" data-i18n="park.h1">Parkmöglichkeit</th><th scope="col" data-i18n="park.h2">Entfernung</th><th scope="col" data-i18n="park.h3">Gebühr</th></tr>
           </thead>
           <tbody>
-            <tr><td data-i18n="park.r1">Parkplätze direkt am Hotel (nach Verfügbarkeit)</td><td data-i18n="park.r1d">am Haus</td><td data-i18n="park.r1w">10,00 € pro Tag</td></tr>
+            <tr><td data-i18n="park.r1">Stellplätze direkt am Hotel, nach Verfügbarkeit</td><td data-i18n="park.r1d">am Haus</td><td data-i18n="park.r1w">10,00 € pro Tag</td></tr>
             <tr><td data-i18n="park.r2">Parkgarage Schlossberg, Ausgang „Stadttheater“</td><td data-i18n="park.r2d">ca. 150 m</td><td data-i18n="park.r2w">max. 7,00 € pro Tag</td></tr>
             <tr><td data-i18n="park.r3">Parkgarage Lechstraße, Ausgang „Färbertor“</td><td data-i18n="park.r3d">ca. 300 m</td><td data-i18n="park.r3w">max. 7,00 € pro Tag</td></tr>
-            <tr><td data-i18n="park.r4">Parkplatz Waitzinger Wiese</td><td data-i18n="park.r4d">ca. 850 m</td><td data-i18n="park.r4w">max. 2,30 € pro Tag</td></tr>
+            <tr><td data-i18n="park.r4">Parkplatz Waitzinger Wiese, auch Wohnmobile</td><td data-i18n="park.r4d">ca. 850 m</td><td data-i18n="park.r4w">max. 2,30 € pro Tag</td></tr>
             <tr><td data-i18n="park.r5">Parkplatz am Schlüsselanger (Bossewiese)</td><td data-i18n="park.r5d">ca. 1,2 km</td><td data-i18n="park.r5w">kostenfrei</td></tr>
+            <tr><td data-i18n="park.r6">Motorräder: Spitalplatz, Infanterieplatz</td><td data-i18n="park.r6d">150 – 300 m</td><td data-i18n="park.r6w">kostenfrei</td></tr>
           </tbody>
         </table>
-        <p class="incl__card" data-i18n="park.src">Angaben laut Haus (Stand November 2026); die aktuellen Gebühren veröffentlicht die
-          Stadt Landsberg am Lech.</p>
+        <p class="fine fine--light" data-i18n="park.src">Angaben laut Haus, Stand November 2026. Die aktuellen Gebühren
+          veröffentlicht die Stadt Landsberg am Lech.</p>
       </div>
-      <div class="incl__aside">
-        <p class="incl__card" data-i18n="park.card1">Öffentliche Parkplätze in der Innenstadt sind von 0 bis 9 Uhr gebührenfrei, sonntags
-          bis 12 Uhr. Tagsüber gilt eine Höchstparkdauer von 2 Stunden (0,60 € je 20 Minuten).</p>
-        <p class="incl__card" data-i18n="park.card2">Mit dem Fahrrad? Der Augsburger Hof ist zertifizierter Bett+Bike-Gastbetrieb:
-          Fahrräder stellen Sie kostenfrei am oder im Hotel ab, ein absperrbarer Unterstellplatz ist vorhanden.</p>
-        <p class="incl__card" data-i18n="park.card3">Motorräder parken kostenfrei am Spitalplatz (ca. 150 m). Wohnmobile stehen auf der
-          Waitzinger Wiese für höchstens 10,00 € pro Tag.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Frühstück und Haus: grosse Fotos, kurzer Text -->
-  <section class="sec" id="haus" aria-labelledby="h-haus">
-    <div class="house">
-      <picture class="house__big">
-        <source type="image/webp" srcset="assets/img/zimmer-gruen-800.webp 800w, assets/img/zimmer-gruen-1400.webp 1400w" sizes="(min-width: 1024px) 60vw, 100vw">
-        <img src="assets/img/zimmer-gruen-1400.jpg" srcset="assets/img/zimmer-gruen-800.jpg 800w, assets/img/zimmer-gruen-1400.jpg 1400w" sizes="(min-width: 1024px) 60vw, 100vw"
-             width="1400" height="1050" loading="lazy" decoding="async"
-             alt="Zimmer mit dunkelgrüner Wand, Hirsch-Motiv und Holzbett im Landhausstil" data-i18n-alt="house.alt1">
-      </picture>
-      <div class="house__text">
-        <h2 id="h-haus" data-i18n="house.title">Frühstück ab 6.30 Uhr, Zimmer im Landhausstil</h2>
-        <p data-i18n="house.p1">Von Montag bis Freitag steht das Frühstücksbuffet von 6.30 bis 9.30 Uhr bereit, am Wochenende und an
-          Feiertagen von 7.30 bis 10.30 Uhr – reichhaltig und überwiegend mit regionalen Produkten von ortsansässigen Partnern.</p>
-        <p data-i18n="house.p2">Angereist wird, wie es Ihnen passt: Der Augsburger Hof ist ein Self-Check-In-Hotel. Early Check-in gegen
-          Aufpreis und Gepäckabgabe nach Absprache sind möglich.</p>
-        <ul class="house__list">
-          <li data-i18n="house.l1">Self-Check-In ab 15 Uhr, Check-out bis 10 Uhr (Wochenende 10.30 Uhr)</li>
-          <li data-i18n="house.l2">Absperrbarer Fahrrad-Unterstellplatz, zertifizierter Bett+Bike-Betrieb</li>
-          <li data-i18n="house.l3">Apartment mit Kitchenette für bis zu 4 Personen</li>
-          <li data-i18n="house.l4">Haustiere nach vorheriger Absprache willkommen</li>
-          <li data-i18n="house.l5">Parkplätze direkt am Hotel nach Verfügbarkeit</li>
-        </ul>
-      </div>
-      <picture class="house__p2">
-        <source type="image/webp" srcset="assets/img/dz-schrank-800.webp">
-        <img src="assets/img/dz-schrank-800.jpg" width="800" height="600" loading="lazy" decoding="async"
-             alt="Doppelzimmer mit Massivholz-Bett und großem Bauernschrank" data-i18n-alt="house.alt2">
-      </picture>
-      <picture class="house__p3">
-        <source type="image/webp" srcset="assets/img/dz-bett-800.webp">
-        <img src="assets/img/dz-bett-800.jpg" width="800" height="533" loading="lazy" decoding="async"
-             alt="Doppelbett aus hellem Holz vor grüner Wand mit Hirsch-Motiv" data-i18n-alt="house.alt3">
-      </picture>
-      <picture class="house__p4">
-        <source type="image/webp" srcset="assets/img/einzelbett-800.webp">
-        <img src="assets/img/einzelbett-800.jpg" width="800" height="533" loading="lazy" decoding="async"
-             alt="Einzelbett mit Holzrahmen, grüne Vorhänge und Hirsch-Wandmotiv" data-i18n-alt="house.alt4">
-      </picture>
-    </div>
-  </section>
-
-  <!-- Geschichte des Hauses -->
-  <section class="sec sec--wood" id="geschichte" aria-labelledby="h-hist">
-    <div class="hosts">
-      <picture class="hosts__photo">
-        <source type="image/webp" srcset="assets/img/geschichte-800.webp">
-        <img src="assets/img/geschichte-800.jpg" width="800" height="900" loading="lazy" decoding="async"
-             alt="Doppelzimmer mit dunkelgrüner Wand, geschnitztem Holzbett und Hirsch-Motiv" data-i18n-alt="hist.alt1">
-      </picture>
-      <div class="hosts__text">
-        <h2 id="h-hist" data-i18n="hist.title">Ein Haus mit Geschichte – seit 1632</h2>
-        <p data-i18n="hist.p1">Das Gebäude des Augsburger Hofs wurde 1632 erstmals urkundlich erwähnt und diente ursprünglich als Wohn-
-          und Arbeitsstätte eines Landsberger Weißgerbers. Nach einer barocken Umgestaltung wurde aus dem Gerberanwesen eine
-          Kaffeestube und schließlich eine Gastwirtschaft – seit der Mitte des 19. Jahrhunderts werden hier Gäste bewirtet.</p>
-        <p data-i18n="hist.p2">Heute führt Christian Karner das familiengeführte Stadthotel Garni und verbindet die fast 400-jährige
-          Geschichte des Hauses mit unkomplizierter, zeitgemäßer Gastfreundschaft – vom Self-Check-In bis zum Frühstück mit
-          Produkten ortsansässiger Partner.</p>
-        <blockquote class="hosts__q">
-          <p data-i18n="hist.q">Gäste bewerten das Haus auf TripAdvisor mit 4,4 von 5 (115 Bewertungen, Platz 2 von 4 Hotels in
-            Landsberg am Lech) und bei Google mit rund 4,5 von 5.</p>
-          <footer data-i18n="hist.qs">Stand: 24. November 2026 · Gästezitate folgen nach Freigabe durch das Haus.</footer>
-        </blockquote>
+      <div class="park__aside" data-rv-group>
+        <figure class="rv">
+          <picture>
+            <source type="image/webp" srcset="assets/img/gasse-700.webp">
+            <img src="assets/img/gasse-700.jpg" width="697" height="697" loading="lazy" decoding="async"
+                 alt="Gepflasterte Gasse neben dem Hotel – von hier sind es wenige Schritte zur Haustür" data-i18n-alt="park.alt">
+          </picture>
+        </figure>
+        <p class="card rv" data-i18n="park.c1">Öffentliche Parkplätze in der Innenstadt sind von 0 bis 9 Uhr gebührenfrei,
+          sonntags bis 12 Uhr. Tagsüber gilt eine Höchstparkdauer von 2 Stunden, 0,60 € je 20 Minuten.</p>
+        <p class="card rv" data-i18n="park.c2">Wohnmobile stehen auf der Waitzinger Wiese für höchstens 10,00 € pro Tag,
+          Busse am Papierfleck (ca. 900 m) kostenfrei.</p>
       </div>
     </div>
   </section>
 
-  <!-- Anreise -->
+  <!-- 10 Geschichte: Zeitleiste aus der Hauschronik -->
+  <section class="sec" id="geschichte" aria-labelledby="h-hist">
+    <div class="split">
+      <div class="split__text sticky-col rv">
+        <p class="eyebrow" data-i18n="hist.kick">06 — Die Chronik</p>
+        <h2 id="h-hist" data-i18n="hist.title">Vom Gerberhaus zum Stadthotel</h2>
+        <p data-i18n="hist.p1">Fast vierhundert Jahre in acht Zeilen: Was heute Hotel ist, war Werkstatt, Kaffeestube und
+          Gastwirtschaft. Ein großer Teil des historischen Dachwerks stammt vermutlich noch aus dem Barock.</p>
+        <figure class="hist__photo">
+          <picture>
+            <source type="image/webp" srcset="assets/img/eingang-560.webp">
+            <img src="assets/img/eingang-560.jpg" width="482" height="603" loading="lazy" decoding="async"
+                 alt="Hauseingang mit dem Schriftzug Hotel Augsburger Hof an der gelben Fassade" data-i18n-alt="hist.alt">
+          </picture>
+          <figcaption data-i18n="hist.cap">Der Schriftzug an der Fassade, Schlossergasse 378.</figcaption>
+        </figure>
+      </div>
+      <div class="split__media">
+        <ol class="tl" data-rv-group>
+          <li class="rv"><b>1632</b><p data-i18n="tl.1">Erste urkundliche Erwähnung als Wohn- und Arbeitsstätte des Weißgerbers
+            Melchior Lechner.</p></li>
+          <li class="rv"><b data-i18n="tl.2y">bis 1705</b><p data-i18n="tl.2">Das Anwesen dient über mehrere Generationen als Gerberei; 1705 endet
+            das Gerbergewerbe.</p></li>
+          <li class="rv"><b data-i18n="tl.3y">um 1700</b><p data-i18n="tl.3">Umfassende barocke Umgestaltung des Gebäudes. Aus dieser Zeit stammt
+            vermutlich ein großer Teil des historischen Dachwerks.</p></li>
+          <li class="rv"><b>1762</b><p data-i18n="tl.4">Das Anwesen gehört dem Wirt Philipp Käs – der früheste Hinweis auf eine
+            gastronomische Nutzung.</p></li>
+          <li class="rv"><b>1846</b><p data-i18n="tl.5">Karl Pflugheber eröffnet hier eine Landsberger Kaffeestube, die auch
+            sein Nachfolger weiterführt.</p></li>
+          <li class="rv"><b data-i18n="tl.6y">um 1900</b><p data-i18n="tl.6">Der Wirt Georg Heilmaier übernimmt das Haus und lässt das Erdgeschoss
+            zur Gastwirtschaft umbauen.</p></li>
+          <li class="rv"><b>1901</b><p data-i18n="tl.7">Das Nachbargebäude Schlossergasse 379 wird als Wirtschaftsgebäude an den
+            Gasthof angeschlossen.</p></li>
+          <li class="rv"><b>1919 – 1927</b><p data-i18n="tl.8">Größere Umbauten bringen eine geräumige Gaststube und neue Wege in
+            die oberen Stockwerke; 1927 geht der Gastbetrieb an die Aktienbrauerei Kaufbeuren über.</p></li>
+        </ol>
+        <p class="fine" data-i18n="hist.src">Quelle: Hauschronik des Augsburger Hofs. Heute führt Christian Karner das
+          familiengeführte Stadthotel Garni.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11 Bewertungen -->
+  <section class="sec sec--rule" id="stimmen" aria-labelledby="h-st">
+    <div class="rate">
+      <div class="rate__head rv">
+        <p class="eyebrow" data-i18n="rate.kick">07 — Gäste</p>
+        <h2 id="h-st" data-i18n="rate.title">Was Gäste bewerten</h2>
+        <p class="fine" data-i18n="rate.note">Stand: 24. November 2026. Namentliche Gästezitate zeigen wir erst, wenn das
+          Haus sie freigegeben hat – erfunden wird hier nichts.</p>
+      </div>
+      <dl class="rate__nums" data-rv-group>
+        <div class="rv"><dt data-i18n="rate.n1">4,4 / 5</dt><dd data-i18n="rate.1">TripAdvisor, 115 Bewertungen – Platz 2 von 4 Hotels in
+          Landsberg am Lech</dd></div>
+        <div class="rv"><dt data-i18n="rate.n2">4,5 / 5</dt><dd data-i18n="rate.2">Google, rund 180 Bewertungen</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- 12 Anreise -->
   <section class="sec" id="anreise" aria-labelledby="h-arr">
     <div class="arr">
-      <div class="arr__text">
+      <div class="arr__text rv">
+        <p class="eyebrow" data-i18n="arr.kick">08 — Anreise</p>
         <h2 id="h-arr" data-i18n="arr.title">Gut zu wissen und Anreise</h2>
         <dl class="facts">
           <div><dt data-i18n="arr.s1">Check-in</dt><dd data-i18n="arr.s1v">ab 15 Uhr, Self-Check-In; Early Check-in gegen Aufpreis</dd></div>
@@ -351,16 +568,20 @@
           <div><dt data-i18n="arr.s3">Frühstück</dt><dd data-i18n="arr.s3v">Mo–Fr 6.30–9.30 Uhr; Sa, So und feiertags 7.30–10.30 Uhr</dd></div>
           <div><dt data-i18n="arr.s4">Gepäck</dt><dd data-i18n="arr.s4v">Abgabe nach Absprache möglich</dd></div>
           <div><dt data-i18n="arr.s5">Haustiere</dt><dd data-i18n="arr.s5v">nach vorheriger Absprache willkommen</dd></div>
+          <div><dt data-i18n="arr.s6">Fahrräder</dt><dd data-i18n="arr.s6v">kostenfrei im Haus, abschließbarer Unterstellplatz</dd></div>
         </dl>
         <h3 data-i18n="arr.train">Mit dem Zug</h3>
         <p data-i18n="arr.trainT">Von München mit Umstieg in Kaufering bis Landsberg (Lech). Vom Bahnhof sind es rund 750 Meter
           zu Fuß über den Lech in die Altstadt – etwa 9 Minuten.</p>
         <h3 data-i18n="arr.car">Mit dem Auto</h3>
-        <p data-i18n="arr.carT">Über die A96 München–Lindau bis Ausfahrt Landsberg, dann in Richtung Altstadt. Stellplätze am Hotel
-          nach Verfügbarkeit, Parkgaragen in der Nähe – siehe Abschnitt Parken.</p>
+        <p data-i18n="arr.carT">Über die A96 München–Lindau bis Ausfahrt Landsberg, dann in Richtung Altstadt. Stellplätze am
+          Haus nach Verfügbarkeit, Parkgaragen in der Nähe – siehe Abschnitt Parken.</p>
         <h3 data-i18n="arr.addr">Adresse</h3>
         <address>Stadthotel Garni Augsburger Hof<br>Schlossergasse 378, 86899 Landsberg am Lech<br>
           <a href="tel:+498191969596">+49 8191 969596</a> · <a href="mailto:info@augsburger-hof.com">info@augsburger-hof.com</a></address>
+        <div class="arr__act">
+          <button class="btn btn--primary" type="button" data-book data-i18n="arr.book">Zimmer anfragen</button>
+        </div>
       </div>
       <div class="map" id="map">
         <button class="btn" type="button" id="mapLoad" data-i18n="arr.map">Karte anzeigen</button>
@@ -383,7 +604,8 @@
       </div>
     </nav>
   </div>
-  <p class="footer__note" data-i18n="foot.note">Fotos: Stadthotel Garni Augsburger Hof (stadthotel-landsberg.de).</p>
+  <p class="footer__note" data-i18n="foot.note">Fotos: Stadthotel Garni Augsburger Hof (eigene Aufnahmen des Hauses,
+    stadthotel-landsberg.de und augsburger-hof.com).</p>
 </footer>
 
 <div class="modal" id="bookModal" role="dialog" aria-modal="true" aria-labelledby="bookTitle" hidden>
@@ -412,7 +634,7 @@
   </div>
 </div>
 
-<script src="assets/js/i18n.js?v=1"></script>
-<script src="assets/js/app.js?v=1"></script>
+<script src="assets/js/i18n.js?v=2"></script>
+<script src="assets/js/app.js?v=2"></script>
 </body>
 </html>

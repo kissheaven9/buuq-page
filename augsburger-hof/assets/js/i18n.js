@@ -1,5 +1,6 @@
 /* Stadthotel Garni Augsburger Hof, Landsberg am Lech — Beta-Vorschau.
-   Inhalte: Zimmerkategorien laut stadthotel-landsberg.de/services (abgerufen 24.11.2026), UI-Texte (DE/EN), englische Übersetzung.
+   Inhalte: Zimmerkategorien laut stadthotel-landsberg.de/services, Chronik laut
+   stadthotel-landsberg.de/geschichte-des-augsburger-hofs (abgerufen 25.11.2026), UI-Texte (DE/EN).
    Deutsch steht direkt im HTML (SEO), Englisch wird über data-i18n eingesetzt.
    Bewusst ohne Preise: Das Haus bucht über die eigene Online-Buchung (SoftTec) mit tagesaktuellen Preisen;
    die Vorschau bestätigt deshalb nur Zeitraum, Zimmer und Gäste und nennt »Preis auf Anfrage«. */
@@ -8,76 +9,91 @@
 
   var ROOMS = [
     {
-      id: 'ez', cap: 1, busy: 3, imgs: ['ez-classic', 'ez-plus'],
+      id: 'ez', cap: 1, busy: 3, imgs: ['zi-einzel', 'zi-einzel-plus', 'zi-einzelbett', 'zi-fenster'],
       de: {
-        name: 'Einzelzimmer', short: 'Kompakt und gemütlich, neues Bett mit 1,40 m Breite.',
-        text: 'Klein, fein und gemütlich: Unsere kompakten Einzelzimmer bieten alles, was Sie für einen angenehmen und ' +
-          'erholsamen Aufenthalt brauchen. Das neue, 1,40 m breite Bett verbindet Komfort mit einer platzsparenden ' +
-          'Raumaufteilung – ideal für Alleinreisende.',
-        equip: ['Bett 1,40 × 2,00 m', 'Landhausstil mit Massivholz-Möbeln', 'Ideal für Alleinreisende', 'Self-Check-In ab 15 Uhr'],
-        alts: ['Einzelzimmer mit Holzbett, grüner Wand und Hirsch-Motiv', 'Einzelzimmer mit Bauernschrank und Massivholz-Bett']
+        name: 'Einzelzimmer', short: 'Kompakt und ruhig, neues Bett mit 1,40 m Breite.',
+        text: 'Klein, ruhig und vollständig: Das neue, 1,40 m breite Bett verbindet Komfort mit einer platzsparenden ' +
+          'Raumaufteilung. Massivholzmöbel, eigenes Bad – für Alleinreisende, die mehr brauchen als eine Schlafkoje.',
+        equip: ['Bett 1,40 × 2,00 m', 'Landhausstil mit Massivholz-Möbeln', 'Eigenes Bad', 'Self-Check-In ab 15 Uhr'],
+        alts: ['Einzelzimmer mit Massivholzbett vor grüner Wand und großem Hirsch-Motiv',
+          'Einzelzimmer mit Bauernschrank, Ablage und Hirschkopf an der Wand',
+          'Einzelbett mit Holzrahmen, grüne Vorhänge und Hirsch-Motiv an der Wand',
+          'Einzelbett am Fenster mit heller Gardine und grünen Vorhängen']
       },
       en: {
-        name: 'Single room', short: 'Compact and cosy, new bed 1.40 m wide.',
-        text: 'Small, neat and cosy: our compact single rooms offer everything you need for a pleasant, restful stay. ' +
-          'The new 1.40 m wide bed combines comfort with a space-saving layout – ideal for solo travellers.',
-        equip: ['Bed 1.40 × 2.00 m', 'Country-house style with solid wood furniture', 'Ideal for solo travellers', 'Self check-in from 3 pm'],
-        alts: ['Single room with wooden bed, green wall and deer motif', 'Single room with farmhouse wardrobe and solid wood bed']
+        name: 'Single room', short: 'Compact and quiet, new bed 1.40 m wide.',
+        text: 'Small, quiet and complete: the new 1.40 m wide bed combines comfort with a space-saving layout. Solid ' +
+          'wood furniture, private bathroom – for solo travellers who need more than a sleeping berth.',
+        equip: ['Bed 1.40 × 2.00 m', 'Country-house style with solid wood furniture', 'Private bathroom', 'Self check-in from 3 pm'],
+        alts: ['Single room with solid wood bed in front of a green wall and a large deer motif',
+          'Single room with farmhouse wardrobe, shelf and deer head on the wall',
+          'Single bed with wooden frame, green curtains and deer motif on the wall',
+          'Single bed by the window with a light net curtain and green curtains']
       }
     },
     {
-      id: 'dz', cap: 2, busy: 2, imgs: ['dz-gruen', 'dz-bett', 'dz-schrank'],
+      id: 'dz', cap: 2, busy: 2, imgs: ['zi-doppel', 'zi-doppel-gruen', 'zi-gruen', 'zi-bad', 'zi-bett', 'zi-offen'],
       de: {
         name: 'Doppelzimmer', short: 'Landhausstil, Doppelbett 1,80 × 2,00 m.',
-        text: 'Unsere gemütlichen Doppelzimmer im charmanten Landhausstil verbinden wohnliche Atmosphäre mit zeitlosem ' +
-          'Komfort. Das Doppelbett (1,80 × 2,00 m) bietet den idealen Rahmen für einen erholsamen Aufenthalt – zu zweit ' +
-          'oder für Alleinreisende, die sich mehr Platz wünschen.',
-        equip: ['Doppelbett 1,80 × 2,00 m', 'Charmanter Landhausstil', 'Für 1–2 Personen', 'Self-Check-In ab 15 Uhr'],
-        alts: ['Doppelzimmer mit dunkelgrüner Wand, Holzbett und Hirsch-Motiv', 'Doppelbett aus hellem Holz vor grüner Wand',
-          'Doppelzimmer mit Massivholz-Bett und großem Bauernschrank']
+        text: 'Das größte der Standardzimmer: Doppelbett 1,80 × 2,00 m, Bauernschrank, Platz zum Auspacken. ' +
+          'Charmanter Landhausstil mit Massivholz – zu zweit oder für Alleinreisende, die länger bleiben.',
+        equip: ['Doppelbett 1,80 × 2,00 m', 'Bauernschrank und Ablagefläche', 'Für 1–2 Personen', 'Self-Check-In ab 15 Uhr'],
+        alts: ['Doppelzimmer mit Bauernschrank, Fernseher und Massivholzbett',
+          'Doppelzimmer mit geschnitztem Massivholzbett vor dunkelgrüner Wand',
+          'Doppelzimmer mit grüner Wand, Hirsch-Motiv und offener Tür zum eigenen Bad',
+          'Doppelbett vor grüner Wand, daneben die offene Tür zum Bad',
+          'Doppelbett aus hellem Holz vor grüner Wand mit Hirsch-Motiv',
+          'Doppelzimmer am Morgen, Tageslicht fällt durch das Fenster auf das weiße Bett']
       },
       en: {
         name: 'Double room', short: 'Country-house style, double bed 1.80 × 2.00 m.',
-        text: 'Our cosy double rooms in charming country-house style combine a homely atmosphere with timeless comfort. ' +
-          'The double bed (1.80 × 2.00 m) sets the ideal scene for a restful stay – for two, or for solo travellers ' +
-          'who want more space.',
-        equip: ['Double bed 1.80 × 2.00 m', 'Charming country-house style', 'For 1–2 guests', 'Self check-in from 3 pm'],
-        alts: ['Double room with dark green wall, wooden bed and deer motif', 'Light wooden double bed against a green wall',
-          'Double room with solid wood bed and large farmhouse wardrobe']
+        text: 'The largest of the standard rooms: double bed 1.80 × 2.00 m, farmhouse wardrobe, room to unpack. ' +
+          'Charming country-house style in solid wood – for two, or for solo travellers staying longer.',
+        equip: ['Double bed 1.80 × 2.00 m', 'Farmhouse wardrobe and storage space', 'For 1–2 guests', 'Self check-in from 3 pm'],
+        alts: ['Double room with farmhouse wardrobe, television and solid wood bed',
+          'Double room with carved solid wood bed in front of a dark green wall',
+          'Double room with green wall, deer motif and open door to the private bathroom',
+          'Double bed in front of a green wall, next to it the open bathroom door',
+          'Light wooden double bed against a green wall with deer motif',
+          'Double room in the morning, daylight falling through the window onto the white bed']
       }
     },
     {
-      id: 'zweibett', cap: 2, busy: 2, imgs: ['zweibett', 'einzelbett'],
+      id: 'zweibett', cap: 2, busy: 2, imgs: ['zi-zweibett', 'zi-schrank', 'zi-tv'],
       de: {
         name: 'Zweibett-Zimmer', short: 'Zwei getrennte Betten, je 1,00 × 2,00 m.',
-        text: 'Ideal für Freunde, Kollegen und Gäste, die getrennt schlafen möchten: Das gut eingerichtete Zweibett-Zimmer ' +
-          'bietet eine entspannte Atmosphäre zum Wohlfühlen. Sie schlafen in zwei Betten mit je 1,00 × 2,00 m.',
-        equip: ['2 Betten, je 1,00 × 2,00 m', 'Für Freunde und Kollegen', 'Tisch und Stühle im Zimmer', 'Self-Check-In ab 15 Uhr'],
-        alts: ['Zweibett-Zimmer mit Holzbett, Tisch und Stühlen', 'Einzelbett mit Holzrahmen, grüne Vorhänge und Hirsch-Wandmotiv']
+        text: 'Zwei getrennte Betten zu je 1,00 × 2,00 m, Tisch und Stühle am Fenster. Für Kollegen auf Montage, ' +
+          'Freunde und alle, die getrennt schlafen möchten.',
+        equip: ['2 Betten, je 1,00 × 2,00 m', 'Tisch und Stühle am Fenster', 'Kleiderschrank', 'Self-Check-In ab 15 Uhr'],
+        alts: ['Zweibett-Zimmer mit Holzbett, Schreibtisch und Stuhl am Fenster',
+          'Zimmer mit Kleiderschrank, Schreibtisch, Fernseher und grünen Vorhängen',
+          'Bett am Fenster mit Fernseher an der Wand und grünen Vorhängen']
       },
       en: {
         name: 'Twin room', short: 'Two separate beds, each 1.00 × 2.00 m.',
-        text: 'Ideal for friends, colleagues and guests who prefer separate beds: the well-appointed twin room offers a ' +
-          'relaxed, comfortable atmosphere. You sleep in two beds of 1.00 × 2.00 m each.',
-        equip: ['2 beds, each 1.00 × 2.00 m', 'For friends and colleagues', 'Table and chairs in the room', 'Self check-in from 3 pm'],
-        alts: ['Twin room with wooden bed, table and chairs', 'Single bed with wooden frame, green curtains and deer wall motif']
+        text: 'Two separate beds of 1.00 × 2.00 m each, table and chairs by the window. For colleagues on assignment, ' +
+          'friends, and anyone who prefers separate beds.',
+        equip: ['2 beds, each 1.00 × 2.00 m', 'Table and chairs by the window', 'Wardrobe', 'Self check-in from 3 pm'],
+        alts: ['Twin room with wooden bed, desk and chair by the window',
+          'Room with wardrobe, desk, television and green curtains',
+          'Bed by the window with television on the wall and green curtains']
       }
     },
     {
-      id: 'fam', cap: 4, busy: 2, imgs: ['familienzimmer'],
+      id: 'fam', cap: 4, busy: 2, imgs: ['zi-familie'],
       de: {
         name: 'Familienzimmer', short: 'Doppelbett und Etagenbett, Platz für 4 Personen.',
-        text: 'Die praktische Wahl für Familien, kleine Gruppen oder gemeinsam Reisende: Mit einem Doppelbett (1,80 × 2,00 m) ' +
-          'und einem Etagenbett (je 0,90 × 2,00 m) bietet das Familienzimmer bequem Platz für vier Personen.',
+        text: 'Doppelbett (1,80 × 2,00 m) und Etagenbett (je 0,90 × 2,00 m), getrennt durch eine Holzwand, darüber die ' +
+          'alten Deckenbalken. Platz für vier Personen in einem Raum.',
         equip: ['Doppelbett 1,80 × 2,00 m', 'Etagenbett, je 0,90 × 2,00 m', 'Bequem Platz für 4 Personen', 'Self-Check-In ab 15 Uhr'],
-        alts: ['Familienzimmer mit zwei Betten und Etagenbett unter Holzbalken']
+        alts: ['Familienzimmer unter Holzbalken mit Doppelbett und Etagenbett hinter einer Holzwand']
       },
       en: {
         name: 'Family room', short: 'Double bed and bunk bed, sleeps 4.',
-        text: 'The practical choice for families, small groups or friends travelling together: with a double bed ' +
-          '(1.80 × 2.00 m) and a bunk bed (each 0.90 × 2.00 m), the family room comfortably sleeps four.',
+        text: 'Double bed (1.80 × 2.00 m) and bunk bed (each 0.90 × 2.00 m), separated by a wooden partition, with the ' +
+          'old ceiling beams above. Room for four people in one space.',
         equip: ['Double bed 1.80 × 2.00 m', 'Bunk bed, each 0.90 × 2.00 m', 'Comfortably sleeps 4', 'Self check-in from 3 pm'],
-        alts: ['Family room with two beds and a bunk bed under wooden beams']
+        alts: ['Family room under wooden beams with a double bed and a bunk bed behind a wooden partition']
       }
     }
   ];
@@ -154,98 +170,178 @@
   var EN = {
     'beta': 'Beta preview — not a finished design',
     'brand.sub': 'Stadthotel Garni · Landsberg am Lech',
-    'nav.rooms': 'Rooms', 'nav.parking': 'Parking', 'nav.house': 'Breakfast & house', 'nav.history': 'History',
-    'nav.arrival': 'Getting here', 'cta.book': 'Request',
-    'hero.kicker': 'Stadthotel Garni Augsburger Hof · old town of Landsberg am Lech',
-    'hero.title': 'In the heart of the old town. In a house that has known guests since 1632.',
-    'hero.lead': 'A family-run bed and breakfast hotel in the Schlossergasse: country-house style rooms, an apartment for ' +
-      'up to four guests and a breakfast buffet with regional products. Guests rate the house 4.4 out of 5 on TripAdvisor.',
-    'board.r1': 'Hauptplatz with the historic town hall', 'board.r1v': '200 m', 'board.r1s': 'about 3 minutes on foot',
-    'board.r2': 'Landsberg (Lech) railway station', 'board.r2v': '750 m', 'board.r2s': 'about 9 minutes on foot',
-    'board.r3': 'Self check-in', 'board.r3v': 'from 3 pm', 'board.r3s': 'arrive whenever it suits you',
-    'board.r4': 'Breakfast buffet on weekdays', 'board.r4v': 'from 6.30 am', 'board.r4s': 'weekends and holidays from 7.30 am',
+    'nav.house': 'The house', 'nav.rooms': 'Rooms', 'nav.breakfast': 'Breakfast', 'nav.parking': 'Parking',
+    'nav.history': 'History', 'nav.arrival': 'Getting here', 'cta.book': 'Request',
+
+    'hero.kicker': 'Stadthotel Garni · Schlossergasse 378 · Landsberg am Lech',
+    'hero.title': 'A house from 1632, two lanes from the Hauptplatz.',
+    'hero.lead': 'Four room categories in country-house style and an apartment for up to four guests. Breakfast buffet ' +
+      'from 6.30 am, self check-in instead of reception hours, lockable bike room. From the front door it is about ' +
+      '200 metres to the Hauptplatz.',
     'hero.book': 'Request a room', 'hero.rooms': 'See the rooms',
-    'hero.cap': 'Schlossergasse 378: the yellow house with the green shutters, two lanes from the Hauptplatz.',
-    'hero.alt': 'Stadthotel Garni Augsburger Hof: yellow old-town house with green shutters and flower boxes in the Schlossergasse',
+    'hero.note': 'No prepayment, no portal fee: you ask the house directly.',
+    'hero.alt': 'The Augsburger Hof in the Schlossergasse: yellow old-town house with green shutters and flower boxes',
+    'hero.cap': 'Schlossergasse 378, Landsberg am Lech.',
 
-    'rooms.title': 'Rooms and apartment',
-    'rooms.lead': 'Four room categories in country-house style – plus a spacious apartment with kitchenette for up to four ' +
-      'guests. The hotel confirms prices and availability in its reply to your request; this preview deliberately shows no prices.',
-    'rooms.h1': 'Category', 'rooms.h2': 'Beds', 'rooms.h3': 'Suitable for', 'rooms.h5': '',
-    'rooms.ez': 'Single room', 'rooms.ez.s': 'compact · new bed, 1.40 m wide',
-    'rooms.ez.b': '1 bed, 1.40 × 2.00 m', 'rooms.ez.g': '1 guest',
-    'rooms.dz': 'Double room', 'rooms.dz.s': 'country-house style · double bed',
-    'rooms.dz.b': 'double bed, 1.80 × 2.00 m', 'rooms.dz.g': '1–2 guests',
-    'rooms.tw': 'Twin room', 'rooms.tw.s': 'two separate beds',
-    'rooms.tw.b': '2 beds, each 1.00 × 2.00 m', 'rooms.tw.g': '2 guests',
-    'rooms.fam': 'Family room', 'rooms.fam.s': 'double bed and bunk bed',
+    'st.1': '1632', 'st.1s': 'first documented mention of the house',
+    'st.2': '200 m', 'st.2s': 'to the Hauptplatz with the town hall',
+    'st.3': 'from 3 pm', 'st.3s': 'self check-in, no reception hours',
+    'st.4': 'from 6.30 am', 'st.4s': 'breakfast buffet Monday to Friday',
+
+    'band1.alt': 'Facade of the Augsburger Hof with green shutters, flower boxes and the Bavarian flag',
+    'band1.t': 'The Schlossergasse in summer',
+    'band1.s': 'Shutters, geraniums and the Bavarian flag – the house shows itself as it is.',
+
+    'alt.kick': '01 — The location',
+    'alt.title': 'In the middle of the old town, and still quiet',
+    'alt.p1': 'The Schlossergasse lies above the Hauptplatz, away from through traffic. Restaurants, cafés and the ' +
+      'sights of the old town are within walking distance; the car stays where it is.',
+    'alt.d1': 'Hauptplatz with town hall', 'alt.d1v': 'about 200 m',
+    'alt.d2': 'Landsberg (Lech) railway station', 'alt.d2v': 'about 750 m',
+    'alt.d3': 'Schlossberg car park', 'alt.d3v': 'about 150 m',
+    'alt.d4': 'Lockable bike room', 'alt.d4v': 'in the house',
+    'alt.fine': 'Certified Bett+Bike host: bicycles are stored free of charge at or inside the hotel.',
+    'alt.alt1': 'Double room with dark green wall, deer motif, solid wood bed and open door to the bathroom',
+    'alt.cap1': 'Double room with private bathroom.',
+    'alt.alt2': 'Cobbled lane next to the hotel, yellow old-town houses with shutters',
+    'alt.cap2': 'The lane behind the house.',
+    'alt.alt3': 'Wooden room door with a brass handle, behind it the green double room',
+    'alt.cap3': 'Old doors, new beds.',
+
+    'rooms.kick': '02 — Rooms',
+    'rooms.title': 'Four categories and one apartment',
+    'rooms.lead': 'All rooms are furnished in country-house style: solid wood, light walls, dark floors. The hotel ' +
+      'confirms prices and availability in its reply to your request – this preview deliberately shows no prices.',
+    'rooms.f.bed': 'Bed', 'rooms.f.beds': 'Beds', 'rooms.f.for': 'For', 'rooms.f.price': 'Price', 'rooms.f.req': 'on request',
+    'rooms.details': 'Photos and details', 'rooms.book': 'Request',
+    'rooms.a.ez': 'Single room: photos and details',
+    'rooms.alt.ez': 'Single room with solid wood bed in front of a green wall and a large deer motif',
+    'rooms.ez': 'Single room',
+    'rooms.ez.t': 'Small, quiet and complete: a new bed 1.40 m wide, solid wood furniture, private bathroom. For solo ' +
+      'travellers who need more than a sleeping berth.',
+    'rooms.ez.b': '1.40 × 2.00 m', 'rooms.ez.g': '1 guest',
+    'rooms.a.dz': 'Double room: photos and details',
+    'rooms.alt.dz': 'Double room with farmhouse wardrobe, television and solid wood bed',
+    'rooms.dz': 'Double room',
+    'rooms.dz.t': 'The largest of the standard rooms: double bed 1.80 × 2.00 m, farmhouse wardrobe, room to unpack. ' +
+      'Also for solo travellers staying longer.',
+    'rooms.dz.b': '1.80 × 2.00 m', 'rooms.dz.g': '1–2 guests',
+    'rooms.a.tw': 'Twin room: photos and details',
+    'rooms.alt.tw': 'Twin room with wooden bed, desk and chair by the window',
+    'rooms.tw': 'Twin room',
+    'rooms.tw.t': 'Two separate beds of 1.00 × 2.00 m each, table and chairs by the window. For colleagues on ' +
+      'assignment, friends, and anyone who prefers separate beds.',
+    'rooms.tw.b': '2 × 1.00 × 2.00 m', 'rooms.tw.g': '2 guests',
+    'rooms.a.fam': 'Family room: photos and details',
+    'rooms.alt.fam': 'Family room under wooden beams with a double bed and a bunk bed behind a wooden partition',
+    'rooms.fam': 'Family room',
+    'rooms.fam.t': 'Double bed and bunk bed, separated by a wooden partition, with the old ceiling beams above. Room ' +
+      'for four people in one space.',
     'rooms.fam.b': '1.80 × 2.00 m + bunk bed', 'rooms.fam.g': 'up to 4 guests',
-    'rooms.details': 'Details', 'rooms.book': 'Request',
-    'rooms.note': 'Check-in from 3 pm (self check-in), early check-in for a surcharge. Check-out by 10 am on weekdays, ' +
-      'by 10.30 am at weekends. The apartment with kitchenette for up to four guests is available on request.',
-    'rooms.alt1': 'Single room with wooden bed, green wall and deer motif',
-    'rooms.alt2': 'Family room with two beds and a bunk bed under wooden beams',
+    'apart.title': 'The apartment',
+    'apart.t': 'In addition to the rooms, the house lets a spacious apartment with kitchenette for up to four guests – ' +
+      'suitable for longer stays and for guests who want to cook for themselves. Photos of the apartment are not ' +
+      'available yet; the house will tell you the layout, the amenities and the price on request.',
+    'apart.btn': 'Request the apartment',
+    'rooms.note': 'Check-in from 3 pm by self check-in, early check-in for a surcharge. Check-out by 10 am on weekdays, ' +
+      'by 10.30 am at weekends. Pets by prior arrangement.',
 
-    'park.title': 'Arrive, park, continue on foot',
-    'park.lead': 'Landsberg’s old town belongs to pedestrians – your car still parks close by. There are spaces at the ' +
-      'hotel subject to availability, and two car parks are a few minutes’ walk away.',
+    'gal.kick': '03 — Inside the house',
+    'gal.title': 'Wood, green and white beds',
+    'gal.lead': 'The rooms differ in size and layout, not in style: solid wood from the region, a green wall behind the ' +
+      'bed, the deer motif, dark plank floors.',
+    'gal.alt1': 'Double room with carved solid wood bed in front of a dark green wall',
+    'gal.alt2': 'Single room with farmhouse wardrobe, shelf and deer head on the wall',
+    'gal.alt3': 'Room with wardrobe, desk, television and green curtains',
+    'gal.alt4': 'Double bed in front of a green wall, next to it the open door to the private bathroom',
+    'gal.alt5': 'Single bed with wooden frame, green curtains and deer motif on the wall',
+
+    'fr.kick': '04 — Breakfast',
+    'fr.title': 'The buffet is ready at 6.30 am',
+    'fr.p1': 'Anyone who has to be at a client by seven still has a calm breakfast here: from Monday to Friday the ' +
+      'buffet is set up from 6.30 am. At the weekend it starts later – and lasts longer.',
+    'fr.cap': 'Breakfast times',
+    'fr.t1': 'Monday to Friday', 'fr.t1v': '6.30 – 9.30 am',
+    'fr.t2': 'Saturday, Sunday, public holidays', 'fr.t2v': '7.30 – 10.30 am',
+    'fr.p2': 'The buffet is generous and is put together mostly from regional products supplied by local partners.',
+    'fr.alt1': 'Double room in the morning, daylight falling through the window onto the white bed',
+    'fr.alt2': 'Bed with a reading lamp in front of a green wall, next to it the bright window',
+    'ck.1': 'Self check-in',
+    'ck.1t': 'Arrive from 3 pm without waiting at a reception desk. Early check-in is possible for a surcharge, and ' +
+      'luggage can be dropped off beforehand by arrangement.',
+    'ck.2': 'Check-out',
+    'ck.2t': 'By 10 am on weekdays, by 10.30 am at weekends – so the room is ready for the next guest.',
+    'ck.3': 'Bike and pet',
+    'ck.3t': 'Certified Bett+Bike host with a lockable bike shelter. Pets are welcome by prior arrangement.',
+
+    'band2.alt': 'Wide view into a double room with green wall, deer motif and open bathroom door',
+    'band2.t': 'Double room, first floor',
+    'band2.s': 'Solid wood bed, private bathroom, window onto the lane.',
+
+    'park.kick': '05 — Arriving',
+    'park.title': 'Where do I put the car?',
+    'park.lead': 'The old town belongs to pedestrians. There are spaces right at the house subject to availability, and ' +
+      'two car parks are a few minutes away – here are all the options with the fees the house quotes.',
     'park.h1': 'Parking', 'park.h2': 'Distance', 'park.h3': 'Fee',
-    'park.r1': 'Spaces at the hotel (subject to availability)', 'park.r1d': 'at the house', 'park.r1w': '€ 10.00 per day',
+    'park.r1': 'Spaces right at the hotel, subject to availability', 'park.r1d': 'at the house', 'park.r1w': '€ 10.00 per day',
     'park.r2': 'Schlossberg car park, exit “Stadttheater”', 'park.r2d': 'approx. 150 m', 'park.r2w': 'max. € 7.00 per day',
     'park.r3': 'Lechstraße car park, exit “Färbertor”', 'park.r3d': 'approx. 300 m', 'park.r3w': 'max. € 7.00 per day',
-    'park.r4': 'Waitzinger Wiese car park', 'park.r4d': 'approx. 850 m', 'park.r4w': 'max. € 2.30 per day',
+    'park.r4': 'Waitzinger Wiese car park, motorhomes too', 'park.r4d': 'approx. 850 m', 'park.r4w': 'max. € 2.30 per day',
     'park.r5': 'Schlüsselanger car park (Bossewiese)', 'park.r5d': 'approx. 1.2 km', 'park.r5w': 'free of charge',
-    'park.src': 'Details as published by the hotel (as of November 2026); current fees are published by the town of Landsberg am Lech.',
-    'park.card1': 'Public parking in the town centre is free of charge from midnight to 9 am, on Sundays until noon. During ' +
-      'the day a 2-hour limit applies (€ 0.60 per 20 minutes).',
-    'park.card2': 'Arriving by bike? The Augsburger Hof is a certified Bett+Bike host: bicycles are stored free of charge ' +
-      'at or in the hotel, with a lockable bike room available.',
-    'park.card3': 'Motorbikes park free of charge at the Spitalplatz (approx. 150 m). Motorhomes stay at the Waitzinger ' +
-      'Wiese for at most € 10.00 per day.',
+    'park.r6': 'Motorbikes: Spitalplatz, Infanterieplatz', 'park.r6d': '150 – 300 m', 'park.r6w': 'free of charge',
+    'park.src': 'Details as published by the hotel, November 2026. Current fees are published by the town of Landsberg am Lech.',
+    'park.alt': 'Cobbled lane next to the hotel – a few steps from here to the front door',
+    'park.c1': 'Public parking in the town centre is free of charge from midnight to 9 am, on Sundays until noon. During ' +
+      'the day a 2-hour limit applies, € 0.60 per 20 minutes.',
+    'park.c2': 'Motorhomes stay at the Waitzinger Wiese for at most € 10.00 per day, coaches at the Papierfleck ' +
+      '(approx. 900 m) free of charge.',
 
-    'house.title': 'Breakfast from 6.30 am, rooms in country-house style',
-    'house.p1': 'From Monday to Friday the breakfast buffet is ready from 6.30 to 9.30 am, at weekends and on public ' +
-      'holidays from 7.30 to 10.30 am – generous, and mostly with regional products from local partners.',
-    'house.p2': 'Arrive whenever it suits you: the Augsburger Hof is a self check-in hotel. Early check-in for a surcharge ' +
-      'and luggage drop-off by arrangement are possible.',
-    'house.l1': 'Self check-in from 3 pm, check-out by 10 am (weekends 10.30 am)',
-    'house.l2': 'Lockable bike room, certified Bett+Bike host',
-    'house.l3': 'Apartment with kitchenette for up to 4 guests',
-    'house.l4': 'Pets welcome by prior arrangement',
-    'house.l5': 'Parking at the hotel subject to availability',
-    'house.alt1': 'Room with dark green wall, deer motif and wooden bed in country-house style',
-    'house.alt2': 'Double room with solid wood bed and large farmhouse wardrobe',
-    'house.alt3': 'Light wooden double bed against a green wall with deer motif',
-    'house.alt4': 'Single bed with wooden frame, green curtains and deer wall motif',
+    'hist.kick': '06 — The chronicle',
+    'hist.title': 'From tannery to town hotel',
+    'hist.p1': 'Almost four hundred years in eight lines: what is a hotel today was a workshop, a coffee house and an ' +
+      'inn. A large part of the historic roof structure probably still dates from the baroque period.',
+    'hist.alt': 'House entrance with the lettering Hotel Augsburger Hof on the yellow facade',
+    'hist.cap': 'The lettering on the facade, Schlossergasse 378.',
+    'tl.1': 'First documented mention as the home and workshop of the tawer Melchior Lechner.',
+    'tl.2y': 'until 1705', 'tl.2': 'The property serves as a tannery for several generations; the tanning trade ends in 1705.',
+    'tl.3y': 'around 1700', 'tl.3': 'Extensive baroque remodelling of the building. A large part of the historic roof ' +
+      'structure probably dates from this period.',
+    'tl.4': 'The property belongs to the innkeeper Philipp Käs – the earliest sign of use as a hostelry.',
+    'tl.5': 'Karl Pflugheber opens a Landsberg coffee house here, which his successor continues.',
+    'tl.6y': 'around 1900', 'tl.6': 'The innkeeper Georg Heilmaier takes over the house and has the ground floor ' +
+      'converted into an inn.',
+    'tl.7': 'The neighbouring building, Schlossergasse 379, is attached to the inn as an outbuilding.',
+    'tl.8': 'Larger conversions create a spacious parlour and new access to the upper floors; in 1927 the established ' +
+      'inn passes to the Aktienbrauerei Kaufbeuren.',
+    'hist.src': 'Source: house chronicle of the Augsburger Hof. Today Christian Karner runs the family-managed Stadthotel Garni.',
 
-    'hist.title': 'A house with history – since 1632',
-    'hist.p1': 'The building of the Augsburger Hof was first mentioned in records in 1632 and originally served as the home ' +
-      'and workshop of a Landsberg tawer. After a baroque remodelling, the tanner’s estate became a coffee house and ' +
-      'finally an inn – guests have been looked after here since the middle of the 19th century.',
-    'hist.p2': 'Today Christian Karner runs the family-managed Stadthotel Garni, combining the house’s almost 400-year ' +
-      'history with uncomplicated, contemporary hospitality – from self check-in to a breakfast made with products ' +
-      'from local partners.',
-    'hist.q': 'Guests rate the house 4.4 out of 5 on TripAdvisor (115 reviews, no. 2 of 4 hotels in Landsberg am Lech) ' +
-      'and around 4.5 out of 5 on Google.',
-    'hist.qs': 'As of 24 November 2026 · guest quotes to follow once approved by the hotel.',
-    'hist.alt1': 'Double room with dark green wall, carved wooden bed and deer motif',
+    'rate.kick': '07 — Guests',
+    'rate.title': 'What guests rate',
+    'rate.n1': '4.4 / 5', 'rate.n2': '4.5 / 5',
+    'rate.1': 'TripAdvisor, 115 reviews – no. 2 of 4 hotels in Landsberg am Lech',
+    'rate.2': 'Google, around 180 reviews',
+    'rate.note': 'As of 24 November 2026. We only show guest quotes with names once the house has approved them – ' +
+      'nothing here is invented.',
 
+    'arr.kick': '08 — Getting here',
     'arr.title': 'Good to know and getting here',
     'arr.s1': 'Check-in', 'arr.s1v': 'from 3 pm, self check-in; early check-in for a surcharge',
     'arr.s2': 'Check-out', 'arr.s2v': 'Mon–Fri by 10 am, Sat/Sun by 10.30 am',
     'arr.s3': 'Breakfast', 'arr.s3v': 'Mon–Fri 6.30–9.30 am; weekends and holidays 7.30–10.30 am',
     'arr.s4': 'Luggage', 'arr.s4v': 'drop-off by arrangement',
     'arr.s5': 'Pets', 'arr.s5v': 'welcome by prior arrangement',
+    'arr.s6': 'Bicycles', 'arr.s6v': 'free of charge in the house, lockable shelter',
     'arr.train': 'By train', 'arr.trainT': 'From Munich with a change in Kaufering to Landsberg (Lech). From the station it ' +
       'is about 750 metres on foot across the Lech into the old town – around 9 minutes.',
     'arr.car': 'By car', 'arr.carT': 'Via the A96 Munich–Lindau to the Landsberg exit, then towards the old town. Spaces at ' +
-      'the hotel subject to availability, car parks nearby – see the parking section.',
+      'the house subject to availability, car parks nearby – see the parking section.',
+    'arr.addr': 'Address', 'arr.book': 'Request a room',
     'arr.map': 'Show map', 'arr.mapNote': 'The map is loaded from OpenStreetMap only after you click.',
-    'arr.addr': 'Address',
 
     'foot.beta': 'Beta preview – concept & implementation: Olga Tikhomirova',
     'bk.title': 'Request a room', 'bk.s1': 'Dates, guests, room', 'bk.s2': 'Your details', 'bk.s3': 'Confirmation',
-    'foot.imprint': 'Imprint', 'foot.privacy': 'Privacy policy', 'foot.note': 'Photos: Stadthotel Garni Augsburger Hof (stadthotel-landsberg.de).'
+    'foot.imprint': 'Imprint', 'foot.privacy': 'Privacy policy',
+    'foot.note': 'Photos: Stadthotel Garni Augsburger Hof (the hotel’s own images, stadthotel-landsberg.de and augsburger-hof.com).'
   };
 
   window.AUGSBURGERHOF = { ROOMS: ROOMS, UI: UI, EN: EN };
