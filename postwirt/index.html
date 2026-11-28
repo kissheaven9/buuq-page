@@ -3,8 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>document.documentElement.classList.add('js');</script>
   <title>Landhotel Postwirt · 3-Sterne-Superior-Hotel in Grafenau, Bayerischer Wald</title>
-  <meta name="description" content="Landhotel & Wirtshaus Postwirt in Rosenau bei Grafenau: seit 1890 von der Familie Beck geführt. Zimmer ab 80 € pro Person inkl. Frühstück, Vitaloase mit Indoor-Pool und drei Saunen, Wirtshausküche – direkt am Nationalpark Bayerischer Wald.">
+  <meta name="description" content="Landhotel &amp; Wirtshaus Postwirt in Rosenau bei Grafenau: seit 1890 von der Familie Beck geführt. Acht Zimmerkategorien ab 80 € pro Person inkl. Frühstück, Vitaloase mit Indoor-Pool und drei Saunen, Wirtshausküche – direkt am Nationalpark Bayerischer Wald.">
   <!-- Beta-Vorschau unter buuq.de/postwirt/: nicht indexieren. Beim Umzug auf hotel-postwirt.de canonical/OG/hreflang umstellen -->
   <meta name="robots" content="noindex, nofollow">
   <link rel="canonical" href="https://buuq.de/postwirt/">
@@ -16,7 +17,7 @@
   <meta property="og:locale" content="de_DE">
   <meta property="og:site_name" content="Landhotel Postwirt">
   <meta property="og:title" content="Landhotel Postwirt · Beta-Vorschau der neuen Website">
-  <meta property="og:description" content="Landhotel & Wirtshaus in Rosenau bei Grafenau, seit 1890: Zimmer ab 80 € pro Person inkl. Frühstück, Vitaloase mit Indoor-Pool und drei Saunen – am Nationalpark Bayerischer Wald.">
+  <meta property="og:description" content="Landhotel &amp; Wirtshaus in Rosenau bei Grafenau, seit 1890: Zimmer ab 80 € pro Person inkl. Frühstück, Vitaloase mit Indoor-Pool und drei Saunen – am Nationalpark Bayerischer Wald.">
   <meta property="og:url" content="https://buuq.de/postwirt/">
   <meta property="og:image" content="https://buuq.de/postwirt/assets/img/og-image.jpg">
   <meta property="og:image:width" content="1200">
@@ -30,7 +31,7 @@
 
   <link rel="preload" href="assets/fonts/Manrope-var-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" as="image" type="image/webp" imagesrcset="assets/img/hero-960.webp 960w, assets/img/hero-1600.webp 1600w" imagesizes="100vw">
-  <link rel="stylesheet" href="assets/css/styles.css?v=1">
+  <link rel="stylesheet" href="assets/css/styles.css?v=2">
 
   <script type="application/ld+json">
   {
@@ -61,9 +62,11 @@
       { "@type": "LocationFeatureSpecification", "name": "Indoor-Pool", "value": true },
       { "@type": "LocationFeatureSpecification", "name": "Drei Saunen", "value": true },
       { "@type": "LocationFeatureSpecification", "name": "Restaurant / Wirtshaus", "value": true },
+      { "@type": "LocationFeatureSpecification", "name": "Biergarten", "value": true },
       { "@type": "LocationFeatureSpecification", "name": "Kostenloses WLAN", "value": true },
       { "@type": "LocationFeatureSpecification", "name": "Kostenlose Parkplätze", "value": true },
-      { "@type": "LocationFeatureSpecification", "name": "E-Ladestation", "value": true }
+      { "@type": "LocationFeatureSpecification", "name": "E-Ladestation", "value": true },
+      { "@type": "LocationFeatureSpecification", "name": "Tennisplatz", "value": true }
     ],
     "makesOffer": {
       "@type": "Offer",
@@ -90,6 +93,7 @@
   <nav class="nav" aria-label="Hauptnavigation">
     <a href="#haus" data-i18n="nav.house">Das Haus</a>
     <a href="#zimmer" data-i18n="nav.rooms">Zimmer</a>
+    <a href="#kueche" data-i18n="nav.food">Wirtshaus</a>
     <a href="#vital" data-i18n="nav.spa">Vitaloase</a>
     <a href="#wald" data-i18n="nav.park">Nationalpark</a>
     <a href="#anreise" data-i18n="nav.arrival">Anreise</a>
@@ -111,6 +115,7 @@
   <nav class="menu__nav" aria-label="Menü">
     <a href="#haus" data-i18n="nav.house">Das Haus</a>
     <a href="#zimmer" data-i18n="nav.rooms">Zimmer</a>
+    <a href="#kueche" data-i18n="nav.food">Wirtshaus</a>
     <a href="#vital" data-i18n="nav.spa">Vitaloase</a>
     <a href="#wald" data-i18n="nav.park">Nationalpark</a>
     <a href="#anreise" data-i18n="nav.arrival">Anreise</a>
@@ -126,7 +131,7 @@
 
 <main id="top">
 
-  <!-- 1 · Hero -->
+  <!-- 1 · Erster Bildschirm -->
   <section class="hero" aria-label="Landhotel Postwirt">
     <picture class="hero__bg">
       <source type="image/webp" srcset="assets/img/hero-960.webp 960w, assets/img/hero-1600.webp 1600w" sizes="100vw">
@@ -136,110 +141,185 @@
     </picture>
     <div class="hero__text">
       <h1 class="hero__title">Landhotel Postwirt</h1>
-      <p class="hero__line" data-i18n="hero.line">Landhotel &amp; Wirtshaus seit 1890 · Rosenau bei Grafenau, Bayerischer Wald</p>
+      <p class="hero__line" data-i18n="hero.line">Wirtshaus und Landhotel der Familie Beck · seit 1890 in Rosenau bei Grafenau</p>
     </div>
   </section>
 
   <!-- Buchungszeile -->
   <div class="bw" data-bw aria-label="Verfügbarkeit prüfen"></div>
 
-  <!-- 2 · Das Haus -->
+  <!-- 2 · Zahlen des Hauses -->
+  <section class="facts" aria-label="Das Haus in Zahlen">
+    <dl class="facts__list" data-rv-group>
+      <div class="rv"><dd>1890</dd><dt data-i18n="f.1">Gasthof, Poststelle und heute Landhotel – durchgehend in der Hand der Familie Beck</dt></div>
+      <div class="rv"><dd>8</dd><dt data-i18n="f.2">Zimmerkategorien vom Einzelzimmer bis zur Superior-Suite, alle mit Frühstücksbuffet</dt></div>
+      <div class="rv"><dd>5,9</dd><dt data-i18n="f.3">von 6 Punkten · 99 % Weiterempfehlung auf HolidayCheck, Stand November 2026</dt></div>
+      <div class="rv"><dd>320<span>km</span></dd><dt data-i18n="f.4">beschilderte Wanderwege im Nationalpark Bayerischer Wald, dazu rund 170 km Loipen</dt></div>
+    </dl>
+  </section>
+
+  <!-- 3 · Das Haus -->
   <section class="section" id="haus">
     <div class="cols">
       <div class="cols__side">
         <h2 data-i18n="house.title">Das Haus in Rosenau</h2>
       </div>
       <div class="cols__main">
-        <p class="lead" data-i18n="house.lead">Seit 1890 ist der Postwirt in der Hand der Familie Beck – erst Gasthof und Poststelle, heute ein 3-Sterne-Superior-Landhotel mit Wirtshaus am Rand des Nationalparks Bayerischer Wald.</p>
-        <p data-i18n="house.text">Gemütliche Zimmer und Suiten mit Dusche oder Badewanne, Bademantel und kostenlosem WLAN, viele mit Balkon. Morgens das Frühstücksbuffet im Genussreich, abends ehrliche Wirtshausküche in der Gaststube oder im Biergarten – auf Wunsch als 4-Gang-Menü im Rahmen der Halbpension. Dazu die Vitaloase mit Indoor-Pool und drei Saunen, kostenlose Parkplätze mit E-Ladestation und direkt gegenüber die Haltestelle von Igelbus und Stadtbus.</p>
-        <dl class="nums">
-          <div><dd>1890</dd><dt data-i18n="house.n1">seit vier Generationen Familie Beck · hotel-postwirt.de</dt></div>
-          <div><dd>5,9</dd><dt data-i18n="house.n2">von 6 · 151 Bewertungen auf HolidayCheck, Stand November 2026</dt></div>
-        </dl>
+        <p class="lead rv" data-i18n="house.lead">Zwei Kilometer vor Grafenau wechselten früher die Salzfuhrleute die Pferde, bevor es hinauf in den Wald ging. Seit 1890 führt die Familie Beck das Haus an dieser Stelle: erst Gasthof und Poststelle, heute 3-Sterne-Superior-Landhotel mit Wirtshaus.</p>
+        <p class="rv" data-i18n="house.text">Acht Zimmerkategorien vom Einzelzimmer bis zur Suite, alle mit Dusche oder Bad, Leihbademantel und kostenlosem WLAN, viele mit Balkon. Morgens das Genussfrühstück vom Buffet, abends das 4-Gang-Wahlmenü im Genussreich oder die Karte in der Gaststube. Dazu Indoor-Pool und drei Saunen, kostenlose Parkplätze mit E-Ladestation, ein eigener Tennisplatz – und gegenüber der Haustür die Haltestelle von Igelbus und Stadtbus.</p>
+        <ul class="tags rv" data-rv-group>
+          <li data-i18n="house.t1">Nationalpark-Partner</li>
+          <li data-i18n="house.t2">Goldmedaille „Bayerische Küche“ 2010</li>
+          <li data-i18n="house.t3">Igelbus &amp; Waldbahn inklusive</li>
+          <li data-i18n="house.t4">Hunde willkommen</li>
+        </ul>
       </div>
     </div>
 
-    <figure class="pic pic--full">
-      <picture>
-        <source type="image/webp" srcset="assets/img/haus-800.webp 800w, assets/img/haus-1280.webp 1280w" sizes="(min-width: 1360px) 1280px, 100vw">
-        <img src="assets/img/haus-1280.jpg" srcset="assets/img/haus-800.jpg 800w, assets/img/haus-1280.jpg 1280w" sizes="(min-width: 1360px) 1280px, 100vw"
-             width="1280" height="697" loading="lazy" data-i18n-alt="house.alt1" alt="Das Landhotel Postwirt an einem Winterabend, warm beleuchtet im Schnee">
-      </picture>
-      <figcaption data-i18n="house.cap1">Der Postwirt im Winter – Ausgangspunkt für Loipen, Winterwandern und den Nationalpark.</figcaption>
-    </figure>
-
-    <div class="duo">
-      <figure class="pic duo__wide">
+    <div class="duo duo--tall">
+      <figure class="pic duo__wide rv">
         <picture>
-          <source type="image/webp" srcset="assets/img/gaststube-800.webp 800w, assets/img/gaststube-1280.webp 1280w" sizes="(min-width: 960px) 58vw, 100vw">
-          <img src="assets/img/gaststube-1280.jpg" srcset="assets/img/gaststube-800.jpg 800w, assets/img/gaststube-1280.jpg 1280w" sizes="(min-width: 960px) 58vw, 100vw"
-               width="1280" height="853" loading="lazy" data-i18n-alt="house.alt2" alt="Die Gaststube mit Holzdecke, Wintergarten und gedeckten Tischen">
+          <source type="image/webp" srcset="assets/img/haus-800.webp 800w, assets/img/haus-1280.webp 1280w" sizes="(min-width: 960px) 62vw, 100vw">
+          <img src="assets/img/haus-1280.jpg" srcset="assets/img/haus-800.jpg 800w, assets/img/haus-1280.jpg 1280w" sizes="(min-width: 960px) 62vw, 100vw"
+               width="1280" height="697" loading="lazy" data-i18n-alt="house.alt1" alt="Das Landhotel Postwirt an einem Winterabend, warm beleuchtet im Schnee">
         </picture>
-        <figcaption data-i18n="house.cap2">Die Gaststube mit Wintergarten – Küche täglich 17.30–21 Uhr, sonn- und feiertags auch mittags.</figcaption>
+        <figcaption data-i18n="house.cap1">Der Postwirt im Winter – vor der Tür beginnt die Loipe des Langlaufzentrums Rosenau.</figcaption>
       </figure>
-      <figure class="pic duo__narrow">
+      <figure class="pic duo__tall rv">
         <picture>
-          <source type="image/webp" srcset="assets/img/teller-800.webp 800w, assets/img/teller-1200.webp 1200w" sizes="(min-width: 960px) 36vw, 100vw">
-          <img src="assets/img/teller-1200.jpg" srcset="assets/img/teller-800.jpg 800w, assets/img/teller-1200.jpg 1200w" sizes="(min-width: 960px) 36vw, 100vw"
-               width="1200" height="900" loading="lazy" data-i18n-alt="house.alt3" alt="Ein angerichteter Teller mit gebratenem Fisch und Essblüten aus der Postwirt-Küche">
+          <source type="image/webp" srcset="assets/img/detail-700.webp 700w, assets/img/detail-1100.webp 1100w" sizes="(min-width: 960px) 32vw, 100vw">
+          <img src="assets/img/detail-1100.jpg" srcset="assets/img/detail-700.jpg 700w, assets/img/detail-1100.jpg 1100w" sizes="(min-width: 960px) 32vw, 100vw"
+               width="1100" height="1375" loading="lazy" data-i18n-alt="house.alt2" alt="Eine Zinnkanne mit getrockneten Gräsern und Disteln auf einem Holztisch im Wirtshaus">
         </picture>
-        <figcaption data-i18n="house.cap3">Ehrliche Wirtshausküche – regional und mit Liebe angerichtet.</figcaption>
+        <figcaption data-i18n="house.cap2">Getrocknete Gräser aus dem Garten – gedeckt wird im Postwirt ohne Deko aus dem Katalog.</figcaption>
       </figure>
     </div>
   </section>
 
-  <blockquote class="voice" lang="de">
-    <p data-i18n="q1.text">„Ob Sie ein paar Urlaubstage im Bayerischen Wald verbringen, bei uns gut essen oder gemeinsam mit Familie, Freunden oder Kollegen feiern möchten: Die Familie Beck und alle Postwirtler heißen Sie herzlich willkommen.“</p>
-    <footer data-i18n="q1.src">Familie Beck · hotel-postwirt.de</footer>
-  </blockquote>
+  <!-- 4 · Bildband: Terrasse -->
+  <figure class="band rv">
+    <picture>
+      <source type="image/webp" srcset="assets/img/terrasse-800.webp 800w, assets/img/terrasse-1280.webp 1280w" sizes="100vw">
+      <img src="assets/img/terrasse-1280.jpg" srcset="assets/img/terrasse-800.jpg 800w, assets/img/terrasse-1280.jpg 1280w" sizes="100vw"
+           width="1280" height="853" loading="lazy" data-i18n-alt="band1.alt" alt="Die Terrasse des Postwirt unter der roten Markise mit dem Schriftzug POSTWIRT">
+    </picture>
+    <figcaption><b data-i18n="band1.t">Vor dem Haus</b><span data-i18n="band1.s">Terrasse und Biergarten unter den alten Bäumen – die Haltestelle des Igelbusses liegt direkt gegenüber.</span></figcaption>
+  </figure>
 
-  <!-- 3 · Zimmer -->
+  <!-- 5 · Zimmer -->
   <section class="section" id="zimmer">
     <div class="cols">
       <div class="cols__side">
         <h2 data-i18n="rooms.title">Zimmer &amp; Preise</h2>
-        <p class="side__text" data-i18n="rooms.text">Preise pro Person und Nacht, inklusive Frühstücksbuffet, Vitaloase, Leihbademantel, WLAN sowie Igelbus und Waldbahn ab Hotel. Zuzüglich Kurtaxe. Stornierung bis 14 Tage vor Anreise kostenlos.</p>
+        <p class="side__text" data-i18n="rooms.text">Preise pro Person und Nacht, inklusive Genussfrühstück vom Buffet, Flasche Wasser im Zimmer, Leihbademantel, Vitaloase, WLAN sowie Igelbus und Waldbahn ab Hotel. Zuzüglich Kurtaxe. Stornierung bis 14 Tage vor Anreise kostenfrei.</p>
       </div>
       <div class="cols__main">
         <ul class="rooms" id="rooms"></ul>
 
-        <table class="prices">
-          <caption data-i18n="prices.cap">Preisliste des Hauses</caption>
-          <thead>
-            <tr><th scope="col" data-i18n="prices.h1">pro Person und Nacht, inkl. Frühstück</th><th scope="col">2026</th><th scope="col" data-i18n="prices.h3">ab 2027</th></tr>
-          </thead>
-          <tbody>
-            <tr><td data-i18n="prices.r1">Einzelzimmer</td><td>94,00 €</td><td>99,00 €</td></tr>
-            <tr><td data-i18n="prices.r2">Standard-Doppelzimmer „Tanne“</td><td>80,00 €</td><td>86,00 €</td></tr>
-            <tr><td data-i18n="prices.r3">Standard-Doppelzimmer „Tanne“ mit Balkon</td><td>83,00 €</td><td>89,00 €</td></tr>
-            <tr><td data-i18n="prices.r4">Komfort-Doppelzimmer „Erle“</td><td>88,00 €</td><td>95,00 €</td></tr>
-            <tr><td data-i18n="prices.r5">Design-Doppelzimmer „Buche“</td><td>93,00 €</td><td>99,00 €</td></tr>
-            <tr><td data-i18n="prices.r6">Landlust-Juniorsuite „Buche“</td><td>108,00 €</td><td>115,00 €</td></tr>
-            <tr><td data-i18n="prices.r7">Design-Giebelsuite „Buche“</td><td>111,00 €</td><td>119,00 €</td></tr>
-            <tr><td data-i18n="prices.r8">Superior-Suite „Tanne“</td><td>114,00 €</td><td>125,00 €</td></tr>
-            <tr><td data-i18n="prices.r9">Halbpension: 4-Gang-Menü, pro Person und Nacht</td><td>+ 38,00 €</td><td>+ 39,00 €</td></tr>
-            <tr><td data-i18n="prices.r10">Doppelzimmer zur Einzelnutzung, pro Nacht</td><td>+ 35,00 €</td><td>+ 35,00 €</td></tr>
-            <tr><td data-i18n="prices.r11">Hund, pro Tag (ohne Verpflegung)</td><td>10,00 €</td><td>10,00 €</td></tr>
-          </tbody>
-        </table>
+        <div class="cond">
+          <h3 class="cond__h" id="condTitle" data-i18n="cond.title">Konditionen</h3>
+          <p class="cond__sub" data-i18n="cond.text">Alles, was sonst erst in der Bestätigungsmail steht – Zuschläge, Kinderpreise, Kurtaxe und Zahlung.</p>
+        <dl class="dist">
+          <div><dt data-i18n="c.t1">Halbpension: 4-Gang-Wahlmenü</dt><dd data-i18n="c.d1">+ 38 € (ab 2027: 39 €)</dd></div>
+          <div><dt data-i18n="c.t2">Kinder bis 3 Jahre</dt><dd data-i18n="c.d2">frei · Gitterbett 20 €</dd></div>
+          <div><dt data-i18n="c.t3">Kinder 4–9 Jahre, pro Nacht</dt><dd data-i18n="c.d3">21 € · mit HP 36 €</dd></div>
+          <div><dt data-i18n="c.t4">Kinder 10–14 Jahre, pro Nacht</dt><dd data-i18n="c.d4">27 € · mit HP 48 €</dd></div>
+          <div><dt data-i18n="c.t5">Doppelzimmer zur Einzelnutzung</dt><dd data-i18n="c.d5">+ 35 € pro Nacht</dd></div>
+          <div><dt data-i18n="c.t6">Suite zur Einzelnutzung</dt><dd data-i18n="c.d6">+ 50 € pro Nacht</dd></div>
+          <div><dt data-i18n="c.t7">Suite mit 3–4 Erwachsenen</dt><dd data-i18n="c.d7">− 10 € pro Person und Tag</dd></div>
+          <div><dt data-i18n="c.t8">Hund, pro Tag</dt><dd data-i18n="c.d8">10 € ohne Verpflegung</dd></div>
+          <div><dt data-i18n="c.t9">Kurtaxe Grafenau</dt><dd data-i18n="c.d9">3 € je Erwachsenem und Tag</dd></div>
+          <div><dt data-i18n="c.t10">Stornierung</dt><dd data-i18n="c.d10">bis 14 Tage kostenfrei</dd></div>
+          <div><dt data-i18n="c.t11">Zahlung</dt><dd data-i18n="c.d11">bar, EC, Visa, Mastercard</dd></div>
+          <div><dt data-i18n="c.t12">Landhaus-Appartements, 200 m</dt><dd data-i18n="c.d12">auf Anfrage</dd></div>
+        </dl>
         <dl class="times">
           <div><dt data-i18n="times.t1">Anreise</dt><dd data-i18n="times.d1">Check-in ab 14 Uhr</dd></div>
-          <div><dt data-i18n="times.t2">Frühstück</dt><dd data-i18n="times.d2">Mo–Fr 6.30–10.00 Uhr · Sa, So &amp; Feiertag 7.30–10.00 Uhr</dd></div>
+          <div><dt data-i18n="times.t2">Frühstück</dt><dd data-i18n="times.d2">Mo–Fr 6.30–10 Uhr · Sa, So &amp; Feiertag 7.30–10 Uhr</dd></div>
           <div><dt data-i18n="times.t3">Abreise</dt><dd data-i18n="times.d3">Check-out bis 11 Uhr</dd></div>
-          <div><dt data-i18n="times.t4">Rezeption</dt><dd data-i18n="times.d4">Mo–Fr 7.30–20.00 Uhr · Sa, So &amp; Feiertag 8.00–20.00 Uhr</dd></div>
+          <div><dt data-i18n="times.t4">Rezeption</dt><dd data-i18n="times.d4">Mo–Fr 7.30–20 Uhr · Sa, So &amp; Feiertag 8–20 Uhr</dd></div>
         </dl>
+        </div>
       </div>
     </div>
   </section>
 
-  <blockquote class="voice" lang="de">
-    <p data-i18n="q2.text">„Wir freuen uns auf Ihren Besuch und halten Ihnen gerne ein schönes Platzerl bei uns im Postwirt frei.“</p>
-    <footer data-i18n="q2.src">Ihre Postwirtler · hotel-postwirt.de</footer>
-  </blockquote>
+  <!-- 7 · Wirtshaus & Küche -->
+  <section class="section" id="kueche">
+    <div class="cols">
+      <div class="cols__side">
+        <h2 data-i18n="food.title">Wirtshaus &amp; Küche</h2>
+        <p class="side__text" data-i18n="food.text">Tischreservierung bitte vorab unter +49 8552 96450. Für Hausgäste mit Halbpension ist der Tisch reserviert, die Menükarte liegt morgens am Frühstücksplatz.</p>
+      </div>
+      <div class="cols__main">
+        <p class="lead rv" data-i18n="food.lead">Die Gaststube ist das Herzstück: Stammtisch und Urlaubsgäste an einem Abend. Gekocht wird regional und saisonal – 2010 hat die Küche des Postwirt im Wettbewerb „Bayerische Küche“ die Goldmedaille geholt.</p>
+        <p class="rv" data-i18n="food.text2">Abends gibt es das 4-Gang-Wahlmenü im Genussreich oder die Karte in der Gaststube, im Wintergarten und – sobald es die Temperaturen zulassen – im Biergarten. Von Juni bis September steht mittwochs bei gutem Wetter der Steckerlfisch über der Glut. Wer es ruhiger mag, reserviert die Vinothek für zehn Personen.</p>
+        <dl class="dist dist--halls rv" data-rv-group>
+          <div><dt data-i18n="h.t1">Genussreich</dt><dd data-i18n="h.d1">bis 100 Plätze</dd></div>
+          <div><dt data-i18n="h.t2">Biergarten</dt><dd data-i18n="h.d2">bis 80 Plätze</dd></div>
+          <div><dt data-i18n="h.t3">Wirtshaus &amp; Gaststube</dt><dd data-i18n="h.d3">bis 50 Plätze</dd></div>
+          <div><dt data-i18n="h.t4">Wintergarten</dt><dd data-i18n="h.d4">bis 30 Plätze</dd></div>
+          <div><dt data-i18n="h.t5">Vinothek</dt><dd data-i18n="h.d5">bis 10 Plätze</dd></div>
+          <div><dt data-i18n="h.t6">Catering &amp; Partyservice</dt><dd data-i18n="h.d6">auf Anfrage</dd></div>
+        </dl>
+        <dl class="times rv" data-rv-group>
+          <div><dt data-i18n="o.t1">Restaurant</dt><dd data-i18n="o.d1">Di–Sa ab 15 Uhr · So, Mo &amp; Feiertag ab 11.30 Uhr</dd></div>
+          <div><dt data-i18n="o.t2">Küche</dt><dd data-i18n="o.d2">täglich 17.30–21 Uhr · So, Mo &amp; Feiertag auch 11.30–14 Uhr</dd></div>
+          <div><dt data-i18n="o.t3">Ruhetage 2026</dt><dd data-i18n="o.d3">25.11. · 30.11. · 16.12.</dd></div>
+          <div><dt data-i18n="o.t4">Januar bis 14.03.2027</dt><dd data-i18n="o.d4">Donnerstag Ruhetag</dd></div>
+        </dl>
+      </div>
+    </div>
 
-  <!-- 4 · Vitaloase -->
+    <div class="trio" data-rv-group>
+      <figure class="pic trio__big rv">
+        <picture>
+          <source type="image/webp" srcset="assets/img/gaststube-800.webp 800w, assets/img/gaststube-1280.webp 1280w" sizes="(min-width: 860px) 56vw, 100vw">
+          <img src="assets/img/gaststube-1280.jpg" srcset="assets/img/gaststube-800.jpg 800w, assets/img/gaststube-1280.jpg 1280w" sizes="(min-width: 860px) 56vw, 100vw"
+               width="1280" height="853" loading="lazy" data-i18n-alt="food.alt1" alt="Die Gaststube mit Holzdecke, Wintergarten und gedeckten Tischen">
+        </picture>
+        <figcaption data-i18n="food.cap1">Gaststube und Wintergarten – das Herzstück des Hauses mit Blick ins Grüne.</figcaption>
+      </figure>
+      <figure class="pic rv">
+        <picture>
+          <source type="image/webp" srcset="assets/img/teller-800.webp 800w, assets/img/teller-1200.webp 1200w" sizes="(min-width: 860px) 28vw, 50vw">
+          <img src="assets/img/teller-1200.jpg" srcset="assets/img/teller-800.jpg 800w, assets/img/teller-1200.jpg 1200w" sizes="(min-width: 860px) 28vw, 50vw"
+               width="1200" height="900" loading="lazy" data-i18n-alt="food.alt2" alt="Ein angerichteter Teller mit gebratenem Fisch und Essblüten aus der Postwirt-Küche">
+        </picture>
+        <figcaption data-i18n="food.cap2">Vier Gänge zur Wahl – saisonal, regional, ohne Schnickschnack.</figcaption>
+      </figure>
+      <figure class="pic rv">
+        <picture>
+          <source type="image/webp" srcset="assets/img/vinothek-800.webp 800w, assets/img/vinothek-1200.webp 1200w" sizes="(min-width: 860px) 28vw, 50vw">
+          <img src="assets/img/vinothek-1200.jpg" srcset="assets/img/vinothek-800.jpg 800w, assets/img/vinothek-1200.jpg 1200w" sizes="(min-width: 860px) 28vw, 50vw"
+               width="1200" height="900" loading="lazy" data-i18n-alt="food.alt3" alt="Die Vinothek mit roten Stühlen, Weinregal und gedecktem Tisch">
+        </picture>
+        <figcaption data-i18n="food.cap3">Die Vinothek: zehn Plätze zwischen den Weinen, auf Wunsch mit eigenem Menü.</figcaption>
+      </figure>
+      <figure class="pic trio__wide rv">
+        <picture>
+          <source type="image/webp" srcset="assets/img/steckerl-800.webp 800w, assets/img/steckerl-1200.webp 1200w" sizes="(min-width: 860px) 56vw, 100vw">
+          <img src="assets/img/steckerl-1200.jpg" srcset="assets/img/steckerl-800.jpg 800w, assets/img/steckerl-1200.jpg 1200w" sizes="(min-width: 860px) 56vw, 100vw"
+               width="1200" height="900" loading="lazy" data-i18n-alt="food.alt4" alt="Steckerlfisch über der Glut im Biergarten des Postwirt">
+        </picture>
+        <figcaption data-i18n="food.cap4">Mittwochs von Juni bis September: Steckerlfisch im Biergarten, bei gutem Wetter.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 8 · Bildband: Abend -->
+  <figure class="band band--short rv">
+    <picture>
+      <source type="image/webp" srcset="assets/img/abend-pano-960.webp 960w, assets/img/abend-pano-1600.webp 1600w" sizes="100vw">
+      <img src="assets/img/abend-pano-1600.jpg" srcset="assets/img/abend-pano-960.jpg 960w, assets/img/abend-pano-1600.jpg 1600w" sizes="100vw"
+           width="1600" height="686" loading="lazy" data-i18n-alt="band2.alt" alt="Zwei Gäste stoßen am Abend bei Kerzenlicht im Wirtshaus mit Sekt an">
+    </picture>
+    <figcaption><b data-i18n="band2.t">Wirtshauskrimi &amp; Varieté</b><span data-i18n="band2.s">Im kulinarischen Kalender: 6. Februar und 19. November 2027 Wirtshauskrimi, 6. März Wirtshaus-Varieté – 19 bis 23 Uhr, 119 € mit Menü.</span></figcaption>
+  </figure>
+
+  <!-- 9 · Vitaloase -->
   <section class="section section--see" id="vital">
-    <figure class="pic pic--pano">
+    <figure class="pic pic--pano rv">
       <picture>
         <source type="image/webp" srcset="assets/img/pool-pano-960.webp 960w, assets/img/pool-pano-1600.webp 1600w" sizes="100vw">
         <img src="assets/img/pool-pano-1600.jpg" srcset="assets/img/pool-pano-960.jpg 960w, assets/img/pool-pano-1600.jpg 1600w" sizes="100vw"
@@ -249,69 +329,125 @@
     <div class="cols">
       <div class="cols__side">
         <h2 data-i18n="vital.title">Die Vitaloase</h2>
+        <p class="side__text" data-i18n="vital.side">Für Hausgäste ist die Nutzung im Zimmerpreis enthalten. Anwendungen bitte schon bei der Buchung anfragen – dann finden wir einen Termin.</p>
       </div>
       <div class="cols__main">
-        <p class="lead" data-i18n="vital.lead">Nach einem Tag im Nationalpark ein paar Bahnen ziehen, eine heiße Auszeit in einer der drei Saunen nehmen oder sich eine Anwendung gönnen – dafür steht unsere kleine, aber feine Vitaloase. Für Hausgäste ist sie im Zimmerpreis enthalten.</p>
-        <p data-i18n="vital.text">Indoor-Pool, Finnische Sauna, Bio-Sauna und Dampfbad, dazu Ruheraum und Getränkestation – täglich von 8 bis 21 Uhr geöffnet. Klassische Massagen und Naturkosmetik gibt es auf Voranmeldung; am besten schon bei der Buchung anfragen. Tagesgäste genießen die Vitaloase mit der „Kleinen Auszeit“.</p>
-        <dl class="dist">
+        <p class="lead rv" data-i18n="vital.lead">Nach einem Tag im Nationalpark ein paar Bahnen ziehen, eine heiße Auszeit in einer der drei Saunen nehmen oder sich eine Anwendung gönnen – dafür steht die kleine, aber feine Vitaloase.</p>
+        <p class="rv" data-i18n="vital.text">Indoor-Pool, Finnische Sauna, Bio-Sauna und Dampfbad, dazu Ruheraum und Getränkestation. Bademantel und Saunatücher liegen im Zimmer bereit. Klassische Massagen und Naturkosmetik von Charlotte Meentzen gibt es auf Voranmeldung; Tagesgäste kommen mit der „Kleinen Auszeit“ von 10 bis 20 Uhr.</p>
+        <dl class="dist rv" data-rv-group>
           <div><dt data-i18n="vd.t1">Geöffnet</dt><dd data-i18n="vd.d1">täglich 8–21 Uhr</dd></div>
-          <div><dt data-i18n="vd.t2">Saunen</dt><dd data-i18n="vd.d2">3 · Finnisch, Bio, Dampfbad</dd></div>
+          <div><dt data-i18n="vd.t2">Saunen</dt><dd data-i18n="vd.d2">Finnisch · Bio · Dampfbad</dd></div>
           <div><dt data-i18n="vd.t3">Tageswellness „Kleine Auszeit“</dt><dd data-i18n="vd.d3">35 € pro Person</dd></div>
-          <div><dt data-i18n="vd.t4">Rücken-Deluxe-Massage, 25 Min.</dt><dd>42 €</dd></div>
+          <div><dt data-i18n="vd.t4">Rücken Deluxe, 25 Min.</dt><dd>42 €</dd></div>
           <div><dt data-i18n="vd.t5">Ganzkörper-Relaxmassage, 60 Min.</dt><dd>75 €</dd></div>
-          <div><dt data-i18n="vd.t6">Hausgäste</dt><dd data-i18n="vd.d6">Nutzung inklusive</dd></div>
+          <div><dt data-i18n="vd.t6">Fußreflexzonenmassage, 60 Min.</dt><dd>78 €</dd></div>
+          <div><dt data-i18n="vd.t7">Lymphdrainage, 45 Min.</dt><dd>48 €</dd></div>
+          <div><dt data-i18n="vd.t8">Naturkosmetik, Gesichtspflege</dt><dd data-i18n="vd.d8">ab 68 €</dd></div>
         </dl>
       </div>
     </div>
-    <div class="duo duo--rev">
-      <figure class="pic duo__narrow">
+    <div class="trio trio--spa" data-rv-group>
+      <figure class="pic trio__big rv">
         <picture>
-          <source type="image/webp" srcset="assets/img/sauna-800.webp 800w, assets/img/sauna-1200.webp 1200w" sizes="(min-width: 960px) 36vw, 100vw">
-          <img src="assets/img/sauna-1200.jpg" srcset="assets/img/sauna-800.jpg 800w, assets/img/sauna-1200.jpg 1200w" sizes="(min-width: 960px) 36vw, 100vw"
-               width="1200" height="900" loading="lazy" data-i18n-alt="vital.alt2" alt="Die Saunakabinen der Vitaloase: Finnsauna und Biosauna mit Holzfronten">
+          <source type="image/webp" srcset="assets/img/poolliege-800.webp 800w, assets/img/poolliege-1280.webp 1280w" sizes="(min-width: 860px) 56vw, 100vw">
+          <img src="assets/img/poolliege-1280.jpg" srcset="assets/img/poolliege-800.jpg 800w, assets/img/poolliege-1280.jpg 1280w" sizes="(min-width: 860px) 56vw, 100vw"
+               width="1280" height="853" loading="lazy" data-i18n-alt="vital.alt2" alt="Eine geschwungene Holzliege am Rand des beleuchteten Indoor-Pools">
         </picture>
-        <figcaption data-i18n="vital.cap2">Drei Saunen: Finnische Sauna, Bio-Sauna und Dampfbad.</figcaption>
+        <figcaption data-i18n="vital.cap2">Holzliege am Beckenrand – der Pool ist von 8 bis 21 Uhr geöffnet.</figcaption>
       </figure>
-      <figure class="pic duo__wide">
+      <figure class="pic rv">
         <picture>
-          <source type="image/webp" srcset="assets/img/ruheraum-800.webp 800w, assets/img/ruheraum-1280.webp 1280w" sizes="(min-width: 960px) 58vw, 100vw">
-          <img src="assets/img/ruheraum-1280.jpg" srcset="assets/img/ruheraum-800.jpg 800w, assets/img/ruheraum-1280.jpg 1280w" sizes="(min-width: 960px) 58vw, 100vw"
-               width="1280" height="851" loading="lazy" data-i18n-alt="vital.alt3" alt="Der Ruheraum mit Liegen, Handtüchern und gedämpftem Licht">
+          <source type="image/webp" srcset="assets/img/sauna-800.webp 800w, assets/img/sauna-1200.webp 1200w" sizes="(min-width: 860px) 28vw, 50vw">
+          <img src="assets/img/sauna-1200.jpg" srcset="assets/img/sauna-800.jpg 800w, assets/img/sauna-1200.jpg 1200w" sizes="(min-width: 860px) 28vw, 50vw"
+               width="1200" height="900" loading="lazy" data-i18n-alt="vital.alt3" alt="Die Saunakabinen der Vitaloase: Finnsauna und Biosauna mit Holzfronten">
         </picture>
-        <figcaption data-i18n="vital.cap3">Der Ruheraum – mit Bademantel und Saunatüchern vom Zimmer.</figcaption>
+        <figcaption data-i18n="vital.cap3">Drei Kabinen: Finnische Sauna, Bio-Sauna und Dampfbad.</figcaption>
+      </figure>
+      <figure class="pic rv">
+        <picture>
+          <source type="image/webp" srcset="assets/img/ruheraum-800.webp 800w, assets/img/ruheraum-1280.webp 1280w" sizes="(min-width: 860px) 28vw, 50vw">
+          <img src="assets/img/ruheraum-1280.jpg" srcset="assets/img/ruheraum-800.jpg 800w, assets/img/ruheraum-1280.jpg 1280w" sizes="(min-width: 860px) 28vw, 50vw"
+               width="1280" height="851" loading="lazy" data-i18n-alt="vital.alt4" alt="Der Ruheraum mit Liegen, Handtüchern und gedämpftem Licht">
+        </picture>
+        <figcaption data-i18n="vital.cap4">Ruheraum mit Getränkestation – Handtücher kommen vom Zimmer.</figcaption>
       </figure>
     </div>
   </section>
 
-  <!-- 5 · Nationalpark -->
+  <!-- 10 · Chronik -->
+  <section class="section section--dark" aria-labelledby="chronTitle">
+    <div class="cols">
+      <div class="cols__side">
+        <h2 id="chronTitle" data-i18n="chron.title">Vom Pferde&shy;ausspann zum Landhotel</h2>
+        <p class="side__text" data-i18n="chron.text">Die Jahreszahlen stammen aus der Hauschronik der Familie Beck.</p>
+      </div>
+      <div class="cols__main">
+        <ol class="chron" data-rv-group>
+          <li class="rv"><b>um 1870</b><span data-i18n="chron.1">Johann und Katharina Beck kaufen den Rosenauer Gasthof mit Pferdeunterstellung.</span></li>
+          <li class="rv"><b>1903</b><span data-i18n="chron.2">Am 16. Mai wird dem Haus die Posthilfsstelle Rosenau übertragen – bis 1914 geht die Post täglich im Handwagen die sieben Kilometer nach Neuschönau.</span></li>
+          <li class="rv"><b>1946</b><span data-i18n="chron.3">Josef und Mathilde Beck übernehmen; der Gasthof hat zwölf Gästebetten.</span></li>
+          <li class="rv"><b>1978</b><span data-i18n="chron.4">Neubau mit 70 Betten, Hallenbad und Sauna.</span></li>
+          <li class="rv"><b>1995</b><span data-i18n="chron.5">Das Appartementhaus neben dem Tennisplatz kommt dazu.</span></li>
+          <li class="rv"><b>2004</b><span data-i18n="chron.6">Aus Bad und Sauna wird die Vitaloase mit Dampfbad und Bio-Sauna.</span></li>
+          <li class="rv"><b data-i18n="chron.7b">heute</b><span data-i18n="chron.7">Josef Beck steht in der Küche, Katharina und Josef führen das Haus weiter.</span></li>
+        </ol>
+        <blockquote class="voice rv" lang="de">
+          <p data-i18n="q1.text">„Ob Sie ein paar Urlaubstage im Bayerischen Wald verbringen, bei uns gut essen oder gemeinsam mit Familie, Freunden oder Kollegen feiern möchten: Die Familie Beck und alle Postwirtler heißen Sie herzlich willkommen.“</p>
+          <footer data-i18n="q1.src">Familie Beck · hotel-postwirt.de</footer>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11 · Nationalpark -->
   <section class="section section--see" id="wald">
-    <figure class="pic pic--pano">
-      <picture>
-        <source type="image/webp" srcset="assets/img/wald-pano-960.webp 960w, assets/img/wald-pano-1600.webp 1600w" sizes="100vw">
-        <img src="assets/img/wald-pano-1600.jpg" srcset="assets/img/wald-pano-960.jpg 960w, assets/img/wald-pano-1600.jpg 1600w" sizes="100vw"
-             width="1600" height="685" loading="lazy" data-i18n-alt="wald.alt1" alt="Sonnenstrahlen zwischen hohen Bäumen im Nationalpark Bayerischer Wald">
-      </picture>
-    </figure>
     <div class="cols">
       <div class="cols__side">
         <h2 data-i18n="wald.title">Der Nationalpark</h2>
+        <p class="side__text" data-i18n="wald.side">Wander- und Loipenkarten legen wir Ihnen bereit, Tipps gibt es an der Rezeption – wir sind selbst hier aufgewachsen.</p>
       </div>
       <div class="cols__main">
-        <p class="lead" data-i18n="wald.lead">Der Postwirt liegt in Rosenau, direkt an der Strecke in den Nationalpark Bayerischer Wald – mit rund 320 Kilometern beschilderter Wanderwege und etwa 170 Kilometern Langlaufloipen. Wander- und Loipenkarten legen wir Ihnen gerne bereit.</p>
-        <p data-i18n="wald.text">Igelbus und Waldbahn nutzen Sie als Hausgast kostenfrei direkt ab Hotel – mit der Gästekarte gibt es zudem Ermäßigungen auf den Baumwipfelpfad, Führungen im Nationalpark und die Museen in Grafenau. Golfer spielen am Nationalpark-Golfplatz in der Nähe, der hoteleigene Tennisplatz steht Gästen kostenfrei zur Verfügung. Im Winter warten Loipen, Winterwanderwege und Rodelhänge.</p>
-        <dl class="dist">
+        <p class="lead rv" data-i18n="wald.lead">Der Postwirt liegt an der Strecke in den ersten Nationalpark Deutschlands: rund 320 Kilometer beschilderte Wanderwege, etwa 170 Kilometer Loipen, 25 Kilometer gemeinsame Grenze mit dem tschechischen Šumava.</p>
+        <p class="rv" data-i18n="wald.text">Als Hausgast fahren Sie mit Igelbus und Waldbahn kostenfrei ab Hotel; die Gästekarte ermäßigt Baumwipfelpfad, Führungen und die Museen in Grafenau. Im Winter beginnt die Loipe des Langlaufzentrums Rosenau im Ort, im Sommer starten von hier Rad-, Motorrad- und Nordic-Walking-Touren. Als Nationalpark-Partner geben wir weiter, was wir selbst kennen.</p>
+        <dl class="dist rv" data-rv-group>
           <div><dt data-i18n="dist.t1">Igelbus &amp; Stadtbus</dt><dd data-i18n="dist.d1">direkt gegenüber</dd></div>
           <div><dt data-i18n="dist.t2">Waldbahn-Haltestelle Rosenau</dt><dd data-i18n="dist.d2">10 Gehminuten</dd></div>
           <div><dt data-i18n="dist.t3">Grafenau, Stadtmitte</dt><dd>ca. 2 km</dd></div>
-          <div><dt data-i18n="dist.t4">Neuschönau, Nationalpark-Eingang</dt><dd>7 km</dd></div>
-          <div><dt data-i18n="dist.t5">Tennisplatz des Hauses</dt><dd>500 m</dd></div>
-          <div><dt data-i18n="dist.t6">Wanderwege im Nationalpark</dt><dd>ca. 320 km</dd></div>
+          <div><dt data-i18n="dist.t4">Golfplatz am Nationalpark, 18 Loch</dt><dd>4 km</dd></div>
+          <div><dt data-i18n="dist.t5">Neuschönau: Baumwipfelpfad &amp; Tierfreigelände</dt><dd>7 km</dd></div>
+          <div><dt data-i18n="dist.t6">Tennisplatz des Hauses</dt><dd data-i18n="dist.d6">500 m, kostenfrei</dd></div>
+          <div><dt data-i18n="dist.t7">Rachel 1453 m, Lusen 1373 m</dt><dd data-i18n="dist.d7">Hausberge</dd></div>
+          <div><dt data-i18n="dist.t8">Greenfee-Ermäßigung</dt><dd data-i18n="dist.d8">25 % auf 15 Plätzen</dd></div>
         </dl>
       </div>
     </div>
   </section>
 
-  <!-- 6 · Anreise -->
+  <!-- 12 · Bewertungen -->
+  <section class="section rating" aria-labelledby="ratTitle">
+    <div class="cols">
+      <div class="cols__side">
+        <h2 id="ratTitle" data-i18n="rat.title">Was Gäste sagen</h2>
+      </div>
+      <div class="cols__main rating__main">
+        <div class="rating__text">
+          <p class="rating__num rv"><b>5,9</b><span data-i18n="rat.of">von 6</span></p>
+          <p class="rating__src rv" data-i18n="rat.src">Gesamtnote und Weiterempfehlungsquote auf HolidayCheck, Stand November 2026. Die Einzelstimmen stehen auf dem Portal – wir zeigen hier nur die Gesamtnote und was wir selbst versprechen.</p>
+          <p class="rating__quote rv" data-i18n="rat.text">„Wir freuen uns auf Ihren Besuch und halten Ihnen gerne ein schönes Platzerl bei uns im Postwirt frei.“ – so steht es seit Jahren auf unserer Seite, und so halten wir es auch.</p>
+        </div>
+        <figure class="pic rating__pic rv">
+          <picture>
+            <source type="image/webp" srcset="assets/img/biergarten-800.webp 800w, assets/img/biergarten-1280.webp 1280w" sizes="(min-width: 1024px) 38vw, 100vw">
+            <img src="assets/img/biergarten-1280.jpg" srcset="assets/img/biergarten-800.jpg 800w, assets/img/biergarten-1280.jpg 1280w" sizes="(min-width: 1024px) 38vw, 100vw"
+                 width="1280" height="853" loading="lazy" data-i18n-alt="rat.alt" alt="Eine Bedienung im Dirndl bringt zwei Gästen im Biergarten des Postwirt Getränke">
+          </picture>
+          <figcaption data-i18n="rat.cap">Im Biergarten – an Sommerabenden der meistgebuchte Platz im Haus.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 13 · Anreise -->
   <section class="section" id="anreise">
     <div class="cols">
       <div class="cols__side">
@@ -319,16 +455,16 @@
         <address class="side__addr">Landhotel Postwirt<br>Rosenau 48<br>94481 Grafenau</address>
       </div>
       <div class="cols__main">
-        <dl class="arrival">
-          <div>
+        <dl class="arrival" data-rv-group>
+          <div class="rv">
             <dt data-i18n="arr.1t">Mit dem Auto</dt>
-            <dd data-i18n="arr.1">Aus Richtung Nürnberg oder Passau auf der A3 bis zur Ausfahrt Hengersberg, dann der Beschilderung über die B533 Richtung Grafenau folgen. Von München über die A92 Richtung Deggendorf, am Deggendorfer Kreuz auf die A3 Richtung Passau, Ausfahrt Hengersberg. Parkplätze am Haus sind kostenfrei, eine E-Ladestation steht am Hotelparkplatz bereit.</dd>
+            <dd data-i18n="arr.1">Aus Richtung Nürnberg oder Passau auf der A3 bis zur Ausfahrt Hengersberg, dann über die B533 der Beschilderung nach Grafenau folgen. Von München über die A92 Richtung Deggendorf, am Deggendorfer Kreuz auf die A3 Richtung Passau, Ausfahrt Hengersberg. Die Parkplätze am Haus sind kostenfrei, eine E-Ladestation steht am Hotelparkplatz. Für Motorrad und Fahrrad gibt es einen überdachten beziehungsweise abschließbaren Platz – bitte an der Rezeption melden.</dd>
           </div>
-          <div>
+          <div class="rv">
             <dt data-i18n="arr.2t">Mit Bahn und Bus</dt>
-            <dd data-i18n="arr.2">Mit der Waldbahn bis Grafenau (Bahnhof ca. 2 km) – gerne holen wir Sie mit unserem Shuttle-Service ab. Oder Sie steigen an der Bedarfshaltestelle „Rosenau“ aus, etwa zehn Gehminuten durch das Dorf. Igelbus und Stadtbus halten direkt gegenüber dem Hotel.</dd>
+            <dd data-i18n="arr.2">Mit der Waldbahn bis Grafenau (Bahnhof ca. 2 km) – gerne holen wir Sie mit unserem Shuttle-Service ab. Oder Sie steigen an der Bedarfshaltestelle „Rosenau“ aus, etwa zehn Gehminuten durch das Dorf. Igelbus und Stadtbus halten direkt gegenüber dem Hotel; für Hausgäste sind beide mit der Gästekarte kostenfrei.</dd>
           </div>
-          <div>
+          <div class="rv">
             <dt data-i18n="arr.3t">Ankunft</dt>
             <dd data-i18n="arr.3">Die Zimmer stehen ab 14 Uhr bereit, die Rezeption ist bis 20 Uhr besetzt. Wenn Sie später ankommen, rufen Sie bitte vorher an: +49 8552 96450.</dd>
           </div>
@@ -399,7 +535,7 @@
   </div>
 </div>
 
-<script src="assets/js/i18n.js?v=1"></script>
-<script src="assets/js/app.js?v=1"></script>
+<script src="assets/js/i18n.js?v=2"></script>
+<script src="assets/js/app.js?v=2"></script>
 </body>
 </html>

@@ -97,8 +97,10 @@
     var n;
     while ((n = walker.nextNode())) {
       var s = n.nodeValue, prev;
+      /* Bereiche wie „Mo–Fr“, „6.30–10“, „3–4“ nie am Gedankenstrich umbrechen (Wortverbinder U+2060) */
+      s = s.replace(/([^\s\u2060])\u2013([^\s\u2060])/g, '$1\u2060\u2013\u2060$2');
       var pass = 0;
-      do { prev = s; s = s.replace(TYPO_RE, '$1$2 '); pass++; } while (s !== prev && pass < 3);
+      do { prev = s; s = s.replace(TYPO_RE, '$1$2\u00a0'); pass++; } while (s !== prev && pass < 3);
       if (s !== n.nodeValue) n.nodeValue = s;
     }
   }
@@ -151,14 +153,14 @@
   function fits(room) { var p = persons(); return p >= room.minP && p <= room.maxP; }
   function adultBase(room, d) {
     var base = d.getFullYear() >= 2027 ? room.price27 : room.price;
-    if (room.id === 'suite' && state.adults >= 3) base -= 10;
+    if (room.suiteRabatt && state.adults >= 3) base -= 10;
     return base;
   }
   function kidNight(age) { return age <= 3 ? 0 : (age <= 9 ? 21 : 27); }
   function kidHp(age) { return age <= 3 ? 0 : (age <= 9 ? 15 : 21); }
   function calc(room, from, to) {
     var nights = nightsBetween(from, to), roomSum = 0, hpSum = 0, singleSum = 0, petSum = 0;
-    var singleUse = room.singleUse && state.adults === 1 && !state.kids.length;
+    var singleUse = room.single && state.adults === 1 && !state.kids.length;
     for (var d = from; d < to; d = addDays(d, 1)) {
       var y27 = d.getFullYear() >= 2027;
       roomSum += state.adults * adultBase(room, d);
@@ -167,7 +169,7 @@
         hpSum += state.adults * (y27 ? 39 : 38);
         state.kids.forEach(function (age) { hpSum += kidHp(age); });
       }
-      if (singleUse) singleSum += 35;
+      if (singleUse) singleSum += room.single;
       if (state.pet) petSum += 10;
     }
     return { nights: nights, room: roomSum, hp: hpSum, single: singleSum, pet: petSum,
@@ -175,21 +177,17 @@
   }
   function priceFor(room) { return calc(room, state.from, state.to).total; }
   function guestsLabel() {
-    var a = state.adults + ' ' + (state.adults === 1 ? t('adult1') : t('adultN'));
+    var a = state.adults + '\u00a0' + (state.adults === 1 ? t('adult1') : t('adultN'));
     var k = state.kids.length;
-    var s = k ? a + ', ' + k + ' ' + (k === 1 ? t('kid1') : t('kidN')) : a;
+    var s = k ? a + ', ' + k + '\u00a0' + (k === 1 ? t('kid1') : t('kidN')) : a;
     if (state.hp) s += ', ' + t('hp');
     return state.pet ? s + ', ' + t('pet') : s;
   }
-  function nightsLabel(n) { return n + ' ' + (n === 1 ? t('night1') : t('nightN')); }
+  function nightsLabel(n) { return n + '\u00a0' + (n === 1 ? t('night1') : t('nightN')); }
 
-  /* ---------- Bilder ---------- */
-  var W = { 'tanne': [800, 1400], 'tanne-2': [800, 1400], 'tanne-bad': [800, 1400],
-    'buche': [800, 1400], 'buche-2': [800, 1400], 'buche-bad': [800, 1400],
-    'suite': [800, 1400], 'suite-2': [800, 1400], 'suite-bad': [800, 1400],
-    'einzel': [800, 1400], 'einzel-2': [800, 1400], 'einzel-3': [800, 1400] };
+  /* ---------- Bilder (alle Zimmerfotos liegen als 800 und 1400 px vor) ---------- */
   function pic(name, big, alt, cls, eager) {
-    var w = W[name][big ? 1 : 0];
+    var w = big ? 1400 : 800;
     return '<picture' + (cls ? ' class="' + cls + '"' : '') + '>' +
       '<source type="image/webp" srcset="assets/img/' + name + '-' + w + '.webp">' +
       '<img src="assets/img/' + name + '-' + w + '.jpg" alt="' + esc(alt) + '"' +
@@ -197,23 +195,28 @@
   }
 
   /* ---------- Zimmerliste ---------- */
+  function roomMeta(r) {
+    return (r.size ? r.size + ' ' + t('room.m2') + ' · ' : '') + esc(L(r).cap);
+  }
   function renderRooms() {
     $('#rooms').innerHTML = ROOMS.map(function (r) {
       var l = L(r);
-      return '<li class="room">' +
+      return '<li class="room rv">' +
         '<button class="room__img" type="button" data-room-open="' + r.id + '" aria-label="' +
         esc(t('room.details') + ': ' + l.name) + '">' + pic(r.imgs[0], false, l.alts[0]) + '</button>' +
         '<div class="room__body">' +
         '<h3>' + esc(l.name) + '</h3>' +
-        '<p class="room__meta">' + r.size + ' ' + t('room.m2') + ' · ' + esc(l.cap) + '</p>' +
+        '<p class="room__meta">' + roomMeta(r) + '</p>' +
         '<p class="room__text">' + esc(l.short) + '</p>' +
         '<div class="room__foot">' +
-        '<p class="room__price"><b>' + fmtMoney(r.price) + '</b><span>' + t('room.pn') + '</span></p>' +
+        '<p class="room__price"><b>' + fmtMoney(r.price) + '</b><span>' + t('room.pn') + '</span>' +
+        '<span>' + t('room.from27').replace('{p}', fmtMoney(r.price27)) + '</span></p>' +
         '<div class="room__actions">' +
         '<button class="link" type="button" data-room-open="' + r.id + '">' + t('room.details') + '</button>' +
         '<button class="btn btn--primary" type="button" data-book data-room="' + r.id + '">' + t('room.book') + '</button>' +
         '</div></div></div></li>';
     }).join('');
+    initReveal();
   }
 
   /* ---------- Buchungszeile ---------- */
@@ -289,7 +292,7 @@
       '<span class="gal__count">' + (galIdx + 1) + ' / ' + r.imgs.length + '</span></div>' +
       '<div class="gal__thumbs">' + thumbs + '</div></div>' +
       '<div class="rd__info">' +
-      '<p class="rd__meta">' + r.size + ' ' + t('room.m2') + ' · ' + esc(l.cap) + '</p>' +
+      '<p class="rd__meta">' + roomMeta(r) + '</p>' +
       '<h2 class="modal__title" id="roomTitle">' + esc(l.name) + '</h2>' +
       '<p>' + esc(l.text) + '</p>' +
       '<h3 class="rd__sub">' + t('room.equip') + '</h3>' +
@@ -445,7 +448,7 @@
         '<button class="btn btn--primary btn--small" type="button" data-pick="' + r.id + '">' + t('bk.select') + '</button>';
       return '<li class="bkr' + (ready && ok && !free || !ok ? ' is-off' : '') + '">' +
         pic(r.imgs[0], false, '', 'bkr__img') +
-        '<div class="bkr__info"><h4>' + esc(l.name) + '</h4><p>' + r.size + ' ' + t('room.m2') + ' · ' + esc(l.cap) + '</p></div>' +
+        '<div class="bkr__info"><h4>' + esc(l.name) + '</h4><p>' + roomMeta(r) + '</p></div>' +
         '<div class="bkr__right">' + right + '</div></li>';
     }).join('');
     var sub = ready
@@ -643,7 +646,31 @@
   });
 
   window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('resize', function () { if (window.innerWidth >= 1024) toggleMenu(false); });
+  window.addEventListener('resize', function () { if (window.innerWidth >= 1200) toggleMenu(false); });
+
+  /* ---------- Leichte Animation: Reveal beim Scrollen (REDESIGN-BRIEF 25.11.2026) ----------
+     Versteckt wird nur unter html.js (Inline-Skript im <head>); ohne JS ist alles sichtbar.
+     prefers-reduced-motion: alles sofort einblenden, keine Bewegung. */
+  var rvIO = null;
+  function initReveal() {
+    var all = $$('.rv').filter(function (el) { return !el._rv; });
+    if (!all.length) return;
+    if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      all.forEach(function (el) { el._rv = true; el.classList.add('rv--in'); });
+      return;
+    }
+    if (!rvIO) {
+      rvIO = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) { en.target.classList.add('rv--in'); rvIO.unobserve(en.target); }
+        });
+      }, { threshold: 0.15, rootMargin: '0px 0px -5% 0px' });
+    }
+    $$('[data-rv-group]').forEach(function (g) {
+      $$('.rv', g).forEach(function (el, i) { el.style.transitionDelay = Math.min(i * 70, 420) + 'ms'; });
+    });
+    all.forEach(function (el) { el._rv = true; rvIO.observe(el); });
+  }
 
   /* ---------- Start ---------- */
   rememberGerman();
@@ -652,4 +679,5 @@
   if (q) store('postwirt-lang', lang);
   applyLang();
   onScroll();
+  initReveal();
 })();
