@@ -65,6 +65,7 @@
     renderProg();
     renderRoomRows();
     renderOpen();
+    $$('.num').forEach(function (el) { el.textContent = numText(el); });
     if (!$('#bookModal').hidden) renderBook();
     if (!$('#roomModal').hidden && roomOpen) renderRoomModal();
     typo(document.body);
@@ -212,7 +213,8 @@
       var l = L(r);
       return '<article class="room">' +
         '<button class="room__img" type="button" data-room-open="' + r.id + '" aria-label="' + esc(t('room.details') + ': ' + l.name) + '">' + pic(r.imgs[0], l.alts[0]) + '</button>' +
-        '<div class="room__text"><h3>' + esc(l.name) + '</h3><p class="room__cap">' + esc(l.cap) + '</p><p>' + esc(l.short) + '</p>' +
+        '<div class="room__text"><h3>' + esc(l.name) + '</h3><p class="room__cap">' + esc(l.cap) + '</p><p>' + esc(l.short) + '</p></div>' +
+        '<div class="room__side">' +
         '<p class="room__price"><b>' + (r.max ? t('room.from') + '\u00a0' : '') + fmtMoney(r.base) + '</b><span>' + t('room.night') + '</span></p>' +
         '<p class="room__actions"><button class="btn btn--primary btn--small" type="button" data-book data-room="' + r.id + '">' + t('room.book') + '</button>' +
         '<button class="link" type="button" data-room-open="' + r.id + '">' + t('room.details') + '</button></p></div></article>';
@@ -230,7 +232,85 @@
     else if (h < 9) { txt = t('open.before'); cls = 'is-closed'; }
     else txt = t('open.now') + ' · ' + t('open.until').replace('{t}', lang === 'en' ? 'midnight' : '24');
     el.textContent = txt;
-    el.className = 'hours__status ' + cls;
+    el.className = 'now ' + cls;
+  }
+
+  /* ---------- Reiter der Speisekarte (ohne JS sind alle Gruppen sichtbar) ---------- */
+  var TABS = ['fit', 'vor', 'haupt', 'klassik', 'suess'];
+  function setTab(name, focus) {
+    if (TABS.indexOf(name) < 0) return;
+    $$('[data-tab]').forEach(function (b) {
+      var on = b.getAttribute('data-tab') === name;
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+      b.tabIndex = on ? 0 : -1;
+      if (on && focus) b.focus();
+    });
+    $$('[data-panel]').forEach(function (p) {
+      var on = p.getAttribute('data-panel') === name;
+      if (on && p.hidden) { p.hidden = false; p.classList.remove('is-fresh'); void p.offsetWidth; p.classList.add('is-fresh'); }
+      else p.hidden = !on;
+    });
+  }
+
+  /* ---------- Zahlen in der Zahlenleiste ---------- */
+  function numText(el) {
+    var to = parseFloat(el.getAttribute('data-count'));
+    var dec = +(el.getAttribute('data-dec') || 0);
+    return to.toFixed(dec).replace('.', lang === 'en' ? '.' : ',');
+  }
+  function countUp(el) {
+    var to = parseFloat(el.getAttribute('data-count'));
+    var dec = +(el.getAttribute('data-dec') || 0), sep = lang === 'en' ? '.' : ',', t0 = 0;
+    function frame(t) {
+      if (!t0) t0 = t;
+      var p = Math.min(1, (t - t0) / 900), e = 1 - Math.pow(1 - p, 3);
+      el.textContent = (to * e).toFixed(dec).replace('.', sep);
+      if (p < 1) requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
+
+  /* ---------- Bewegung: Einblenden, Zähler, leichtes Parallax ---------- */
+  var REDUCED = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  function initReveal() {
+    var all = $$('.rv');
+    if (!all.length) return;
+    if (!('IntersectionObserver' in window) || REDUCED) { all.forEach(function (el) { el.classList.add('rv--in'); }); return; }
+    $$('[data-rv-group]').forEach(function (g) {
+      $$('.rv', g).forEach(function (el, i) { el.style.transitionDelay = Math.min(i * 70, 420) + 'ms'; });
+    });
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('rv--in'); io.unobserve(en.target); } });
+    }, { threshold: 0.15, rootMargin: '0px 0px -5% 0px' });
+    all.forEach(function (el) { io.observe(el); });
+  }
+  function initCounters() {
+    var nums = $$('.num');
+    if (!nums.length || !('IntersectionObserver' in window) || REDUCED) return;
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (en) { if (en.isIntersecting) { io.unobserve(en.target); countUp(en.target); } });
+    }, { threshold: 0.6 });
+    nums.forEach(function (el) { io.observe(el); });
+  }
+  function initParallax() {
+    var els = $$('[data-parallax]');
+    if (!els.length || REDUCED) return;
+    var tick = false;
+    function upd() {
+      tick = false;
+      var vh = window.innerHeight || 800;
+      els.forEach(function (el) {
+        var r = el.getBoundingClientRect();
+        if (r.bottom < -150 || r.top > vh + 150) return;
+        var p = (r.top + r.height / 2 - vh / 2) / vh;
+        p = p > 1 ? 1 : (p < -1 ? -1 : p);
+        var im = el.querySelector('img');
+        if (im) im.style.transform = 'translate3d(0,' + (p * 6).toFixed(2) + '%,0)';
+      });
+    }
+    window.addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(upd); } }, { passive: true });
+    window.addEventListener('resize', upd);
+    upd();
   }
 
   /* ---------- Modale Fenster ---------- */
@@ -525,6 +605,7 @@
   document.addEventListener('click', function (e) {
     var el;
     if ((el = e.target.closest('[data-lang]'))) { setLang(el.getAttribute('data-lang')); return; }
+    if ((el = e.target.closest('[data-tab]'))) { setTab(el.getAttribute('data-tab')); return; }
     if ((el = e.target.closest('[data-book]'))) { toggleMenu(false); openBooking(el.getAttribute('data-room')); return; }
     if ((el = e.target.closest('[data-room-open]'))) { openRoom(el.getAttribute('data-room-open'), 0); return; }
     if ((el = e.target.closest('[data-gal]'))) { galIdx = +el.getAttribute('data-gal'); renderRoomModal(); refocusIn('#roomBody', '[data-gal="' + galIdx + '"]'); return; }
@@ -563,6 +644,15 @@
     $('#bookModal').scrollTop = 0;
   });
   document.addEventListener('keydown', function (e) {
+    var tb = e.target.closest && e.target.closest('[data-tab]');
+    if (tb && (e.key === 'ArrowRight' || e.key === 'ArrowLeft' || e.key === 'Home' || e.key === 'End')) {
+      e.preventDefault();
+      var i = TABS.indexOf(tb.getAttribute('data-tab'));
+      var n = e.key === 'Home' ? 0 : e.key === 'End' ? TABS.length - 1
+        : (i + (e.key === 'ArrowRight' ? 1 : -1) + TABS.length) % TABS.length;
+      setTab(TABS[n], true);
+      return;
+    }
     if (e.key === 'Escape') {
       if ($$('.modal').some(function (m) { return !m.hidden; })) closeModals();
       else if (!$('#menu').hidden) { toggleMenu(false); $('#menuBtn').focus(); }
@@ -581,6 +671,10 @@
   lang = q ? q[1] : (LANGS.indexOf(saved) >= 0 ? saved : 'de');
   if (q) store('sternen-lang', lang);
   applyLang();
+  setTab('fit');
   onScroll();
+  initReveal();
+  initCounters();
+  initParallax();
   setInterval(renderOpen, 60000);
 })();
