@@ -162,21 +162,27 @@ h4 { font-size: 1.0625rem; line-height: 1.25; }
 
 /* ---------- Kopfzeile ---------- */
 .header {
-  position: sticky; top: 0; z-index: 50; height: var(--hh); padding: 0 var(--pad);
-  display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 18px;
+  position: sticky; top: 0; z-index: 50; padding: 0 var(--pad);
   background: var(--plaster); color: var(--ink); border-bottom: 1px solid var(--line);
   transition: box-shadow .25s;
 }
+.header__in {
+  max-width: var(--wrap); margin: 0 auto; height: var(--hh);
+  display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 18px;
+}
 .header.is-solid { box-shadow: 0 6px 24px rgba(36, 31, 27, .07); }
-.brand { display: flex; align-items: baseline; gap: 10px; text-decoration: none; line-height: 1; }
+.brand {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 5px; text-decoration: none;
+  line-height: 1; white-space: nowrap;
+}
 .brand__name {
   font-family: var(--head); font-size: clamp(1.25rem, 1.05rem + .7vw, 1.6rem); letter-spacing: -.015em;
 }
 .brand__sup {
-  font-size: .625rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase;
+  font-size: .5625rem; font-weight: 600; letter-spacing: .18em; text-transform: uppercase;
   color: var(--ink-2); white-space: nowrap;
 }
-.nav { display: flex; justify-content: center; gap: clamp(14px, 1.7vw, 30px); }
+.nav { display: flex; justify-content: center; gap: clamp(12px, 1.2vw, 26px); }
 .nav a, .header__tel {
   font-size: var(--fs-small); font-weight: 500; letter-spacing: .02em; text-decoration: none;
   white-space: nowrap; padding: 7px 0; border-bottom: 1px solid transparent; transition: border-color .2s;
@@ -191,14 +197,15 @@ h4 { font-size: 1.0625rem; line-height: 1.25; }
 .lang button + button { border-left: 1px solid var(--line); }
 .lang button[aria-current] { font-weight: 600; color: var(--ember); }
 .lang button:hover { color: var(--ember); }
-.header .btn { min-height: 42px; padding: 8px 20px; }
+.header .btn { min-height: 42px; padding: 8px 18px; white-space: nowrap; }
+.header__in > .nav { min-width: 0; }
 
 @media (max-width: 1199px) {
   .nav, .header__tel { display: none; }
   .menu-btn { display: inline-flex; }
 }
 @media (max-width: 639px) {
-  .header { gap: 8px; }
+  .header__in { gap: 8px; }
   .header .lang, .menu-btn__label, .only-wide { display: none; }
   .only-narrow { display: inline; }
   .brand__sup { display: none; }
@@ -229,14 +236,21 @@ html.js .rv--in { opacity: 1; transform: none; }
 /* ---------- Erster Bildschirm ---------- */
 .auftakt { padding: clamp(30px, 4.4vw, 68px) var(--pad) clamp(28px, 3.6vw, 54px); }
 .auftakt__in {
-  display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4.4fr);
-  gap: clamp(26px, 3.4vw, 60px); align-items: end;
+  display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4.2fr);
+  gap: clamp(26px, 3.4vw, 60px); align-items: start;
 }
 .auftakt h1 { margin: 0 0 .34em; }
 .auftakt h1 em { font-style: normal; color: var(--ember); }
 .auftakt__dek { max-width: 40ch; margin: 0 0 clamp(20px, 2.4vw, 32px); }
 .auftakt__fig { position: relative; }
-.auftakt__fig img { width: 100%; aspect-ratio: 722 / 922; object-fit: cover; }
+.auftakt__fig img { width: 100%; aspect-ratio: 722 / 922; object-fit: cover; object-position: 50% 32%; }
+/* Ab 1024 traegt das Foto genau die Hoehe der Textspalte: keine Luft oben, keine unten. */
+@media (min-width: 1024px) {
+  .auftakt__in { align-items: stretch; }
+  .auftakt__fig { display: flex; flex-direction: column; }
+  .auftakt__fig picture { flex: 1 1 auto; min-height: 340px; }
+  .auftakt__fig img { height: 100%; aspect-ratio: auto; }
+}
 html.js .auftakt__fig img { animation: heroZoom 1.6s ease-out both; }
 @keyframes heroZoom { from { transform: scale(1.055); } to { transform: scale(1); } }
 .auftakt__cap {
@@ -244,13 +258,21 @@ html.js .auftakt__fig img { animation: heroZoom 1.6s ease-out both; }
   padding-left: 13px; border-left: 2px solid var(--larch);
 }
 
+/* Buchungsblock: Titel, Leiste, Hinweis */
+.bookbox { padding-top: clamp(16px, 1.8vw, 22px); border-top: 2px solid var(--larch); }
+.bookbox__title {
+  margin: 0 0 11px; font-size: var(--fs-label); font-weight: 600; letter-spacing: .14em;
+  text-transform: uppercase; color: var(--ember); line-height: 1.4;
+}
+.bookbox__note { margin: 12px 0 0; font-size: .8125rem; line-height: 1.55; color: var(--ink-2); }
+
 /* Buchungsleiste */
 .bookline {
   display: grid; grid-template-columns: 1fr 1fr 1fr auto; gap: 1px; background: var(--line);
   border: 1px solid var(--line);
 }
 .bookline__field {
-  display: grid; align-content: center; gap: 2px; min-width: 0; padding: 12px 18px; text-align: left;
+  display: grid; align-content: center; gap: 3px; min-width: 0; padding: 15px 18px; text-align: left;
   background: var(--paper);
 }
 .bookline__field:hover { background: #fff; }
@@ -454,8 +476,8 @@ html.js .auftakt__fig img { animation: heroZoom 1.6s ease-out both; }
 @media (max-width: 899px) { .arrival { grid-template-columns: 1fr; } }
 
 /* ---------- Abschluss ---------- */
-.final { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(26px, 3.6vw, 64px); align-items: center; }
-.final__tel { margin: 16px 0 0; font-size: var(--fs-small); color: var(--ink-2); }
+.final { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(26px, 3.6vw, 64px); align-items: start; }
+.final__tel { margin: 18px 0 0; font-size: var(--fs-small); color: var(--ink-2); }
 .final__tel a { font-weight: 600; color: var(--ink); white-space: nowrap; text-underline-offset: .25em; }
 @media (max-width: 1439px) {
   .final .bookline { grid-template-columns: 1fr 1fr; }

@@ -238,6 +238,10 @@
       'generations. Thirteen rooms in Swiss pine, a vaulted sauna and a dining room that is a listed monument.',
     'hero.alt': 'Wrought-iron inn sign with the white cross of the Crusch Alba against the mountains of the Val Müstair',
     'hero.cap': 'The white cross that gave the house its name — crusch alba in Romansh.',
+    'hero.bkTitle': 'Availability and guide price in three steps',
+    'hero.bkNote': 'Single room from CHF\u00a0110, studio from CHF\u00a0120, double room from CHF\u00a0180 – per '
+      + 'room and night, no portal in between. In this beta preview the enquiry is simulated: nothing is '
+      + 'booked and nothing is sent.',
 
     'reg.1': 'Built as an inn for mule drivers', 'reg.2': 'generations of the Canclini family',
     'reg.3': 'rooms, 25 beds', 'reg.4': 'above sea level, at the foot of the Umbrail pass',
@@ -357,6 +361,8 @@
     'fi.pre': 'Enquiry', 'fi.title': 'When may we expect you?',
     'fi.lead': 'Choose your dates and see straight away which room is free. In this preview the enquiry is ' +
       'simulated — on the finished website it would go directly to the house.',
+    'fi.note': 'Free rooms, guide price and enquiry form – without the detour via a portal. In this beta '
+      + 'preview nothing is booked and nothing is sent.',
     'fi.or': 'Or simply call us:',
 
     'foot.rooms': 'Rooms', 'foot.kitchen': 'Kitchen', 'foot.wellness': 'Wellness', 'foot.arrival': 'Getting here',
