@@ -253,14 +253,15 @@ h3 { font-size: var(--fs-h3); line-height: 1.15; }
 .pics img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
 .pics picture:first-child img { aspect-ratio: 16 / 9; }
 .pics figcaption { grid-column: 1 / -1; font-size: var(--fs-small); color: var(--ink-2); margin-top: -8px; }
-.pics--3 picture:nth-child(3) { padding-top: 18%; }
+/* Dreierreihe: ein Kopfrand, gleiche Bildhöhen, Bildunterschrift über die ganze Breite.
+   Ein Versatz („eins höher, eins tiefer“) liest sich als Verrutschen, nicht als Absicht. */
+.pics--3 picture:nth-child(2) img, .pics--3 picture:nth-child(3) img { aspect-ratio: 3 / 2; }
 .pics--pair { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); align-items: stretch; }
 .pics--pair picture:first-child { grid-column: auto; }
 .pics--pair picture:first-child img { aspect-ratio: 4 / 3; height: 100%; }
 .pics--pair picture:nth-child(2) img { aspect-ratio: 3 / 4; height: 100%; }
 .pic img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
 .pic--tall img { aspect-ratio: 3 / 4; }
-@media (max-width: 899px) { .pics--3 picture:nth-child(3) { padding-top: 0; } }
 @media (max-width: 599px) { .pics--pair { grid-template-columns: 1fr; } .pics--pair picture:nth-child(2) img { aspect-ratio: 4 / 3; } }
 
 /* Breites Band */
@@ -548,4 +549,19 @@ select, input, textarea { font: inherit; color: var(--ink); letter-spacing: inhe
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* Gästestimme als eigene Bandzeile statt als Textblock in einer halbleeren Spalte:
+   volle Breite, obere Haarlinie, Zitat und Quelle auf derselben Achse wie der Fliesstext. */
+.quote--band { max-width: none; margin-top: clamp(36px, 4.5vw, 64px); padding-top: clamp(22px, 2.6vw, 32px); border-top: 1px solid var(--line, rgba(0,0,0,.14)); display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--gap); align-items: end; }
+.quote--band blockquote { max-width: 22em; }
+.quote--band figcaption { margin-top: 0; align-self: end; }
+@media (max-width: 899px) { .quote--band { grid-template-columns: 1fr; } .quote--band figcaption { margin-top: 12px; } }
+
+/* Kurze Textspalte wandert mit der langen Bildspalte mit, statt eine tote Hälfte zu hinterlassen. */
+@media (min-width: 1024px) {
+  .haus > .cols__text, .zimmer__more > div:last-child { position: sticky; top: calc(var(--hh) + 24px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .haus > .cols__text, .zimmer__more > div:last-child { position: static; }
 }
