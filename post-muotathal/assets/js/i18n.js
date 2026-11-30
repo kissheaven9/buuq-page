@@ -273,7 +273,7 @@
     'tal.cap1': 'The village below the mountains, seen from the house.',
     'tal.alt2': 'Mountain lake on the Glattalp above Muotathal',
     'tal.cap2': 'The Glattalp above the valley.',
-    'anreise.label': 'Getting here', 'anreise.title': 'In the middle of the village, Hauptstrasse 29',
+    'anreise.label': 'Getting here', 'anreise.title': 'In the village centre, Hauptstrasse 29',
     'a1t': 'By car', 'a1': 'Motorway A4 to the Seewen exit, then via Schlattli into the Muotathal. The Post is on the main street in the centre of the village; parking spaces are around the house.',
     'a2t': 'By train and bus', 'a2': 'By train to Schwyz, then by postbus into the Muotathal. The stop is in the village centre, a few steps from the house.',
     'a3t': 'Arrival and departure', 'a3': 'Arrival by arrangement – please tell us your time when you enquire. Rooms are to be vacated by 11.00, breakfast is served from 07.30.',
