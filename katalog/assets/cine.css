@@ -1,0 +1,104 @@
+/* Kinematischer Startbildschirm: Video am Scroll, Uebergang in die Kategoriekarten.
+   Ohne JavaScript und bei prefers-reduced-motion bleibt nur das Standbild (.cine__plate). */
+
+.cine { position: relative; }
+
+.cine__plate {
+  position: relative;
+  height: calc(100vh - 100px);
+  height: var(--cine-stage, calc(100svh - 100px));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: var(--paper);
+}
+
+.cine__still { display: block; width: 100%; height: 100%; }
+.cine__still img { width: 100%; height: 100%; object-fit: contain; object-position: center; }
+
+/* Hinweis zum Weiterscrollen: steht nicht im Video, verschwindet beim Scrollen. */
+.cine__cue { position: absolute; left: 0; right: 0; bottom: 26px; z-index: 26; opacity: var(--cine-cue, 1); }
+.cine__cue > .container { display: flex; justify-content: flex-end; }
+.cine__cue a { display: inline-flex; align-items: center; gap: 14px; font-size: 9px; letter-spacing: .14em; line-height: 1.4; color: #efefe9; text-shadow: 0 1px 14px rgba(0,0,0,.55); white-space: nowrap; }
+.cine__cue a span:last-child { font-size: 17px; }
+.cine__cue a:hover { color: #fff; }
+
+/* Kopie des Hero-Textes: steht nur fuer Screenreader da, solange der Text im Video liegt. */
+.cine__copy--shown {
+  position: absolute; inset: auto 0 0; z-index: 26;
+  clip: auto; width: auto; height: auto; margin: 0; padding: 0; overflow: visible; white-space: normal;
+  top: 0; display: flex; align-items: center; pointer-events: none;
+  opacity: var(--cine-copy, 1); transition: opacity .2s linear;
+}
+.cine__copy--shown > .container { width: min(var(--container), calc(100% - 112px)); }
+.cine__copy--shown .cine__line { display: flex; align-items: center; gap: 26px; margin-bottom: 26px; color: #d9dad2; }
+.cine__copy--shown .cine__line .fine-line { background: rgba(255,255,255,.28); }
+.cine__copy--shown .eyebrow { margin: 0; }
+.cine__copy--shown h1 { color: #f4f4ee; font-size: clamp(44px, 5.2vw, 78px); max-width: 15ch; margin-bottom: 24px; text-shadow: 0 2px 30px rgba(0,0,0,.45); }
+.cine__copy--shown .cine__intro { color: #cfd1c8; font-size: 14px; line-height: 1.8; max-width: 430px; margin: 0; text-shadow: 0 1px 16px rgba(0,0,0,.5); }
+.cine--copy-in .cine__copy--shown { animation: cine-copy-in 1.1s cubic-bezier(.22,.61,.36,1) both; }
+@keyframes cine-copy-in { from { opacity: 0; transform: translateY(18px); } to { opacity: var(--cine-copy, 1); transform: none; } }
+
+/* Mit JavaScript: Abschnitt wird hoch, das Standbild bleibt stehen, die Karten holen es ein. */
+.cine--on { height: calc(var(--cine-stage) + var(--cine-scrub) + var(--cine-hand) + var(--cine-hdr)); }
+.cine--on .cine__plate { position: sticky; top: var(--cine-hdr); }
+/* Der Hinweis muss ueber dem fliegenden Video liegen, aber unter dem Header. */
+.cine--on .cine__cue { position: fixed; bottom: 26px; z-index: 26; }
+.cine--on .cine__copy--shown { position: fixed; top: var(--cine-hdr); bottom: auto; height: var(--cine-stage); }
+.cine--on + .collection-gates { position: relative; z-index: 2; margin-top: calc(-1 * var(--cine-hand)); background: var(--paper); }
+
+/* Das fliegende Video haengt am Body, damit es ueber den Karten liegt (unter dem Header). */
+.cine-frame {
+  position: fixed; z-index: 25; top: 0; left: 0;
+  transform-origin: 0 0; pointer-events: none; overflow: hidden;
+  background: #0a0b0c; visibility: hidden;
+  will-change: transform, clip-path, opacity;
+}
+.cine-frame video { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+/* Kategoriekarten tragen jetzt Standbilder aus demselben Film. */
+.collection-gate { background: #15181b; color: #fff; }
+.collection-gate--vehicle { background: #15181b; }
+.gate-photo { position: absolute; inset: 0; z-index: 0; overflow: hidden; }
+.gate-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center; transition: transform .7s cubic-bezier(.22,.61,.36,1); }
+.gate-photo::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(8,9,11,.88) 0%, rgba(8,9,11,.5) 34%, rgba(8,9,11,.12) 62%, rgba(8,9,11,.42) 100%);
+}
+.collection-gate:is(:hover, :focus-visible) .gate-photo img { transform: scale(1.035); }
+.collection-gate .gate-orbit { border-color: rgba(255,255,255,.14); }
+.collection-gate .gate-orbit::after { border-color: rgba(255,255,255,.08); }
+.collection-gate .gate-grid { opacity: .25; filter: invert(1); }
+.collection-gate .gate-copy p { opacity: .82; }
+
+/* Waehrend des Uebergangs: Uhren-Karte blendet auf, das Standbild der Automobil-Karte
+   erscheint erst, wenn das Video genau darauf liegt. */
+.cine--on ~ .collection-gates .collection-gate--watch { opacity: var(--cine-gate, 1); transform: translateY(calc((1 - var(--cine-gate, 1)) * 26px)); }
+.cine--on ~ .collection-gates .collection-gate--vehicle .gate-top,
+.cine--on ~ .collection-gates .collection-gate--vehicle .gate-copy { opacity: var(--cine-gate, 1); }
+.cine--on ~ .collection-gates .collection-gate--vehicle .gate-photo { opacity: var(--cine-photo, 1); }
+
+@media (max-width: 1150px) {
+  .cine__copy--shown > .container { width: calc(100% - 64px); }
+}
+@media (max-width: 860px) {
+  .cine__copy--shown > .container { width: calc(100% - 44px); }
+  .cine__copy--shown h1 { font-size: 54px; }
+}
+@media (max-width: 680px) {
+  .cine--on .cine__cue { bottom: max(18px, env(safe-area-inset-bottom)); }
+  .cine__plate { height: calc(100vh - 73px); height: var(--cine-stage, calc(100svh - 73px)); }
+  .cine__cue { bottom: 18px; }
+  .cine__cue a { font-size: 8px; gap: 10px; }
+  .cine__copy--shown > .container { width: calc(100% - 36px); }
+  .cine__copy--shown h1 { font-size: 44px; margin-bottom: 18px; }
+  .cine__copy--shown .cine__line { gap: 14px; margin-bottom: 18px; }
+  .cine__copy--shown .cine__intro { font-size: 12px; max-width: 330px; }
+  /* Das Video endet auf dem Automobil: auf dem Telefon steht diese Karte deshalb oben. */
+  .cine--on ~ .collection-gates .collection-gate--vehicle { order: -1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gate-photo img, .cine__cue { transition: none; }
+  .cine--copy-in .cine__copy--shown { animation: none; }
+}

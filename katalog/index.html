@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Atelier Collection — Atelier Collection</title>
-<link rel="stylesheet" href="assets/catalog.css"><link rel="stylesheet" href="assets/contact-actions.css"><link rel="stylesheet" href="assets/collection-art.css"><link rel="stylesheet" href="assets/company-pages.css"><link rel="stylesheet" href="assets/preview.css">
+<link rel="stylesheet" href="assets/catalog.css"><link rel="stylesheet" href="assets/contact-actions.css"><link rel="stylesheet" href="assets/collection-art.css"><link rel="stylesheet" href="assets/company-pages.css"><link rel="stylesheet" href="assets/cine.css"><link rel="stylesheet" href="assets/preview.css">
 </head>
 <body class="">
 <a class="skip-link" href="#main" data-i18n="t.skip">К содержанию</a>
@@ -22,86 +22,27 @@
     </div>
 </header>
 <main id="main">
-    <section class="home-hero container">
-        <div class="hero-topline"><p class="eyebrow" data-i18n="t.home_eyebrow">ЧАСЫ И АВТОМОБИЛИ</p><span class="fine-line" aria-hidden="true"></span><span class="edition">01 / 02</span></div>
-        <h1 data-i18n="t.hero_title">Два мира. Один взгляд.</h1>
-        <div class="hero-bottom"><p data-i18n="t.hero_intro">Часы и автомобили — и прямой разговор за каждым запросом.</p><a class="text-link" href="#collections"><span class="lc-i18n" data-i18n="t.selection">ТЕКУЩАЯ ПОДБОРКА</span><span aria-hidden="true">↓</span></a></div>
-    </section>
+    <section class="cine" data-cine data-portrait-query="(max-aspect-ratio: 85/100)"
+    data-video-landscape="assets/media/hero-desktop.mp4" data-video-portrait="assets/media/hero-mobile.mp4"
+    data-rect-landscape="0.44 0.38 1 1" data-rect-portrait="0 0.4 1 1">
+    <div class="cine__plate" data-cine-plate>
+        <picture class="cine__still" data-cine-still><source media="(max-aspect-ratio: 85/100)" srcset="assets/media/hero-mobile-poster.jpg" width="810" height="1440"><img src="assets/media/hero-desktop-poster.jpg" width="1536" height="864" alt="" decoding="async" fetchpriority="high"></picture>
+    </div>
+    <div class="cine__copy screen-reader-text" data-cine-copy>
+        <div class="container">
+            <div class="cine__line"><p class="eyebrow" data-i18n="t.home_eyebrow">ЧАСЫ И АВТОМОБИЛИ</p><span class="fine-line" aria-hidden="true"></span><span class="edition">01 / 02</span></div>
+            <h1 data-i18n="t.hero_title">Два мира. Один взгляд.</h1>
+            <p class="cine__intro" data-i18n="t.hero_intro">Часы и автомобили — и прямой разговор за каждым запросом.</p>
+        </div>
+    </div>
+    <div class="cine__cue" data-cine-cue><div class="container"><a href="#collections"><span data-i18n="t.selection">ТЕКУЩАЯ ПОДБОРКА</span><span aria-hidden="true">↓</span></a></div></div>
+</section>
     <section class="collection-gates container" id="collections" aria-label="ТЕКУЩАЯ ПОДБОРКА" data-i18n-attr="aria-label=t.selection#a"><a class="collection-gate collection-gate--watch" href="watches.html">
-    <div class="gate-art gate-art--watch" aria-hidden="true"><span class="gate-orbit"></span><span class="gate-illustration"><svg xmlns="http://www.w3.org/2000/svg" class="lc-hero-watch" viewBox="0 0 280 440" aria-hidden="true" focusable="false">
-  <title>Royal Oak — integrated bracelet and octagonal bezel</title>
-  <defs>
-    <linearGradient id="lc-oak-metal" x2="1" y2=".25"><stop stop-color="#929e83"/><stop offset=".27" stop-color="#dce1ce"/><stop offset=".7" stop-color="#c2cab0"/><stop offset="1" stop-color="#8d9a7c"/></linearGradient>
-    <linearGradient id="lc-oak-bezel" x2=".25" y2="1"><stop stop-color="#e0e4d3"/><stop offset=".5" stop-color="#b2bda0"/><stop offset="1" stop-color="#d4dac4"/></linearGradient>
-    <linearGradient id="lc-oak-dial" x2=".6" y2="1"><stop stop-color="#727f64"/><stop offset="1" stop-color="#a0ac8b"/></linearGradient>
-  </defs>
-  <!-- Broad transverse links joined by two rows of short connectors. -->
-  <path d="M93 29H187L202 76L220 140H60L78 76ZM62 298H218L198 365L181 410H99L82 365Z" fill="url(#lc-oak-metal)" stroke="#a5b092" stroke-width="1.2"/>
-  <path d="M91 35H189M86 51H194M79 73H201M72 101H208M72 337H208M80 362H200M89 385H191M96 402H184" stroke="#79886b" stroke-width="3"/>
-  <path d="M92 32H188M87 48H193M80 70H200M73 98H207M72 334H208M80 359H200M89 382H191M96 399H184" stroke="#e1e5d5" stroke-width="1.6"/>
-  <g fill="#d6ddc6" stroke="#9ca98a" stroke-width=".8">
-    <path d="M110 31H122V39H110ZM158 31H170V39H158ZM108 44H122V58H108ZM158 44H172V58H158ZM105 64H121V83H105ZM159 64H175V83H159ZM101 89H119V113H101ZM161 89H179V113H161Z"/>
-    <path d="M101 325H119V347H101ZM161 325H179V347H161ZM105 353H121V372H105ZM159 353H175V372H159ZM108 378H122V392H108ZM158 378H172V392H158ZM110 397H122V406H110ZM158 397H170V406H158Z"/>
-  </g>
-  <!-- Flat case shoulders meet the full-width first bracelet links. -->
-  <path d="M69 114H211L241 178V262L214 326H66L39 262V178Z" fill="#8f9c7e"/>
-  <path d="M71 110H209L236 175V260L211 329H69L44 260V175Z" fill="url(#lc-oak-metal)" stroke="#e0e4d3" stroke-width="1.4"/>
-  <path d="M100 121H180L235 176V264L180 319H100L45 264V176Z" fill="#839172"/>
-  <path d="M101 119H179L232 172V261L179 314H101L48 261V172Z" fill="url(#lc-oak-bezel)" stroke="#f0f1e8" stroke-width="1.6"/>
-  <path d="M101 124H179L227 174V259L178 309H102L53 259V174Z" fill="none" stroke="#a8b595" stroke-width="1"/>
-  <circle cx="140" cy="217" r="76" fill="url(#lc-oak-dial)" stroke="#7c8b6e" stroke-width="3"/>
-  <circle cx="140" cy="217" r="73.5" fill="none" stroke="#d4dcc4" stroke-width="1"/>
-  <g fill="#edf0e2" stroke="#899778" stroke-width=".75">
-    <path d="M106 135L110 132L114 135V140L110 142L106 140ZM166 135L170 132L174 135V140L170 142L166 140ZM216 180L220 177L224 180V185L220 188L216 185ZM216 248L220 245L224 248V253L220 256L216 253ZM166 294L170 291L174 294V299L170 302L166 299ZM106 294L110 291L114 294V299L110 302L106 299ZM56 248L60 245L64 248V253L60 256L56 253ZM56 180L60 177L64 180V185L60 188L56 185Z"/>
-  </g>
-  <g stroke="#e0e6d2" stroke-width="2.3">
-    <path d="M138 151V165M142 151V165M173 160L167 171M197 184L186 190M197 250L186 244M173 274L167 263M140 283V270M107 274L113 263M83 250L94 244M74 217H87M83 184L94 190M107 160L113 171"/>
-  </g>
-  <path d="M188 212H204V222H188Z" fill="#c3cdb2" opacity=".8"/>
-  <path d="M140 217L103 191M140 217L182 181" stroke="#667659" stroke-width="5" stroke-linecap="square"/>
-  <path d="M140 217L103 191M140 217L182 181" stroke="#eff1e7" stroke-width="2.8" stroke-linecap="square"/>
-  <circle cx="140" cy="217" r="3" fill="#e4e9d8"/>
-  <path d="M237 207H248L251 211V225L248 229H237Z" fill="url(#lc-oak-metal)" stroke="#8f9c7d" stroke-width="1.3"/>
-</svg>
-</span><span class="gate-grid"></span></div>
+    <div class="gate-art gate-art--watch" aria-hidden="true"><span class="gate-photo"><picture><source media="(max-aspect-ratio: 85/100)" srcset="assets/media/gate-watch-mobile.jpg" width="900" height="929"><img src="assets/media/gate-watch-desktop.jpg" width="1100" height="1051" alt="" decoding="async" fetchpriority="high"></picture></span><span class="gate-orbit"></span><span class="gate-grid"></span></div>
     <div class="gate-top"><span class="eyebrow">01 / <span class="lc-i18n" data-i18n="t.watches">Часы</span></span><span class="gate-plus" aria-hidden="true">↗</span></div>
     <div class="gate-copy"><h2 data-i18n="t.watches">Часы</h2><p data-i18n="t.watch_intro">Детали, которые стоит рассмотреть ближе.</p><span class="gate-link"><span class="lc-i18n" data-i18n="t.discover_watches">Смотреть часы</span><span aria-hidden="true">→</span></span></div>
-</a><a class="collection-gate collection-gate--vehicle" href="cars.html">
-    <div class="gate-art gate-art--vehicle" aria-hidden="true"><span class="gate-orbit"></span><span class="gate-illustration"><svg xmlns="http://www.w3.org/2000/svg" class="lc-hero-car" viewBox="0 0 800 280" aria-hidden="true" focusable="false">
-  <title>Rolls-Royce Boat Tail — side profile</title>
-  <defs>
-    <linearGradient id="lc-boat-paint" x2=".1" y2="1"><stop stop-color="#c4cfb3"/><stop offset=".5" stop-color="#a8b997"/><stop offset="1" stop-color="#8b9c7d"/></linearGradient>
-    <linearGradient id="lc-boat-bonnet" x2="0" y2="1"><stop stop-color="#d3dcc2"/><stop offset="1" stop-color="#a9bb98"/></linearGradient>
-    <radialGradient id="lc-boat-shadow"><stop stop-color="#263127" stop-opacity=".3"/><stop offset="1" stop-color="#263127" stop-opacity="0"/></radialGradient>
-  </defs>
-  <ellipse cx="404" cy="245" rx="369" ry="15" fill="url(#lc-boat-shadow)"/>
-  <g class="lc-hero-car__body">
-    <!-- Two equal wheels share one axle height in a strict side elevation. -->
-    <g fill="#35412f" stroke="#9daf8c" stroke-width="1.4">
-      <circle cx="154" cy="193" r="54"/><circle cx="588" cy="193" r="54"/>
-    </g>
-    <g fill="#7d8f6e" stroke="#c6d0b5" stroke-width="2">
-      <circle cx="154" cy="193" r="43"/><circle cx="588" cy="193" r="43"/>
-    </g>
-    <g fill="#c6d0b5"><circle cx="154" cy="193" r="4"/><circle cx="588" cy="193" r="4"/></g>
-    <!-- The tall raked screen and low seat backs sit above the straight cabin rail. -->
-    <path d="M445 95L445 78Q445 68 452 68H457Q463 69 463 78L462 95ZM548 92L548 78Q548 71 555 71H558Q564 72 566 79L569 90Z" fill="#9bad8d" stroke="#c8d3ba" stroke-width="1.5"/>
-    <path d="M265 94L359 44Q365 40 371 43L375 49L337 96H326L365 49L283 95Z" fill="#8fa286" stroke="#c2d0b7" stroke-width="1.7"/>
-    <path d="M280 91L360 50L329 93Z" fill="#b5c8ab" fill-opacity=".35"/>
-    <path d="M52 122Q53 115 65 112Q153 96 265 94L329 97L481 95Q536 93 576 89Q646 94 706 113Q739 121 753 129L748 153Q746 164 737 171L756 174L752 190Q748 198 735 201L647 215L646 193C646 160 620 135 588 135C554 135 529 161 530 194L530 216L212 218L212 194C212 162 188 135 154 135C120 135 94 162 94 195L96 215L65 212Q46 209 44 196L44 185Z" fill="url(#lc-boat-paint)"/>
-    <path d="M54 119Q158 99 265 98L328 101L481 99Q536 96 576 93Q649 99 709 117L743 129Q669 119 594 116L328 111Q166 105 54 126Z" fill="url(#lc-boat-bonnet)"/>
-    <path d="M45 186L60 190L64 203L95 206L96 215L66 212Q47 209 44 196ZM212 208L530 201V216L212 218ZM646 201L737 184L753 178L752 190Q748 198 735 201L647 215Z" fill="#607353"/>
-    <path d="M64 202L95 205M212 207L530 200M647 199L744 181" fill="none" stroke="#d4dcc4" stroke-width="2"/>
-    <path d="M329 112L311 146Q296 175 297 205M482 96Q494 144 483 201" fill="none" stroke="#7e926f" stroke-width="1.2" opacity=".7"/>
-    <path d="M305 117H349" stroke="#d6dec8" stroke-width="2.5" stroke-linecap="round"/>
-    <path d="M51 126H79L76 133H49Z" fill="#d6e0ca"/>
-    <path d="M49 139L58 140L55 151L47 153Z" fill="#d6e0ca" opacity=".7"/>
-    <path d="M731 130L754 130L750 135L735 135Z" fill="#d8e1cb"/>
-    <path d="M735 139L747 139L743 155L736 165" fill="none" stroke="#728967" stroke-width="1.5"/>
-    <path d="M337 99L338 84Q339 76 345 76Q353 78 354 86L354 101Z" fill="#aabd98" stroke="#c9d5bb" stroke-width="1.2"/>
-  </g>
-</svg>
-</span><span class="gate-grid"></span></div>
+</a><a class="collection-gate collection-gate--vehicle" href="cars.html" data-cine-target>
+    <div class="gate-art gate-art--vehicle" aria-hidden="true"><span class="gate-photo"><picture><source media="(max-aspect-ratio: 85/100)" srcset="assets/media/gate-car-mobile.jpg" width="900" height="960"><img src="assets/media/gate-car-desktop.jpg" width="1200" height="747" alt="" decoding="async" fetchpriority="high"></picture></span><span class="gate-orbit"></span><span class="gate-grid"></span></div>
     <div class="gate-top"><span class="eyebrow">02 / <span class="lc-i18n" data-i18n="t.cars">Автомобили</span></span><span class="gate-plus" aria-hidden="true">↗</span></div>
     <div class="gate-copy"><h2 data-i18n="t.cars">Автомобили</h2><p data-i18n="t.car_intro">Присутствие иного рода.</p><span class="gate-link"><span class="lc-i18n" data-i18n="t.discover_cars">Смотреть автомобили</span><span aria-hidden="true">→</span></span></div>
 </a></section>
@@ -185,5 +126,6 @@
 <script src="assets/i18n-dict.js"></script>
 <script src="assets/i18n.js"></script>
 <script src="assets/preview.js"></script>
+<script src="assets/cine.js"></script>
 </body>
 </html>
