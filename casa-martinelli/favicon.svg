@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Casa Martinelli">
+  <rect width="64" height="64" fill="#15202b"/>
+  <!-- 1687: Steinhaus mit Giebel -->
+  <path d="M10 54V26l9-8 9 8v28z" fill="#e3ded3"/>
+  <!-- 2011: Betonbau, zwei Geschosse -->
+  <path d="M34 54V30h20v24z" fill="#8d938f"/>
+  <path d="M34 42h20" stroke="#15202b" stroke-width="2.4"/>
+  <!-- Fuge dazwischen -->
+  <rect x="29.6" y="18" width="2.8" height="36" fill="#c2701f"/>
+</svg>
