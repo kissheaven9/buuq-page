@@ -1,0 +1,55 @@
+.lc-whatsapp-icon {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  flex: 0 0 20px;
+  vertical-align: middle;
+  background-color: currentColor;
+  -webkit-mask: url('vendor/simple-icons-5.0.0/whatsapp.svg') center / contain no-repeat;
+  mask: url('vendor/simple-icons-5.0.0/whatsapp.svg') center / contain no-repeat;
+}
+.lc-button-whatsapp { background: #3f5345; border-color: #3f5345; color: #fff; }
+.lc-button-whatsapp:hover { background: #2d4034; border-color: #2d4034; }
+.lc-contact-panel { border: 1px solid var(--line); padding: 28px; background: #f0f0e9; }
+.lc-contact-panel h2 { font-size: clamp(26px, 2.4vw, 34px); margin-bottom: 15px; }
+.lc-contact-panel .eyebrow { margin-bottom: 13px; font-size: 9px; }
+.lc-contact-panel__intro { font-size: 13px; color: var(--muted); margin-bottom: 23px; }
+.lc-contact-panel__actions { display: flex; flex-direction: column; gap: 10px; }
+.lc-contact-panel__actions .button { justify-content: center; width: 100%; gap: 12px; }
+.lc-contact-panel__channels { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 24px 0 0; }
+.lc-contact-panel__channels dt { font-size: 10px; color: var(--muted); margin-bottom: 5px; }
+.lc-contact-panel__channels dd { margin: 0; font-size: 12px; overflow-wrap: anywhere; }
+.lc-contact-panel__channels a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.lc-contact-panel__note { font-size: 12px; line-height: 1.7; border-top: 1px solid var(--line); padding-top: 17px; margin: 20px 0 0; color: var(--muted); }
+.lc-contact-panel__note a { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+.lc-contact-panel__reference { margin: 18px 0 0; font-size: 10px; letter-spacing: .04em; color: var(--muted); }
+.lc-contact-panel--company .lc-contact-panel__actions { flex-direction: row; flex-wrap: wrap; }
+.lc-contact-panel--company .lc-contact-panel__actions .button { width: auto; flex: 1 1 180px; }
+.lc-header-whatsapp { display: inline-flex; gap: 7px; align-items: center; min-height: 44px; font-size: 11px; color: #3f5345; white-space: nowrap; }
+.lc-header-whatsapp .lc-external-arrow { display: none; }
+.lc-footer-whatsapp { display: inline-flex; gap: 8px; align-items: center; }
+.lc-form-alternative { margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 12px; }
+.lc-form-alternative a { display: inline-flex; align-items: center; gap: 8px; color: #3f5345; }
+.lc-company-footer { border-top: 1px solid var(--line); padding-top: 20px; padding-bottom: 5px; font-size: 11px; display: flex; gap: 15px 40px; flex-wrap: wrap; color: var(--muted); }
+.lc-company-footer p { margin: 0; }
+.lc-company-footer a { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 1050px) {
+  .lc-header-whatsapp .lc-whatsapp-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
+  .lc-header-whatsapp { min-width: 26px; }
+  .header-tools { gap: 13px; }
+}
+@media (max-width: 680px) {
+  .lc-contact-panel { padding: 23px 20px; }
+  .lc-contact-panel h2 { font-size: 29px; }
+  .lc-contact-panel__channels { grid-template-columns: 1fr; gap: 14px; }
+  .lc-contact-panel--company .lc-contact-panel__actions { flex-direction: column; }
+  .lc-contact-panel--company .lc-contact-panel__actions .button { flex: none; width: 100%; }
+  .mobile-enquiry.lc-mobile-contact { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding-top: 9px; }
+  .lc-mobile-contact__price { grid-column: 1 / -1; font-size: 11px !important; }
+  .lc-mobile-contact .button { justify-content: center; min-width: 0; gap: 8px; font-size: 11px; }
+  .lc-mobile-contact .button:only-of-type { grid-column: 1 / -1; }
+  .lc-mobile-contact .lc-external-arrow { display: none; }
+  .listing-page:has(.lc-mobile-contact) ~ .site-footer { padding-bottom: 105px; }
+  .lc-company-footer { display: block; font-size: 10px; }
+  .lc-company-footer p { margin-bottom: 7px; }
+}

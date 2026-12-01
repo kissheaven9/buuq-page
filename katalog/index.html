@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>luxury-catalog — статическая версия для просмотра</title>
+<style>
+:root{--paper:#faf9f6;--ink:#242721;--muted:#6c7068;--line:#dedfd7;--soft:#eeeee7;--accent:#657354}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.65 -apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:56px 24px 80px}
+h1{font:400 40px/1.1 Georgia,serif;letter-spacing:-.03em;margin:0 0 8px}
+h2{font:400 26px/1.2 Georgia,serif;letter-spacing:-.02em;margin:44px 0 14px}
+p{margin:0 0 14px}
+.lead{color:var(--muted);margin-bottom:32px}
+table{border-collapse:collapse;width:100%;margin-top:10px}
+td{border-top:1px solid var(--line);padding:13px 10px 13px 0;vertical-align:top}
+td+td{width:64px;text-align:center}
+a{color:var(--accent)}
+.hint{color:var(--muted);font-size:12.5px}
+.box{background:var(--soft);padding:20px 22px;margin:18px 0}
+ul{margin:0 0 14px;padding-left:20px}
+li{margin-bottom:7px}
+.warn{border-left:3px solid #9d3f3f;padding-left:16px}
+code{background:#fff;border:1px solid var(--line);padding:1px 5px;font-size:13px}
+</style>
+</head>
+<body><div class="wrap">
+<h1>luxury-catalog — как выглядит сайт</h1>
+<p class="lead">Статическая копия: вёрстка, стили, тексты интерфейса и правовые страницы взяты прямо из переданного архива. Сервер и WordPress для просмотра не нужны — открывается двойным кликом.</p>
+
+<h2>Что здесь настоящее</h2>
+<ul>
+<li>Весь дизайн, типографика, сетка и адаптив — файлы темы <code>wp-content/themes/catalog</code> без изменений.</li>
+<li>Все надписи интерфейса на EN и DE — из словарей проекта, слово в слово.</li>
+<li>Правовые страницы — полный текст из <code>legal-copy.php</code>, вместе с плашкой «Vorschau» и пометками «Wird ergänzt». Так сайт и выглядит, пока владелец не подтвердил данные фирмы.</li>
+<li>Иллюстрации на главной — SVG из темы (Royal Oak и Boat Tail, выбор владельца).</li>
+</ul>
+
+<h2 class="warn">Что придумано мной</h2>
+<ul>
+<li><strong>Все 11 лотов</strong> — демонстрационные. В архиве нет ни одного товара и ни одной фотографии.</li>
+<li>Профиль компании «Atelier Collection», адрес, телефон и e-mail — заглушки. Реальных данных в архиве тоже нет.</li>
+<li>Значения расхода и CO₂ у нового Porsche — демонстрационные, не официальные.</li>
+<li>Поля формы заявки — реконструкция: сама форма собирается в плагине Forminator уже на сервере, в архив она не входит.</li>
+<li>Серые «часы» и «машины» вместо фото — это штатная заглушка темы, она включается, когда фотографий нет.</li>
+</ul>
+
+<h2>Что работает по-настоящему</h2>
+<ul>
+<li>Фильтры, сортировка, счётчик найденного, сброс, «пусто» — всё считается в браузере.</li>
+<li>Переключение EN / DE на каждой странице, мобильное меню, поиск.</li>
+<li>Форма проверяет обязательные поля и даёт ответ. Ничего не отправляется.</li>
+<li>Кнопки WhatsApp показывают текст, который на живом сайте ушёл бы продавцу вместе со ссылкой на лот.</li>
+</ul>
+
+<h2>Страницы</h2>
+<table><tr><td><strong>Главная</strong><br><span class="hint">Первый экран, два входа в коллекции, по три свежих лота, блок обращения</span></td><td><a href="en/index.html">EN</a></td><td><a href="de/index.html">DE</a></td></tr><tr><td><strong>Каталог часов</strong><br><span class="hint">Фильтры, сортировка, статусы, счётчик — работают</span></td><td><a href="en/watches.html">EN</a></td><td><a href="de/uhren.html">DE</a></td></tr><tr><td><strong>Каталог автомобилей</strong><br><span class="hint">То же плюс пробег и фильтры по технике</span></td><td><a href="en/cars.html">EN</a></td><td><a href="de/automobile.html">DE</a></td></tr><tr><td><strong>Лот: часы</strong><br><span class="hint">Галерея, цена, характеристики, форма заявки</span></td><td><a href="en/watch-royal-oak-jumbo-extra-thin-15202st.html">EN</a></td><td><a href="de/uhr-royal-oak-jumbo-extra-thin-15202st.html">DE</a></td></tr><tr><td><strong>Лот: автомобиль (б/у)</strong><br><span class="hint">Пробег, история, данные изготовителя</span></td><td><a href="en/car-porsche-911-993-carrera-4s.html">EN</a></td><td><a href="de/fahrzeug-porsche-911-993-carrera-4s.html">DE</a></td></tr><tr><td><strong>Лот: новый автомобиль</strong><br><span class="hint">Блок WLTP/CO₂ и место под энергоэтикетку — требование Pkw-EnVKV</span></td><td><a href="en/car-porsche-taycan-turbo-s-neuwagen.html">EN</a></td><td><a href="de/fahrzeug-porsche-taycan-turbo-s-neuwagen.html">DE</a></td></tr><tr><td><strong>Лот: продан</strong><br><span class="hint">Как меняется страница после продажи</span></td><td><a href="en/watch-santos-dumont-wssa0022.html">EN</a></td><td><a href="de/uhr-santos-dumont-wssa0022.html">DE</a></td></tr><tr><td><strong>О компании</strong><br><span class="hint">Профиль, специализация, процесс обращения</span></td><td><a href="en/about.html">EN</a></td><td><a href="de/ueber-uns.html">DE</a></td></tr><tr><td><strong>Контакты</strong><br><span class="hint">Адрес, часы, Unternehmensangaben, форма</span></td><td><a href="en/contact.html">EN</a></td><td><a href="de/kontakt.html">DE</a></td></tr><tr><td><strong>Форма заявки</strong><br><span class="hint">Отдельная страница обращения</span></td><td><a href="en/request.html">EN</a></td><td><a href="de/anfrage.html">DE</a></td></tr><tr><td><strong>Datenschutz</strong><br><span class="hint">Политика конфиденциальности из проекта</span></td><td><a href="en/privacy.html">EN</a></td><td><a href="de/datenschutz.html">DE</a></td></tr><tr><td><strong>Cookies</strong><br><span class="hint">Страница о хранении в браузере</span></td><td><a href="en/cookies.html">EN</a></td><td><a href="de/cookies.html">DE</a></td></tr><tr><td><strong>Impressum / правовое</strong><br><span class="hint">Выходные данные по § 5 DDG</span></td><td><a href="en/legal.html">EN</a></td><td><a href="de/rechtliche-informationen.html">DE</a></td></tr><tr><td><strong>Поиск</strong><br><span class="hint">Результаты по двум разделам</span></td><td><a href="en/search.html">EN</a></td><td><a href="de/suche.html">DE</a></td></tr><tr><td><strong>404</strong><br><span class="hint">Страница ненайденного адреса</span></td><td><a href="en/404.html">EN</a></td><td><a href="de/404.html">DE</a></td></tr></table>
+
+<div class="box"><p style="margin:0">Сайт здесь закрыт от поисковиков (<code>noindex</code>) — как и на живом сервере, пока владелец не подтвердит данные фирмы.</p></div>
+</div></body>
+</html>

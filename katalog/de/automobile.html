@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="de" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Automobile — Atelier Collection</title>
+<link rel="stylesheet" href="../assets/catalog.css"><link rel="stylesheet" href="../assets/contact-actions.css"><link rel="stylesheet" href="../assets/catalog-filters.css"><link rel="stylesheet" href="../assets/preview.css">
+</head>
+<body class="">
+<a class="skip-link" href="#main">Zum Inhalt springen</a>
+<header class="site-header">
+    <div class="container header-row">
+        <a class="wordmark" href="index.html">Atelier Collection<span class="wordmark__dot" aria-hidden="true"></span></a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-navigation" data-menu-toggle>Menü<span aria-hidden="true">☰</span></button>
+        <nav id="main-navigation" class="main-navigation" aria-label="Menü"><a href="uhren.html">Uhren</a><a href="automobile.html" aria-current="true">Automobile</a><a href="ueber-uns.html">Über uns</a><a href="kontakt.html">Kontakt</a></nav>
+        <div class="header-tools">
+            <a class="lc-header-whatsapp" href="#" data-whatsapp="Guten Tag, ich habe eine Anfrage." aria-label="WhatsApp"><span class="lc-whatsapp-icon" aria-hidden="true"></span><span class="lc-whatsapp-label">WhatsApp</span><span class="lc-external-arrow" aria-hidden="true">↗</span></a>
+            <a class="search-link" href="suche.html" aria-label="Suche"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a>
+            <div class="languages" aria-label="Language">
+                <a href="../en/cars.html" lang="en">EN</a><a href="automobile.html" lang="de" aria-current="true">DE</a>
+            </div>
+        </div>
+    </div>
+</header>
+<main id="main" class="catalog-page">
+    <section class="page-hero container"><p class="eyebrow">DIE AKTUELLE AUSWAHL</p><div class="page-hero__row"><h1>Automobile<span class="count-label" data-count>05</span></h1><p>Eine besondere Präsenz.</p></div></section>
+    <div class="container catalog-layout">
+        <form class="catalog-filters" data-catalog-filters data-preview-filters data-type="vehicle" data-range-error="Der Anfang eines Bereichs darf nicht größer als dessen Ende sein." method="get" action="automobile.html">
+            <details open data-filters><summary>Auswahl verfeinern<span aria-hidden="true">+</span></summary><div class="filter-fields">
+                <label class="filter-wide">Suche<input type="search" name="q" placeholder="Marke, Modell oder Variante"></label>
+                <label>Marke<select name="brand"><option value="">Alle Marken</option><option value="BMW">BMW</option><option value="Jaguar">Jaguar</option><option value="Mercedes-Benz">Mercedes-Benz</option><option value="Porsche">Porsche</option></select></label>
+                <label>Modell<select name="model" data-all="Alle Modelle" data-choose="Zuerst eine Marke wählen"><option value="">Zuerst eine Marke wählen</option></select></label>
+                <script type="application/json" data-model-options>{&quot;Porsche&quot;: [{&quot;value&quot;: &quot;911 (993)&quot;, &quot;label&quot;: &quot;911 (993)&quot;}, {&quot;value&quot;: &quot;Taycan&quot;, &quot;label&quot;: &quot;Taycan&quot;}], &quot;Mercedes-Benz&quot;: [{&quot;value&quot;: &quot;280 SL&quot;, &quot;label&quot;: &quot;280 SL&quot;}], &quot;Jaguar&quot;: [{&quot;value&quot;: &quot;E-Type&quot;, &quot;label&quot;: &quot;E-Type&quot;}], &quot;BMW&quot;: [{&quot;value&quot;: &quot;M5 (E39)&quot;, &quot;label&quot;: &quot;M5 (E39)&quot;}]}</script>
+                <div class="filter-pair"><label>Preis ab (€)<input type="number" min="0" step="0.01" name="min_price" inputmode="decimal"></label><label>Preis bis (€)<input type="number" min="0" step="0.01" name="max_price" inputmode="decimal"></label></div>
+                <p class="filter-help">Preisfilter berücksichtigen nur Angebote mit veröffentlichtem Preis.</p>
+                <div class="filter-pair"><label>Erstzulassung ab<input type="number" name="min_year" step="1" inputmode="numeric"></label><label>Erstzulassung bis<input type="number" name="max_year" step="1" inputmode="numeric"></label></div>
+                <p class="filter-help">Erstzulassung bezeichnet die erste Zulassung für den Straßenverkehr. Bei einem Jahresfilter werden Fahrzeuge ohne bekannte Erstzulassung ausgeschlossen.</p><label>Max. Kilometerstand (km)<input type="number" min="0" step="1" name="max_mileage" inputmode="numeric"></label>
+                <details class="filter-advanced"><summary>Weitere Filter<span aria-hidden="true">+</span></summary><div class="filter-fields"><label>Status der Erstzulassung<select name="registration_status"><option value="">Alle</option><option value="known">Jahr bekannt</option><option value="unregistered">Noch nie zugelassen</option></select></label><label>Antriebsart<select name="powertrain"><option value="">Alle</option><option value="BEV">Batterieelektrisch</option><option value="ICE">Verbrennungsmotor</option></select></label><label>Karosserie<select name="body_type"><option value="">Alle</option><option value="convertible">Cabrio</option><option value="coupe">Coupe</option><option value="sedan">Limousine</option></select></label><label>Kraftstoff (Verbrenner)<select name="fuel"><option value="">Alle</option><option value="petrol">Benzin</option></select></label><label>Getriebe<select name="transmission"><option value="">Alle</option><option value="single_speed">Einganggetriebe</option><option value="manual">Manuell</option></select></label><label>Lenkung<select name="steering"><option value="">Alle</option><option value="left">Links</option></select></label><label>Marktausführung<select name="market_spec"><option value="">Alle</option><option value="EU">EU</option></select></label></div></details>
+                <label>Verfügbarkeit<select name="availability"><option value="">Aktueller Bestand</option><option value="available">Verfügbar</option><option value="reserved">Reserviert</option><option value="incoming">Im Zulauf</option><option value="sold">Verkauft</option><option value="all">Verkaufte Angebote einschließen</option></select></label>
+                <label>Sortieren nach<select name="sort"><option value="newest">Zuletzt hinzugefügt</option><option value="price_asc">Preis: aufsteigend</option><option value="price_desc">Preis: absteigend</option><option value="year_desc">Erstzulassung: neueste zuerst</option><option value="mileage_asc">Kilometerstand: aufsteigend</option></select></label>
+                <button class="button" type="submit">Filter anwenden<span aria-hidden="true">→</span></button><a class="clear-filters" href="automobile.html" data-clear>Zurücksetzen</a>
+            </div></details>
+        </form>
+        <section class="catalog-results" aria-label="DIE AKTUELLE AUSWAHL">
+            <div class="results-toolbar"><p data-results-count data-one="Angebot" data-many="Angebote">5 Angebote</p><span class="eyebrow">Automobile</span></div>
+            <div class="active-filters" data-active-filters hidden></div>
+            <div class="listing-grid listing-grid--vehicle" data-grid><article class="listing-card listing-card--vehicle" data-brand="Porsche" data-model="911 (993)" data-price="189000" data-year="1997" data-mileage="118400" data-availability="available" data-sortyear="1997" data-cond="used" data-powertrain="ICE" data-body="coupe" data-fuel="petrol" data-transmission="manual" data-steering="left" data-market="EU" data-reg_status="known" data-text="porsche 911 (993) 911 (993) carrera 4s  der letzte luftgekühlte 911 in der breitbau-ausführung 4s, in arenarot metallic.">
+    <a class="listing-card__media" href="fahrzeug-porsche-911-993-carrera-4s.html" aria-label="911 (993) Carrera 4S"><div class="art-placeholder art-placeholder--vehicle" aria-label="Fotos folgen"><span class="art-placeholder__shape" aria-hidden="true"><i></i><b></b></span><span class="art-placeholder__caption">Fotos folgen</span></div><span class="status status--available">Verfügbar</span><span class="media-arrow" aria-hidden="true">↗</span></a>
+    <div class="listing-card__body">
+        <p class="eyebrow">Porsche</p>
+        <h3><a href="fahrzeug-porsche-911-993-carrera-4s.html">911 (993) Carrera 4S</a></h3>
+        <p class="listing-card__facts">Erstzul. 1997 · 118.400 km</p>
+        <div class="listing-card__bottom"><span class="price">189.000 €</span><a class="text-link" href="fahrzeug-porsche-911-993-carrera-4s.html">Details ansehen<span aria-hidden="true">↗</span></a></div>
+        <p class="lc-price-note">Preis inkl. USt. nach § 25a UStG; Umsatzsteuer nicht ausweisbar.</p>
+    </div>
+</article><article class="listing-card listing-card--vehicle" data-brand="Mercedes-Benz" data-model="280 SL" data-price="149500" data-year="1970" data-mileage="86500" data-availability="available" data-sortyear="1970" data-cond="used" data-powertrain="ICE" data-body="convertible" data-fuel="petrol" data-transmission="manual" data-steering="left" data-market="EU" data-reg_status="known" data-text="mercedes-benz 280 sl 280 sl &quot;pagode&quot; w113  restaurierte pagode mit schaltgetriebe, hardtop und verdeck, in signalrot über schwarz.">
+    <a class="listing-card__media" href="fahrzeug-mercedes-benz-280-sl-pagode.html" aria-label="280 SL &quot;Pagode&quot; W113"><div class="art-placeholder art-placeholder--vehicle" aria-label="Fotos folgen"><span class="art-placeholder__shape" aria-hidden="true"><i></i><b></b></span><span class="art-placeholder__caption">Fotos folgen</span></div><span class="status status--available">Verfügbar</span><span class="media-arrow" aria-hidden="true">↗</span></a>
+    <div class="listing-card__body">
+        <p class="eyebrow">Mercedes-Benz</p>
+        <h3><a href="fahrzeug-mercedes-benz-280-sl-pagode.html">280 SL &quot;Pagode&quot; W113</a></h3>
+        <p class="listing-card__facts">Erstzul. 1970 · 86.500 km</p>
+        <div class="listing-card__bottom"><span class="price">149.500 €</span><a class="text-link" href="fahrzeug-mercedes-benz-280-sl-pagode.html">Details ansehen<span aria-hidden="true">↗</span></a></div>
+        <p class="lc-price-note">Preis inkl. USt. nach § 25a UStG; Umsatzsteuer nicht ausweisbar.</p>
+    </div>
+</article><article class="listing-card listing-card--vehicle" data-brand="Jaguar" data-model="E-Type" data-year="1966" data-mileage="64200" data-availability="reserved" data-sortyear="1966" data-cond="used" data-powertrain="ICE" data-body="convertible" data-fuel="petrol" data-transmission="manual" data-steering="left" data-market="EU" data-reg_status="known" data-text="jaguar e-type e-type series 1 4.2 roadster  series-1-roadster, linkslenker, restauriert in opalescent silver blue.">
+    <a class="listing-card__media" href="fahrzeug-jaguar-e-type-series-1-roadster.html" aria-label="E-Type Series 1 4.2 Roadster"><div class="art-placeholder art-placeholder--vehicle" aria-label="Fotos folgen"><span class="art-placeholder__shape" aria-hidden="true"><i></i><b></b></span><span class="art-placeholder__caption">Fotos folgen</span></div><span class="status status--reserved">Reserviert</span><span class="media-arrow" aria-hidden="true">↗</span></a>
+    <div class="listing-card__body">
+        <p class="eyebrow">Jaguar</p>
+        <h3><a href="fahrzeug-jaguar-e-type-series-1-roadster.html">E-Type Series 1 4.2 Roadster</a></h3>
+        <p class="listing-card__facts">Erstzul. 1966 · 64.200 km</p>
+        <div class="listing-card__bottom"><span class="price">Preis auf Anfrage</span><a class="text-link" href="fahrzeug-jaguar-e-type-series-1-roadster.html">Details ansehen<span aria-hidden="true">↗</span></a></div>
+        
+    </div>
+</article><article class="listing-card listing-card--vehicle" data-brand="BMW" data-model="M5 (E39)" data-price="64900" data-year="2001" data-mileage="141000" data-availability="incoming" data-sortyear="2001" data-cond="used" data-powertrain="ICE" data-body="sedan" data-fuel="petrol" data-transmission="manual" data-steering="left" data-market="EU" data-reg_status="known" data-text="bmw m5 (e39) m5 (e39), le mans blue  e39 m5 mit s62-v8 und schaltgetriebe, zulauf aus langjährigem vorbesitz.">
+    <a class="listing-card__media" href="fahrzeug-bmw-m5-e39.html" aria-label="M5 (E39), Le Mans Blue"><div class="art-placeholder art-placeholder--vehicle" aria-label="Fotos folgen"><span class="art-placeholder__shape" aria-hidden="true"><i></i><b></b></span><span class="art-placeholder__caption">Fotos folgen</span></div><span class="status status--incoming">Im Zulauf</span><span class="media-arrow" aria-hidden="true">↗</span></a>
+    <div class="listing-card__body">
+        <p class="eyebrow">BMW</p>
+        <h3><a href="fahrzeug-bmw-m5-e39.html">M5 (E39), Le Mans Blue</a></h3>
+        <p class="listing-card__facts">Erstzul. 2001 · 141.000 km</p>
+        <div class="listing-card__bottom"><span class="price">64.900 €</span><a class="text-link" href="fahrzeug-bmw-m5-e39.html">Details ansehen<span aria-hidden="true">↗</span></a></div>
+        <p class="lc-price-note">Preis inkl. USt. nach § 25a UStG; Umsatzsteuer nicht ausweisbar.</p>
+    </div>
+</article><article class="listing-card listing-card--vehicle" data-brand="Porsche" data-model="Taycan" data-price="214800" data-mileage="18" data-availability="available" data-sortyear="2026" data-cond="new" data-powertrain="BEV" data-body="sedan" data-transmission="single_speed" data-steering="left" data-market="EU" data-reg_status="unregistered" data-text="porsche taycan taycan turbo s, new vehicle  nicht zugelassenes neufahrzeug, sofort verfügbar, mit performance batterie plus.">
+    <a class="listing-card__media" href="fahrzeug-porsche-taycan-turbo-s-neuwagen.html" aria-label="Taycan Turbo S, new vehicle"><div class="art-placeholder art-placeholder--vehicle" aria-label="Fotos folgen"><span class="art-placeholder__shape" aria-hidden="true"><i></i><b></b></span><span class="art-placeholder__caption">Fotos folgen</span></div><span class="status status--available">Verfügbar</span><span class="media-arrow" aria-hidden="true">↗</span></a>
+    <div class="listing-card__body">
+        <p class="eyebrow">Porsche</p>
+        <h3><a href="fahrzeug-porsche-taycan-turbo-s-neuwagen.html">Taycan Turbo S, new vehicle</a></h3>
+        <p class="listing-card__facts">18 km</p>
+        <div class="listing-card__bottom"><span class="price">214.800 €</span><a class="text-link" href="fahrzeug-porsche-taycan-turbo-s-neuwagen.html">Details ansehen<span aria-hidden="true">↗</span></a></div>
+        <p class="lc-price-note">Preis inkl. 19 % USt., auf der Rechnung ausgewiesen.</p><p class="lc-consumption-note">Taycan Turbo S: Stromverbrauch kombiniert 20,4–22,5 kWh/100 km; CO₂-Emissionen kombiniert 0 g/km; CO₂-Klasse A. Werte ermittelt nach WLTP. Demonstrationswerte für diese Vorschau — keine amtliche Angabe.</p>
+    </div>
+</article></div>
+            <div class="empty-state" data-empty hidden><span class="empty-symbol" aria-hidden="true">∅</span><h2>Keine passenden Ergebnisse.</h2><p>Erweitern Sie Ihre Suche oder setzen Sie die Filter zurück.</p><a class="button button--outline" href="automobile.html" data-clear>Zurücksetzen</a></div>
+        </section>
+    </div>
+</main><section class="conversation-band"><div class="container conversation-inner">
+<div><p class="eyebrow">Kontakt</p><h2>Ein guter Anfang.</h2></div>
+<div><p>Etwas hat Ihr Interesse geweckt? Fragen Sie nach Details, Verfügbarkeit und den nächsten Schritten.</p><div class="button-row"><a class="button" href="anfrage.html">Anfrage senden<span aria-hidden="true">↗</span></a><a class="button button--outline" href="#" data-whatsapp="Guten Tag, ich habe eine Anfrage." aria-label="WhatsApp"><span class="lc-whatsapp-icon" aria-hidden="true"></span><span class="lc-whatsapp-label">WhatsApp</span><span class="lc-external-arrow" aria-hidden="true">↗</span></a></div></div>
+</div></section>
+<footer class="site-footer">
+    <div class="container footer-top">
+        <div><a class="wordmark" href="index.html">Atelier Collection<span class="wordmark__dot" aria-hidden="true"></span></a><p class="footer-tagline">Uhren &amp; Automobile, München</p></div>
+        <nav aria-label="DIE AKTUELLE AUSWAHL"><a href="uhren.html">Uhren</a><a href="automobile.html">Automobile</a><a href="anfrage.html">Anfrage senden</a></nav>
+        <nav aria-label="Über uns"><a href="ueber-uns.html">Über uns</a><a href="kontakt.html">Kontakt</a><a href="mailto:kontakt@atelier-collection.example">kontakt@atelier-collection.example</a></nav>
+    </div>
+    <div class="container lc-company-footer"><p><a href="kontakt.html#company-details">Unternehmensangaben</a></p><a class="lc-footer-whatsapp" href="#" data-whatsapp="Guten Tag, ich habe eine Anfrage." aria-label="WhatsApp"><span class="lc-whatsapp-icon" aria-hidden="true"></span><span class="lc-whatsapp-label">WhatsApp</span><span class="lc-external-arrow" aria-hidden="true">↗</span></a></div>
+    <div class="container footer-bottom"><span>© 2026 Atelier Collection</span><div><a href="datenschutz.html">Datenschutz</a><a href="cookies.html">Cookies</a><a href="rechtliche-informationen.html">Rechtliche Informationen</a></div></div>
+</footer>
+<script src="../assets/catalog.js"></script>
+<script src="../assets/catalog-filters.js"></script>
+<script src="../assets/preview.js"></script>
+</body>
+</html>

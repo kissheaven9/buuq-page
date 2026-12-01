@@ -1,0 +1,45 @@
+/* Minimal product silhouettes: Royal Oak and Rolls-Royce Boat Tail. */
+.gate-illustration {
+  position: absolute;
+  display: block;
+  transform-origin: center;
+  transition: transform .85s cubic-bezier(.2, .65, .25, 1);
+}
+.gate-illustration > svg { display: block; width: 100%; height: auto; overflow: visible; }
+.gate-art--watch .gate-illustration {
+  width: min(calc(22% + 82px), 52%);
+  top: 3%;
+  right: 8%;
+  transform: rotate(-21deg);
+  filter: drop-shadow(14px 20px 14px rgba(30,40,20,.18));
+}
+.gate-art--vehicle .gate-illustration { width: 500px; max-width: 100%; top: 82px; right: 7px; transform: translateX(0); }
+.collection-gate:focus-visible .gate-art--watch .gate-illustration { transform: translateY(-5px) rotate(-15deg) scale(1.025); }
+.collection-gate:focus-visible .gate-art--vehicle .gate-illustration { transform: translateX(-7px); }
+@media (hover: hover) and (pointer: fine) {
+  .collection-gate:hover .gate-art--watch .gate-illustration { transform: translateY(-5px) rotate(-15deg) scale(1.025); }
+  .collection-gate:hover .gate-art--vehicle .gate-illustration { transform: translateX(-7px); }
+}
+@media (min-width: 1500px) {
+  .gate-art--vehicle .gate-illustration { width: 550px; right: 20px; top: 78px; }
+}
+@media (max-width: 1150px) {
+  .gate-art--vehicle .gate-illustration { width: 420px; right: -5px; top: 94px; }
+}
+@media (max-width: 860px) {
+  .gate-art--vehicle .gate-illustration { width: 355px; right: -12px; top: 86px; }
+}
+@media (max-width: 680px) {
+  /* The growing, rotated bracelet needs more room above the copy on wide phones. */
+  .collection-gate--watch { min-height: clamp(340px, calc(36vw + 230px), 480px); }
+  .collection-gate--vehicle { min-height: clamp(340px, calc(28vw + 212px), 404px); }
+  .gate-art--vehicle .gate-illustration { width: 92%; right: 4%; top: 66px; }
+}
+@media (max-width: 380px) {
+  .gate-art--vehicle .gate-illustration { width: 96%; right: 2%; top: 66px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gate-illustration { transition: none; }
+  .collection-gate:is(:hover, :focus-visible) .gate-art--watch .gate-illustration { transform: rotate(-21deg); }
+  .collection-gate:is(:hover, :focus-visible) .gate-art--vehicle .gate-illustration { transform: translateX(0); }
+}

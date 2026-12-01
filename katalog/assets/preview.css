@@ -1,0 +1,14 @@
+/* Nur Vorschau: WhatsApp-Dialog und Formular-Rückmeldung. */
+[hidden]{display:none!important}
+.lc-preview-dialog{position:fixed;inset:0;background:rgba(36,39,33,.55);display:none;place-items:center;z-index:200;padding:24px}
+.lc-preview-dialog.is-open{display:grid}
+.lc-preview-dialog__box{background:var(--paper);max-width:520px;padding:32px;border:1px solid var(--line)}
+.lc-preview-dialog__hint{font-size:12px;line-height:1.8;color:var(--muted)}
+.lc-preview-dialog__message{font-size:13px;line-height:1.8;background:var(--soft);padding:16px;overflow-wrap:anywhere;margin-bottom:24px}
+.lc-form-success{font-size:13px;line-height:1.8;background:var(--white);border:1px solid #cdd2c3;padding:20px}
+.lc-form-success span{font-size:11px;color:var(--muted)}
+.lc-preview-form [aria-invalid=true]{border-color:#9d3f3f!important}
+.lc-energy-label__placeholder{border:1px dashed #c3c8b8;padding:20px;font-size:12px;line-height:1.8;color:var(--muted)}
+.lc-energy-label__placeholder p{margin:0}
+.forminator-required{color:#9d3f3f}
+.company-monogram span{font-family:var(--serif);font-size:44px}
