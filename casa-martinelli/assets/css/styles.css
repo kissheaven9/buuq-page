@@ -219,7 +219,7 @@ html.js .hero__bild img { animation: heroZoom 1.7s ease-out both; }
   .hero::before {
     background: linear-gradient(180deg, rgba(9, 14, 20, .62) 0%, rgba(9, 14, 20, .42) 44%, rgba(9, 14, 20, .82) 100%);
   }
-  .hero__bild img { object-position: 58% 58%; }
+  .hero__bild img { object-position: 46% 28%; }
   .hero__jahre { display: grid; gap: 12px; }
   .hero__jahre li { padding: 0; border-left: 0; }
   .hero__jahre li + li { padding-top: 12px; border-top: 1px solid rgba(255, 255, 255, .3); }
