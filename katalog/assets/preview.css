@@ -1,5 +1,8 @@
 /* Nur Vorschau: WhatsApp-Dialog und Formular-Rückmeldung. */
 [hidden]{display:none!important}
+/* Wrapper des Sprachwechsels bleibt unsichtbar fuer das Theme-CSS. */
+span.lc-i18n{all:unset!important;display:inline!important}
+h1,h2,h3{overflow-wrap:anywhere;hyphens:auto}
 .lc-preview-dialog{position:fixed;inset:0;background:rgba(36,39,33,.55);display:none;place-items:center;z-index:200;padding:24px}
 .lc-preview-dialog.is-open{display:grid}
 .lc-preview-dialog__box{background:var(--paper);max-width:520px;padding:32px;border:1px solid var(--line)}

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Каталог часов и авто — об этой версии</title>
+<style>
+:root{--paper:#faf9f6;--ink:#242721;--muted:#6c7068;--line:#dedfd7;--soft:#eeeee7;--accent:#657354}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.65 -apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:48px 16px 80px}
+h1{font:400 clamp(28px,6vw,40px)/1.1 Georgia,serif;letter-spacing:-.03em;margin:0 0 8px}
+h2{font:400 clamp(21px,4.5vw,26px)/1.2 Georgia,serif;letter-spacing:-.02em;margin:44px 0 14px}
+p{margin:0 0 14px}
+.lead{color:var(--muted);margin-bottom:28px}
+.open{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;padding:13px 22px;margin-bottom:8px}
+table{border-collapse:collapse;width:100%;margin-top:10px}
+td{border-top:1px solid var(--line);padding:13px 8px 13px 0;vertical-align:top}
+td+td{width:46px;text-align:center;font-size:13px}
+a{color:var(--accent)}
+.hint{color:var(--muted);font-size:12.5px}
+.box{background:var(--soft);padding:18px 20px;margin:18px 0}
+ul{margin:0 0 14px;padding-left:20px}
+li{margin-bottom:7px}
+.warn{border-left:3px solid #9d3f3f;padding-left:16px}
+code{background:#fff;border:1px solid var(--line);padding:1px 5px;font-size:13px;overflow-wrap:anywhere}
+</style>
+</head>
+<body><div class="wrap">
+<h1>Каталог часов и автомобилей</h1>
+<p class="lead">Статическая версия для просмотра: вёрстка, стили, тексты интерфейса и правовые страницы взяты прямо из переданного архива. Ни WordPress, ни сервер не нужны.</p>
+<p><a class="open" href="index.html">Открыть сайт →</a></p>
+
+<h2>Языки</h2>
+<p>В шапке три кнопки — <strong>RU / DE / EN</strong>. Текст меняется сразу, без перезагрузки, выбор запоминается в браузере, как на твоих сайтах.</p>
+<p>Русский добавлен, чтобы ты могла прочитать наполнение. На настоящем сайте для Германии останутся немецкий и английский — русский в каталоге для немецкого рынка не нужен.</p>
+<p>Правовые страницы по-русски показывают только краткое содержание: это юридически значимые документы для Германии, перевод не имеет силы. Полный текст — в DE и EN.</p>
+
+<h2>Что здесь настоящее</h2>
+<ul>
+<li>Весь дизайн, типографика, сетка и адаптив — файлы темы <code>wp-content/themes/catalog</code> без изменений.</li>
+<li>Все надписи интерфейса на EN и DE — из словарей проекта, слово в слово.</li>
+<li>Правовые страницы — полный текст из <code>legal-copy.php</code>, вместе с плашкой «Vorschau» и пометками «Wird ergänzt». Так сайт и выглядит, пока владелец не подтвердил данные фирмы.</li>
+<li>Иллюстрации на главной — SVG из темы (Royal Oak и Boat Tail, выбор владельца).</li>
+</ul>
+
+<h2 class="warn">Что придумано мной</h2>
+<ul>
+<li><strong>Все 11 лотов</strong> — демонстрационные. В архиве нет ни одного товара и ни одной фотографии.</li>
+<li>Профиль компании «Atelier Collection», адрес, телефон и e-mail — заглушки. Реальных данных в архиве тоже нет.</li>
+<li>Русский перевод интерфейса и лотов — мой, в проекте его не было.</li>
+<li>Значения расхода и CO₂ у нового Porsche — демонстрационные, не официальные.</li>
+<li>Поля формы заявки — реконструкция: сама форма собирается в плагине Forminator уже на сервере, в архив она не входит.</li>
+<li>Серые «часы» и «машины» вместо фото — это штатная заглушка темы, она включается, когда фотографий нет.</li>
+</ul>
+
+<h2>Что работает по-настоящему</h2>
+<ul>
+<li>Фильтры, сортировка, счётчик найденного, сброс, «ничего не найдено» — всё считается в браузере.</li>
+<li>Переключение RU / DE / EN на каждой странице, мобильное меню, поиск.</li>
+<li>Форма проверяет обязательные поля и даёт ответ. Ничего не отправляется.</li>
+<li>Кнопки WhatsApp показывают текст, который на живом сайте ушёл бы продавцу вместе со ссылкой на лот.</li>
+</ul>
+
+<h2>Страницы</h2>
+<p class="hint">Ссылка на название открывает страницу на выбранном ранее языке; RU / DE / EN — сразу на нужном.</p>
+<table><tr><td><a href="index.html"><strong>Главная</strong></a><br><span class="hint">Первый экран, два входа в коллекции, по три свежих лота, блок обращения</span></td><td><a href="index.html?lang=ru">RU</a></td><td><a href="index.html?lang=de">DE</a></td><td><a href="index.html?lang=en">EN</a></td></tr><tr><td><a href="watches.html"><strong>Каталог часов</strong></a><br><span class="hint">Фильтры, сортировка, статусы, счётчик — работают</span></td><td><a href="watches.html?lang=ru">RU</a></td><td><a href="watches.html?lang=de">DE</a></td><td><a href="watches.html?lang=en">EN</a></td></tr><tr><td><a href="cars.html"><strong>Каталог автомобилей</strong></a><br><span class="hint">То же плюс пробег и фильтры по технике</span></td><td><a href="cars.html?lang=ru">RU</a></td><td><a href="cars.html?lang=de">DE</a></td><td><a href="cars.html?lang=en">EN</a></td></tr><tr><td><a href="watch-royal-oak-jumbo-extra-thin-15202st.html"><strong>Лот: часы</strong></a><br><span class="hint">Галерея, цена, характеристики, форма заявки</span></td><td><a href="watch-royal-oak-jumbo-extra-thin-15202st.html?lang=ru">RU</a></td><td><a href="watch-royal-oak-jumbo-extra-thin-15202st.html?lang=de">DE</a></td><td><a href="watch-royal-oak-jumbo-extra-thin-15202st.html?lang=en">EN</a></td></tr><tr><td><a href="car-porsche-911-993-carrera-4s.html"><strong>Лот: автомобиль с пробегом</strong></a><br><span class="hint">Пробег, история, данные изготовителя</span></td><td><a href="car-porsche-911-993-carrera-4s.html?lang=ru">RU</a></td><td><a href="car-porsche-911-993-carrera-4s.html?lang=de">DE</a></td><td><a href="car-porsche-911-993-carrera-4s.html?lang=en">EN</a></td></tr><tr><td><a href="car-porsche-taycan-turbo-s-neuwagen.html"><strong>Лот: новый автомобиль</strong></a><br><span class="hint">Блок WLTP/CO₂ и место под энергоэтикетку — требование Pkw-EnVKV</span></td><td><a href="car-porsche-taycan-turbo-s-neuwagen.html?lang=ru">RU</a></td><td><a href="car-porsche-taycan-turbo-s-neuwagen.html?lang=de">DE</a></td><td><a href="car-porsche-taycan-turbo-s-neuwagen.html?lang=en">EN</a></td></tr><tr><td><a href="watch-santos-dumont-wssa0022.html"><strong>Лот: продан</strong></a><br><span class="hint">Как меняется страница после продажи</span></td><td><a href="watch-santos-dumont-wssa0022.html?lang=ru">RU</a></td><td><a href="watch-santos-dumont-wssa0022.html?lang=de">DE</a></td><td><a href="watch-santos-dumont-wssa0022.html?lang=en">EN</a></td></tr><tr><td><a href="watch-nautilus-5711-1a-010.html"><strong>Лот: забронирован</strong></a><br><span class="hint">Цена по запросу, статус «забронировано»</span></td><td><a href="watch-nautilus-5711-1a-010.html?lang=ru">RU</a></td><td><a href="watch-nautilus-5711-1a-010.html?lang=de">DE</a></td><td><a href="watch-nautilus-5711-1a-010.html?lang=en">EN</a></td></tr><tr><td><a href="car-bmw-m5-e39.html"><strong>Лот: ожидается</strong></a><br><span class="hint">Позиция в пути, показ только дистанционно</span></td><td><a href="car-bmw-m5-e39.html?lang=ru">RU</a></td><td><a href="car-bmw-m5-e39.html?lang=de">DE</a></td><td><a href="car-bmw-m5-e39.html?lang=en">EN</a></td></tr><tr><td><a href="about.html"><strong>О компании</strong></a><br><span class="hint">Профиль, специализация, процесс обращения</span></td><td><a href="about.html?lang=ru">RU</a></td><td><a href="about.html?lang=de">DE</a></td><td><a href="about.html?lang=en">EN</a></td></tr><tr><td><a href="contact.html"><strong>Контакты</strong></a><br><span class="hint">Адрес, часы, данные фирмы, форма</span></td><td><a href="contact.html?lang=ru">RU</a></td><td><a href="contact.html?lang=de">DE</a></td><td><a href="contact.html?lang=en">EN</a></td></tr><tr><td><a href="request.html"><strong>Форма заявки</strong></a><br><span class="hint">Отдельная страница обращения</span></td><td><a href="request.html?lang=ru">RU</a></td><td><a href="request.html?lang=de">DE</a></td><td><a href="request.html?lang=en">EN</a></td></tr><tr><td><a href="privacy.html"><strong>Конфиденциальность</strong></a><br><span class="hint">Политика по GDPR из проекта</span></td><td><a href="privacy.html?lang=ru">RU</a></td><td><a href="privacy.html?lang=de">DE</a></td><td><a href="privacy.html?lang=en">EN</a></td></tr><tr><td><a href="cookies.html"><strong>Cookies</strong></a><br><span class="hint">Почему нет баннера согласия (§ 25 TDDDG)</span></td><td><a href="cookies.html?lang=ru">RU</a></td><td><a href="cookies.html?lang=de">DE</a></td><td><a href="cookies.html?lang=en">EN</a></td></tr><tr><td><a href="legal.html"><strong>Правовая информация</strong></a><br><span class="hint">Выходные данные по § 5 DDG</span></td><td><a href="legal.html?lang=ru">RU</a></td><td><a href="legal.html?lang=de">DE</a></td><td><a href="legal.html?lang=en">EN</a></td></tr><tr><td><a href="search.html"><strong>Поиск</strong></a><br><span class="hint">Результаты по двум разделам</span></td><td><a href="search.html?lang=ru">RU</a></td><td><a href="search.html?lang=de">DE</a></td><td><a href="search.html?lang=en">EN</a></td></tr><tr><td><a href="404.html"><strong>404</strong></a><br><span class="hint">Страница ненайденного адреса</span></td><td><a href="404.html?lang=ru">RU</a></td><td><a href="404.html?lang=de">DE</a></td><td><a href="404.html?lang=en">EN</a></td></tr></table>
+
+<div class="box"><p style="margin:0">Сайт закрыт от поисковиков (<code>noindex</code>) — как и на живом сервере, пока владелец не подтвердит данные фирмы.</p></div>
+</div></body>
+</html>

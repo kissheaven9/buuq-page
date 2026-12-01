@@ -1,6 +1,11 @@
 /* Nur für die statische Vorschau: ersetzt serverseitige Filter, Formulare und WhatsApp-Weitergabe. */
 (() => {
   'use strict';
+  const T = window.LC_I18N || {};
+  const tx = (key) => {
+    const row = T[key];
+    return row ? (row[document.documentElement.lang] || row.en) : '';
+  };
   const DATA = {movement:'mov', case_material:'caseMat', box:'box', papers:'papers', condition:'cond',
     powertrain:'powertrain', body_type:'body', fuel:'fuel', transmission:'transmission',
     steering:'steering', market_spec:'market', registration_status:'regStatus'};
@@ -20,7 +25,7 @@
       dialog.innerHTML = '<div class="lc-preview-dialog__box" role="dialog" aria-modal="true" aria-label="WhatsApp">'
         + '<p class="eyebrow">WhatsApp</p><p class="lc-preview-dialog__hint"></p>'
         + '<p class="lc-preview-dialog__message"></p>'
-        + '<button class="button button--outline" type="button">' + (document.documentElement.lang === 'de' ? 'Schließen' : 'Close') + '</button></div>';
+        + '<button class="button button--outline" type="button"></button></div>';
       document.body.appendChild(dialog);
       dialog.addEventListener('click', (event) => {
         if (event.target === dialog || event.target.tagName === 'BUTTON') dialog.classList.remove('is-open');
@@ -29,9 +34,8 @@
         if (event.key === 'Escape') dialog.classList.remove('is-open');
       });
     }
-    dialog.querySelector('.lc-preview-dialog__hint').textContent = document.documentElement.lang === 'de'
-      ? 'In der Vorschau öffnet sich WhatsApp nicht. Auf der echten Seite wird dieser Text vorbereitet an die Nummer des Händlers gesendet:'
-      : 'WhatsApp does not open in this preview. On the live site this text is prepared for the dealer’s number:';
+    dialog.querySelector('.lc-preview-dialog__hint').textContent = tx('ms.dialog_hint#t');
+    dialog.querySelector('button').textContent = tx('ms.dialog_close#t');
     dialog.querySelector('.lc-preview-dialog__message').textContent = message;
     dialog.classList.add('is-open');
     dialog.querySelector('button').focus();
@@ -89,11 +93,9 @@
       if (!field) return name;
       const label = field.closest('label');
       if (!label) return name;
-      return Array.from(label.childNodes)
-        .filter((node) => node.nodeType === Node.TEXT_NODE)
-        .map((node) => node.textContent)
-        .join(' ')
-        .trim();
+      const clone = label.cloneNode(true);
+      clone.querySelectorAll('select, input, textarea, button').forEach((node) => node.remove());
+      return clone.textContent.replace(/\s+/g, ' ').trim();
     };
     const shownLabel = (name) => {
       const field = form.elements.namedItem(name);
@@ -201,5 +203,14 @@
       });
     });
     apply();
+
+    document.addEventListener('lc:lang', () => {
+      const model = form.elements.namedItem('model');
+      const brand = form.elements.namedItem('brand');
+      if (model && model.options.length && model.options[0].value === '') {
+        model.options[0].textContent = brand && brand.value ? model.dataset.all : model.dataset.choose;
+      }
+      apply();
+    });
   });
 })();
