@@ -62,9 +62,11 @@
 /* Der Textkasten haengt am Videobild, nicht an der Buehne: hochkant liegt das Bild
    mit schmalem Rand darin, sonst stuende die Schrift ueber dem Rand. */
 .cine--on .cine__copy--shown {
-  position: fixed; bottom: auto;
+  position: fixed; bottom: auto; right: auto;
   top: var(--cine-view-top, var(--cine-hdr));
   height: var(--cine-view-height, var(--cine-stage));
+  left: var(--cine-view-left, 0px);
+  width: var(--cine-view-width, 100%);
 }
 
 @keyframes cine-copy-in { from { opacity: 0; transform: translateY(18px); } to { opacity: var(--cine-copy, 1); transform: none; } }
@@ -117,6 +119,8 @@
   .cine__cue a { font-size: 8px; gap: 10px; }
   /* Die Ecken-Pfeile sind auf dem Telefon zu gross und wirken wie Emoji. */
   .collection-gates .gate-plus { display: none; }
+  /* Scroll-Hinweis gehoert zum Zeigegeraet, auf dem Telefon stoert er nur. */
+  .cine__cue { display: none; }
   /* Querformat statt Quadrat: sonst zoomt das Standbild so weit hinein, dass die Uhr
      die ganze Karte fuellt und unter der Beschriftung liegt. */
   .cine--on ~ .collection-gates .collection-gate { min-height: 268px; }
@@ -146,8 +150,12 @@
   .cine__copy--shown::before {
     background: linear-gradient(to bottom, rgba(8,9,11,.66) 0, rgba(8,9,11,.3) 26%, rgba(8,9,11,0) 46%);
   }
-  .cine__copy--shown > .container { padding-top: 26px; justify-content: flex-start; }
-  .cine__copy--shown h1 { font-size: clamp(34px, 9.6vw, 52px); margin: 16px 0 14px; max-width: 13ch; }
-  .cine__copy--shown .cine__intro { font-size: 12.5px; line-height: 1.75; max-width: 300px; }
-  .cine__copy--shown .cine__line { gap: 14px; }
+  .cine__copy--shown > .container {
+    width: calc(100% - 40px); padding-top: 24px; justify-content: flex-start; text-align: center;
+  }
+  .cine__copy--shown .cine__line { gap: 12px; }
+  .cine__copy--shown h1 {
+    font-size: clamp(32px, 8.6vw, 48px); margin: 14px auto 12px; max-width: 14ch;
+  }
+  .cine__copy--shown .cine__intro { font-size: 12.5px; line-height: 1.75; max-width: 30ch; margin-inline: auto; }
 }
