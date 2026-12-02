@@ -1,4 +1,10 @@
-/* Nur Vorschau: WhatsApp-Dialog und Formular-Rückmeldung. */
+/* Nur Vorschau: WhatsApp-Dialog, Formular-Rückmeldung, schlankere Kopfzeile. */
+/* Kopfzeile niedriger als im Thema (100 px): der erste Bildschirm bekommt die Höhe. */
+.header-row{min-height:72px}
+.wordmark{font-size:23px}
+html{scroll-padding-top:86px}
+@media(max-width:860px){.header-row{min-height:64px}}
+@media(max-width:680px){.header-row{min-height:58px}.wordmark{font-size:21px}html{scroll-padding-top:70px}}
 [hidden]{display:none!important}
 /* Wrapper des Sprachwechsels bleibt unsichtbar fuer das Theme-CSS. */
 span.lc-i18n{all:unset!important;display:inline!important}

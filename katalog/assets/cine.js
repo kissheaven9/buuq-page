@@ -15,7 +15,9 @@
     cueOut: 0.1,           // Anteil des Scroll-Wegs, bis der Scroll-Hinweis weg ist
     gateIn: [0.45, 0.9],   // Uhren-Karte blendet in diesem Abschnitt des Uebergangs auf
     photoIn: [0.84, 0.9],  // Standbild der Automobil-Karte (liegt da unter dem Video)
-    videoOut: [0.9, 1]     // Video blendet in die Karte aus
+    videoOut: [0.9, 1],    // Video blendet in die Karte aus
+    maxZoom: 1.45          // bei "cover": hoechstens so viel Breite wegschneiden
+                           // (1.45 = mindestens 69 % des Bildes bleibt sichtbar)
   };
 
   var section = document.querySelector('[data-cine]');
@@ -42,8 +44,10 @@
 
   var portraitQuery = window.matchMedia(section.getAttribute('data-portrait-query') || '(max-aspect-ratio: 85/100)');
   var sources = {
-    portrait: {src: section.getAttribute('data-video-portrait'), rect: numbers(section.getAttribute('data-rect-portrait')), ar: 9 / 16},
-    landscape: {src: section.getAttribute('data-video-landscape'), rect: numbers(section.getAttribute('data-rect-landscape')), ar: 16 / 9}
+    portrait: {src: section.getAttribute('data-video-portrait'), rect: numbers(section.getAttribute('data-rect-portrait')),
+               fit: section.getAttribute('data-fit-portrait') || 'contain', ar: 9 / 16},
+    landscape: {src: section.getAttribute('data-video-landscape'), rect: numbers(section.getAttribute('data-rect-landscape')),
+                fit: section.getAttribute('data-fit-landscape') || 'contain', ar: 2200 / 940}
   };
 
   function numbers(value) {
@@ -73,7 +77,8 @@
   var mode = '';
   var ready = false;
   var scrubEnd = 0;
-  var box = {x: 0, y: 0, w: 0, h: 0};
+  var box = {x: 0, y: 0, w: 0, h: 0};   // das ganze Videobild (bei "cover" groesser als der Bildschirm)
+  var view = {x: 0, y: 0, w: 0, h: 0};  // was davon am Anfang zu sehen ist
   var geometry = {header: 0, stage: 0, scrub: 0, hand: 0, width: 0, height: 0};
   var smooth = 0;
   var running = false;
@@ -147,14 +152,25 @@
     root.style.setProperty('--cine-hand', geometry.hand + 'px');
     load(portrait ? 'portrait' : 'landscape');
     var ratio = (video.videoWidth && video.videoHeight) ? video.videoWidth / video.videoHeight : sources[mode].ar;
-    var w = Math.min(width, geometry.stage * ratio);
+    var cover = sources[mode].fit === 'cover';
+    var w = cover
+      ? Math.min(Math.max(width, geometry.stage * ratio), width * TUNING.maxZoom)
+      : Math.min(width, geometry.stage * ratio);
     var h = w / ratio;
     box = {x: (width - w) / 2, y: geometry.header + (geometry.stage - h) / 2, w: w, h: h};
+    // Sichtbar ist, was Videobild und Buehne gemeinsam haben: bei "cover" die ganze
+    // Buehne, bei "contain" (und bei gedeckeltem Zoom) das Bild mit schmalem Rand.
+    view = {
+      x: Math.max(box.x, 0),
+      y: Math.max(box.y, geometry.header),
+      w: Math.min(box.x + w, width) - Math.max(box.x, 0),
+      h: Math.min(box.y + h, geometry.header + geometry.stage) - Math.max(box.y, geometry.header)
+    };
     frame.style.left = box.x + 'px';
     frame.style.top = box.y + 'px';
     frame.style.width = w + 'px';
     frame.style.height = h + 'px';
-    if (cue) cue.style.bottom = Math.max(14, Math.round(height - (box.y + h) + 24)) + 'px';
+    if (cue) cue.style.bottom = Math.max(14, Math.round(height - (view.y + view.h) + 24)) + 'px';
     return true;
   }
 
@@ -198,30 +214,28 @@
     root.style.setProperty('--cine-gate', String(round(gate * gate * (3 - 2 * gate))));
     root.style.setProperty('--cine-photo', String(round(span(q, TUNING.photoIn[0], TUNING.photoIn[1]))));
 
-    if (q <= 0) {
-      frame.style.transform = 'translate3d(0,0,0)';
-      frame.style.clipPath = 'none';
-      frame.style.opacity = '1';
-    } else {
-      var e = q * q * (3 - 2 * q);
-      var rect = sources[mode].rect;
-      var rx = rect[0] * box.w, ry = rect[1] * box.h;
-      var rw = (rect[2] - rect[0]) * box.w, rh = (rect[3] - rect[1]) * box.h;
-      var card = target.getBoundingClientRect();
-      var scale = lerp(1, Math.max(card.width / rw, card.height / rh), e);
-      var focusX = lerp(box.w / 2, rx + rw / 2, e);
-      var focusY = lerp(box.h / 2, ry + rh / 2, e);
-      var vx = lerp(box.x, card.left, e), vy = lerp(box.y, card.top, e);
-      var vw = lerp(box.w, card.width, e), vh = lerp(box.h, card.height, e);
-      var tx = (vx + vw / 2) - (box.x + focusX * scale);
-      var ty = (vy + vh / 2) - (box.y + focusY * scale);
-      var left = (vx - box.x - tx) / scale, top = (vy - box.y - ty) / scale;
-      var cw = vw / scale, ch = vh / scale;
-      frame.style.transform = 'translate3d(' + tx.toFixed(2) + 'px,' + ty.toFixed(2) + 'px,0) scale(' + scale.toFixed(4) + ')';
-      frame.style.clipPath = 'inset(' + top.toFixed(2) + 'px ' + (box.w - left - cw).toFixed(2) + 'px '
-        + (box.h - top - ch).toFixed(2) + 'px ' + left.toFixed(2) + 'px)';
-      frame.style.opacity = String(round(1 - span(q, TUNING.videoOut[0], TUNING.videoOut[1])));
-    }
+    var e = q <= 0 ? 0 : q * q * (3 - 2 * q);
+    var rect = sources[mode].rect;
+    var rx = rect[0] * box.w, ry = rect[1] * box.h;
+    var rw = (rect[2] - rect[0]) * box.w, rh = (rect[3] - rect[1]) * box.h;
+    // Ziel ist die Karte; vor dem Uebergang ist das Ziel der sichtbare Ausschnitt selbst.
+    var card = e > 0 ? target.getBoundingClientRect() : null;
+    var cardLeft = card ? card.left : view.x, cardTop = card ? card.top : view.y;
+    var cardW = card ? card.width : view.w, cardH = card ? card.height : view.h;
+    var scale = lerp(1, Math.max(cardW / rw, cardH / rh), e);
+    // Startpunkt ist der sichtbare Ausschnitt, Ziel die Mitte des Kartenbildes.
+    var focusX = lerp(view.x - box.x + view.w / 2, rx + rw / 2, e);
+    var focusY = lerp(view.y - box.y + view.h / 2, ry + rh / 2, e);
+    var vx = lerp(view.x, cardLeft, e), vy = lerp(view.y, cardTop, e);
+    var vw = lerp(view.w, cardW, e), vh = lerp(view.h, cardH, e);
+    var tx = (vx + vw / 2) - (box.x + focusX * scale);
+    var ty = (vy + vh / 2) - (box.y + focusY * scale);
+    var left = (vx - box.x - tx) / scale, top = (vy - box.y - ty) / scale;
+    var cw = vw / scale, ch = vh / scale;
+    frame.style.transform = 'translate3d(' + tx.toFixed(2) + 'px,' + ty.toFixed(2) + 'px,0) scale(' + scale.toFixed(4) + ')';
+    frame.style.clipPath = 'inset(' + top.toFixed(2) + 'px ' + (box.w - left - cw).toFixed(2) + 'px '
+      + (box.h - top - ch).toFixed(2) + 'px ' + left.toFixed(2) + 'px)';
+    frame.style.opacity = String(round(1 - span(q, TUNING.videoOut[0], TUNING.videoOut[1])));
     return ready ? Math.abs(p * scrubEnd - smooth) > 0.004 : false;
   }
 

@@ -24,11 +24,12 @@
 <main id="main">
     <section class="cine" data-cine data-portrait-query="(max-aspect-ratio: 85/100)"
     data-video-landscape="assets/media/hero-desktop.mp4" data-video-portrait="assets/media/hero-mobile.mp4"
-    data-rect-landscape="0.44 0.38 1 1" data-rect-portrait="0 0.4 1 1">
+    data-rect-landscape="0.10 0.06 0.92 1" data-rect-portrait="0 0.4 1 1"
+    data-fit-landscape="cover" data-fit-portrait="contain">
     <div class="cine__plate" data-cine-plate>
-        <picture class="cine__still" data-cine-still><source media="(max-aspect-ratio: 85/100)" srcset="assets/media/hero-mobile-poster.jpg" width="810" height="1440"><img src="assets/media/hero-desktop-poster.jpg" width="1536" height="864" alt="" decoding="async" fetchpriority="high"></picture>
+        <picture class="cine__still" data-cine-still><source media="(max-aspect-ratio: 85/100)" srcset="assets/media/hero-mobile-poster.jpg" width="810" height="1440"><img src="assets/media/hero-desktop-poster.jpg" width="1920" height="820" alt="" decoding="async" fetchpriority="high"></picture>
     </div>
-    <div class="cine__copy screen-reader-text" data-cine-copy>
+    <div class="cine__copy screen-reader-text cine__copy--shown" data-cine-copy>
         <div class="container">
             <div class="cine__line"><p class="eyebrow" data-i18n="t.home_eyebrow">ЧАСЫ И АВТОМОБИЛИ</p><span class="fine-line" aria-hidden="true"></span><span class="edition">01 / 02</span></div>
             <h1 data-i18n="t.hero_title">Два мира. Один взгляд.</h1>
@@ -38,11 +39,11 @@
     <div class="cine__cue" data-cine-cue><div class="container"><a href="#collections"><span data-i18n="t.selection">ТЕКУЩАЯ ПОДБОРКА</span><span aria-hidden="true">↓</span></a></div></div>
 </section>
     <section class="collection-gates container" id="collections" aria-label="ТЕКУЩАЯ ПОДБОРКА" data-i18n-attr="aria-label=t.selection#a"><a class="collection-gate collection-gate--watch" href="watches.html">
-    <div class="gate-art gate-art--watch" aria-hidden="true"><span class="gate-photo"><picture><source media="(max-aspect-ratio: 85/100)" srcset="assets/media/gate-watch-mobile.jpg" width="900" height="929"><img src="assets/media/gate-watch-desktop.jpg" width="1100" height="1051" alt="" decoding="async" fetchpriority="high"></picture></span><span class="gate-orbit"></span><span class="gate-grid"></span></div>
+    <div class="gate-art gate-art--watch" aria-hidden="true"><span class="gate-photo"><img src="assets/media/gate-watch.jpg" width="1400" height="767" alt="" decoding="async" fetchpriority="low"></span><span class="gate-orbit"></span><span class="gate-grid"></span></div>
     <div class="gate-top"><span class="eyebrow">01 / <span class="lc-i18n" data-i18n="t.watches">Часы</span></span><span class="gate-plus" aria-hidden="true">↗</span></div>
     <div class="gate-copy"><h2 data-i18n="t.watches">Часы</h2><p data-i18n="t.watch_intro">Детали, которые стоит рассмотреть ближе.</p><span class="gate-link"><span class="lc-i18n" data-i18n="t.discover_watches">Смотреть часы</span><span aria-hidden="true">→</span></span></div>
 </a><a class="collection-gate collection-gate--vehicle" href="cars.html" data-cine-target>
-    <div class="gate-art gate-art--vehicle" aria-hidden="true"><span class="gate-photo"><picture><source media="(max-aspect-ratio: 85/100)" srcset="assets/media/gate-car-mobile.jpg" width="900" height="960"><img src="assets/media/gate-car-desktop.jpg" width="1200" height="747" alt="" decoding="async" fetchpriority="high"></picture></span><span class="gate-orbit"></span><span class="gate-grid"></span></div>
+    <div class="gate-art gate-art--vehicle" aria-hidden="true"><span class="gate-photo"><picture><source media="(max-aspect-ratio: 85/100)" srcset="assets/media/gate-car-mobile.jpg" width="900" height="960"><img src="assets/media/gate-car-desktop.jpg" width="1400" height="686" alt="" decoding="async" loading="lazy" fetchpriority="low"></picture></span><span class="gate-orbit"></span><span class="gate-grid"></span></div>
     <div class="gate-top"><span class="eyebrow">02 / <span class="lc-i18n" data-i18n="t.cars">Автомобили</span></span><span class="gate-plus" aria-hidden="true">↗</span></div>
     <div class="gate-copy"><h2 data-i18n="t.cars">Автомобили</h2><p data-i18n="t.car_intro">Присутствие иного рода.</p><span class="gate-link"><span class="lc-i18n" data-i18n="t.discover_cars">Смотреть автомобили</span><span aria-hidden="true">→</span></span></div>
 </a></section>
