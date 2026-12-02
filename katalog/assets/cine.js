@@ -170,6 +170,8 @@
     frame.style.top = box.y + 'px';
     frame.style.width = w + 'px';
     frame.style.height = h + 'px';
+    root.style.setProperty('--cine-view-top', Math.round(view.y) + 'px');
+    root.style.setProperty('--cine-view-height', Math.round(view.h) + 'px');
     if (cue) cue.style.bottom = Math.max(14, Math.round(height - (view.y + view.h) + 24)) + 'px';
     return true;
   }
