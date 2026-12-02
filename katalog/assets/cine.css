@@ -110,8 +110,8 @@
   .cine__plate { height: calc(100vh - 58px); height: var(--cine-stage, calc(100svh - 58px)); }
   .cine__cue { bottom: 18px; }
   .cine__cue a { font-size: 8px; gap: 10px; }
-  /* Das Video endet auf dem Automobil: auf dem Telefon steht diese Karte deshalb oben. */
-  .cine--on ~ .collection-gates .collection-gate--vehicle { order: -1; }
+  /* Die Ecken-Pfeile sind auf dem Telefon zu gross und wirken wie Emoji. */
+  .collection-gates .gate-plus { display: none; }
   /* Querformat statt Quadrat: sonst zoomt das Standbild so weit hinein, dass die Uhr
      die ganze Karte fuellt und unter der Beschriftung liegt. */
   .cine--on ~ .collection-gates .collection-gate { min-height: 268px; }
