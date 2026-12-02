@@ -16,7 +16,7 @@
     gateIn: [0.45, 0.9],   // Uhren-Karte blendet in diesem Abschnitt des Uebergangs auf
     photoIn: [0.84, 0.9],  // Standbild der Automobil-Karte (liegt da unter dem Video)
     videoOut: [0.9, 1],    // Video blendet in die Karte aus
-    maxZoom: 1.45          // bei "cover": hoechstens so viel Breite wegschneiden
+    maxZoom: 1.45          // hoechstens so viel Breite wegschneiden
                            // (1.45 = mindestens 69 % des Bildes bleibt sichtbar)
   };
 
@@ -43,11 +43,12 @@
   if (reduced.matches || thrifty || !('IntersectionObserver' in window)) return;
 
   var portraitQuery = window.matchMedia(section.getAttribute('data-portrait-query') || '(max-aspect-ratio: 85/100)');
+  // fill: 0 = Bild ganz zu sehen (Raender bleiben), 1 = Bildschirm gefuellt (seitlich beschnitten)
   var sources = {
     portrait: {src: section.getAttribute('data-video-portrait'), rect: numbers(section.getAttribute('data-rect-portrait')),
-               fit: section.getAttribute('data-fit-portrait') || 'contain', ar: 9 / 16},
+               fill: Number(section.getAttribute('data-fill-portrait')) || 0, ar: 9 / 16},
     landscape: {src: section.getAttribute('data-video-landscape'), rect: numbers(section.getAttribute('data-rect-landscape')),
-                fit: section.getAttribute('data-fit-landscape') || 'contain', ar: 2200 / 940}
+                fill: Number(section.getAttribute('data-fill-landscape')) || 0, ar: 2200 / 940}
   };
 
   function numbers(value) {
@@ -73,6 +74,16 @@
   video.tabIndex = -1;
   frame.appendChild(video);
   document.body.appendChild(frame);
+
+  // 100svh = Bildschirm mit eingeblendeter Adressleiste. Daran bleibt die Buehne haengen,
+  // damit das Bild nicht springt, wenn das Telefon die Leiste beim Scrollen ausblendet.
+  var yardstick = document.createElement('div');
+  yardstick.style.cssText = 'position:absolute;top:0;left:0;width:0;height:100svh;visibility:hidden;pointer-events:none';
+  document.body.appendChild(yardstick);
+  function screenHeight() {
+    var h = yardstick.offsetHeight;
+    return h > 200 ? h : window.innerHeight;
+  }
 
   var mode = '';
   var ready = false;
@@ -109,7 +120,7 @@
   function giveUp() {
     section.classList.remove('cine--on');
     show(false);
-    if (still) still.style.opacity = '';
+    if (still) { still.style.opacity = ''; section.classList.remove('cine--video-ready'); }
     root.style.removeProperty('--cine-scrub');
     root.style.removeProperty('--cine-hand');
     root.style.setProperty('--cine-gate', '1');
@@ -126,7 +137,7 @@
     ready = true;
     clearTimeout(patience);
     scrubEnd = Math.max(0, (video.duration || 10) - 1 / 24);
-    if (still) still.style.opacity = '0';
+    if (still) { still.style.opacity = '0'; section.classList.add('cine--video-ready'); }
     // iOS zeichnet Einzelbilder erst, wenn das Video einmal gelaufen ist.
     var started = video.play();
     if (started && started.then) started.then(function () { video.pause(); }).catch(function () {});
@@ -136,9 +147,8 @@
 
   function measure(force) {
     var width = root.clientWidth;
-    var height = window.innerHeight;
-    // Auf dem Telefon aendert die Adressleiste nur die Hoehe: dann nicht neu rechnen.
-    if (!force && width === geometry.width && Math.abs(height - geometry.height) < 140) return false;
+    var height = screenHeight();
+    if (!force && width === geometry.width && Math.abs(height - geometry.height) < 2) return false;
     geometry.width = width;
     geometry.height = height;
     geometry.header = header ? Math.round(header.getBoundingClientRect().height) : 0;
@@ -152,10 +162,10 @@
     root.style.setProperty('--cine-hand', geometry.hand + 'px');
     load(portrait ? 'portrait' : 'landscape');
     var ratio = (video.videoWidth && video.videoHeight) ? video.videoWidth / video.videoHeight : sources[mode].ar;
-    var cover = sources[mode].fit === 'cover';
-    var w = cover
-      ? Math.min(Math.max(width, geometry.stage * ratio), width * TUNING.maxZoom)
-      : Math.min(width, geometry.stage * ratio);
+    var fill = sources[mode].fill;
+    var inside = Math.min(width, geometry.stage * ratio);     // ganz im Bild
+    var filling = Math.max(width, geometry.stage * ratio);    // Bildschirm gefuellt
+    var w = Math.min(inside + (filling - inside) * fill, width * TUNING.maxZoom);
     var h = w / ratio;
     box = {x: (width - w) / 2, y: geometry.header + (geometry.stage - h) / 2, w: w, h: h};
     // Sichtbar ist, was Videobild und Buehne gemeinsam haben: bei "cover" die ganze

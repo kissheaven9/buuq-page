@@ -73,7 +73,13 @@
 
 /* Mit JavaScript: Abschnitt wird hoch, das Standbild bleibt stehen, die Karten holen es ein. */
 .cine--on { height: calc(var(--cine-stage) + var(--cine-scrub) + var(--cine-hand) + var(--cine-hdr)); }
-.cine--on .cine__plate { position: sticky; top: var(--cine-hdr); }
+.cine--on .cine__plate {
+  position: sticky; top: var(--cine-hdr);
+  /* Durchsichtig und klickdurchlaessig: sonst liegt die festgeklebte Flaeche ueber
+     dem naechsten Abschnitt und schneidet ihn ab. */
+  background: transparent; pointer-events: none;
+}
+.cine--video-ready .cine__still { visibility: hidden; }
 /* Der Hinweis muss ueber dem fliegenden Video liegen, aber unter dem Header. */
 .cine--on .cine__cue { position: fixed; bottom: 26px; z-index: 26; }
 .cine--on + .collection-gates { position: relative; z-index: 2; margin-top: calc(-1 * var(--cine-hand)); background: var(--paper); }
