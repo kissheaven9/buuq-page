@@ -65,11 +65,7 @@
     }
     $$('[data-pin]').forEach(function (p) {
       p.addEventListener('mouseenter', function () { mark(p.getAttribute('data-pin')); });
-      p.addEventListener('click', function (e) {
-        e.preventDefault(); var id = p.getAttribute('data-pin'); mark(id);
-        var t = document.getElementById('ort-' + id);
-        if (t && window.innerWidth <= 900) t.scrollIntoView({ behavior: REDUCED ? 'auto' : 'smooth', block: 'start' });
-      });
+      p.addEventListener('focus', function () { mark(p.getAttribute('data-pin')); });
     });
     var box = $('[data-addr]');
     if (box) box.addEventListener('mouseover', function (e) { var a = e.target.closest('[data-addr-id]'); if (a) mark(a.getAttribute('data-addr-id')); });

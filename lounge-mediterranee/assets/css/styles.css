@@ -40,7 +40,7 @@
   --text: 'Lora', Georgia, 'Times New Roman', serif;
   --label: 'Red Hat Display', 'Helvetica Neue', Arial, sans-serif;
   --gutter: clamp(16px, 5vw, 92px);
-  --maxw: 1180px;
+  --maxw: 1440px;
   --sp: 8px;
   --header-h: 64px;
   --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
