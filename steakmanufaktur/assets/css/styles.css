@@ -549,3 +549,8 @@ main > section { padding: clamp(72px, 10vw, 152px) var(--gutter); max-width: var
   .origin, .bar, .book, .house, .events, .contact { align-items: start; }
   .stick { position: sticky; top: 92px; align-self: start; }
 }
+
+/* Pfeil zu den anderen Häusern: Linie statt Zeichen (iOS zeigt ↗ als Emoji) */
+.houses__list em { display: inline-flex; align-items: center; gap: 8px; }
+.arr { width: 12px; height: 12px; flex: none; color: var(--gold); transition: transform 0.35s var(--ease); }
+.houses__list a:hover .arr { transform: translate(2px, -2px); }
