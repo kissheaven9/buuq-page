@@ -16,7 +16,7 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <meta name="theme-color" content="#fbf8f1">
   <link rel="preload" href="assets/fonts/InstrumentSerif-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/styles.css?v=10">
+  <link rel="stylesheet" href="assets/css/styles.css?v=12">
   <script src="assets/js/guard.js?v=1"></script>
   <script type="application/ld+json">
   {
@@ -55,6 +55,7 @@
         <a href="#willkommen">Willkommen</a>
         <a href="#karte">Speisekarte</a>
         <a href="#empfehlungen">Die Chefköchin empfiehlt</a>
+        <a href="#haus">Das Haus</a>
         <a href="#rund-um">Reservierung &amp; Feiern</a>
         <a href="#fragen">Ihre Fragen</a>
       </nav>
@@ -89,7 +90,7 @@
 
   <!-- 2 · Willkommen (Text + Bildfolge) -->
   <section class="intro" id="willkommen" aria-labelledby="intro-title">
-    <div class="intro__text">
+    <div class="intro__text stick">
       <h2 id="intro-title">Ein Stück Urlaub<br>in Königsbrunn</h2>
       <p>Willkommen in der Lounge Méditerranée – früher kannten Sie uns als Gordion. Mitten in Königsbrunn, an der Rathausstraße, kochen wir mediterran: Bouillabaisse mit Safran und Rouille, Oktopus und Dorade, Gambas al Ajillo in brutzelndem Olivenöl.</p>
       <p>Für die Steakliebhaber grillen wir Black Angus von ganzjährig freilaufenden Rindern aus den besten Gegenden Südamerikas – dazu hausgemachtes Kräuter-Baguette mit Olivenöl und Fleur de sel. Drinnen sitzen Sie zwischen senfgelbem Samt, Blumen und goldenem Licht, im Sommer draußen unter Sonnensegel und Palmen.</p>
@@ -99,7 +100,7 @@
         <a class="box box--line" href="#reservieren">Tisch reservieren</a>
       </div>
     </div>
-    <div class="slider intro__slider stick" data-slider>
+    <div class="slider intro__slider" data-slider>
       <div class="slider__track" data-track>
         <figure class="slide"><picture><source type="image/webp" srcset="assets/img/slide-lounge.webp"><img src="assets/img/slide-lounge.jpg" width="726" height="908" alt="Samtbank und goldene Glasleuchten in der Lounge" loading="lazy"></picture></figure>
         <figure class="slide"><picture><source type="image/webp" srcset="assets/img/slide-terrasse.webp"><img src="assets/img/slide-terrasse.jpg" width="900" height="1125" alt="Terrasse mit Sonnensegel und Palmen" loading="lazy"></picture></figure>
@@ -133,8 +134,18 @@
       </article>
       <article class="card" id="gutscheine">
         <h3>Gutscheine</h3>
-        <div><p>Ein Abend zum Verschenken – gültig in allen vier Restaurants der Gruppe. Per E-Mail mit QR-Code zum Ausdrucken (Kreditkarte) oder als edler A6-Gutschein per Post für 4,95 € Versand.</p>
+        <div><p>Ein Abend zum Verschenken – gültig in allen vier Restaurants der Gruppe. Per E-Mail mit QR-Code zum Ausdrucken (Kreditkarte) als edler A6-Gutschein per Post für 4,95 € Versand – oder direkt bei uns im Restaurant.</p>
         <div class="card__btns"><a class="box box--solid box--s" href="https://my.apro.at/web/locations/12657/giftcards" target="_blank" rel="noopener noreferrer">Gutschein kaufen</a></div></div>
+      </article>
+      <article class="card" id="feiern">
+        <h3>Feiern &amp; Gruppen</h3>
+        <div><p>Geburtstag, Familienfest oder Teamabend: Für größere Runden stellen wir Tische zusammen und stimmen das Menü mit Ihnen ab. Ab neun Personen reservieren Sie bitte telefonisch.</p>
+        <div class="card__btns"><a class="box box--solid box--s" href="tel:+4982319574675">Anrufen</a><a class="box box--line box--s" href="mailto:info@lounge-mediterranee.de?subject=Anfrage%20Feier">Per E-Mail</a></div></div>
+      </article>
+      <article class="card">
+        <h3>Vegetarisch &amp; vegan</h3>
+        <div><p>Ein eigenes Kapitel auf der Karte: Curry-Mango-Suppe, Falafel, Patatas Bravas, Antipasti-Salat und Tagliolini al Tartufo mit frischem Trüffel.</p>
+        <div class="card__btns"><button class="box box--line box--s" type="button" data-goto-tab="suppen">Zu den Gerichten</button></div></div>
       </article>
       <article class="card">
         <h3>Mit Kindern</h3>
@@ -151,12 +162,24 @@
 
   <!-- 4 · Küche + Fragen -->
   <section class="duo" aria-label="Küche und Fragen">
-    <div class="duo__col stick">
-      <h2>Mit Sorgfalt,<br>e basta</h2>
-      <p>Unsere Karte verbindet das Mittelmeer mit dem Grill: kalte und warme Vorspeisen vom Griechen bis nach Spanien, mediterrane Suppen, Salate mit Kräuter-Baguette, Fisch aus dem Feuertopf, Lammhaxe, Tagliata – und Steaks vom Black Angus. Dazu vegetarische und vegane Gerichte und die Kreationen unserer Chefköchin.</p>
+    <div class="duo__col">
+      <h2>Steak &amp; Seafood,<br>e basta</h2>
+      <p>Unsere Karte verbindet das Mittelmeer mit dem Grill: kalte und warme Vorspeisen vom Griechen bis nach Spanien, mediterrane Suppen, Salate mit Kräuter-Baguette, Lammhaxe und Tagliata. Dazu vegetarische und vegane Gerichte und die Kreationen unserer Chefköchin.</p>
+      <div class="worlds">
+        <div>
+          <p class="worlds__h">Vom Grill</p>
+          <p class="worlds__t">Black Angus von ganzjährig freilaufenden Rindern aus Südamerika, mit Kräuter-Baguette und Kräuterbutter.</p>
+          <ul class="worlds__list"><li><span>Hüftsteak 180 g</span><b>21,70</b></li><li><span>Rib-Eye 220 g</span><b>26,50</b></li><li><span>Filet 160 g</span><b>31,70</b></li><li><span>Angus Wagyu 180 g</span><b>31,50</b></li></ul>
+        </div>
+        <div>
+          <p class="worlds__h">Aus dem Meer</p>
+          <p class="worlds__t">Provenzalische Fischsuppe, Calamari vom Grill, Fisch im Feuertopf und Lachs an Hummersauce.</p>
+          <ul class="worlds__list"><li><span>Bouillabaisse</span><b>14,50</b></li><li><span>Calamari vom Grill</span><b>19,00</b></li><li><span>Fisch „Soté“</span><b>25,50</b></li><li><span>Oktopus, Dorade, Garnele</span><b>34,80</b></li></ul>
+        </div>
+      </div>
       <a class="box box--solid" href="#karte">Zur Speisekarte</a>
     </div>
-    <div class="duo__col" id="fragen">
+    <div class="duo__col stick" id="fragen">
       <h2>Ihre Fragen</h2>
       <div class="faq">
         <details><summary>Bis wann kann ich online reservieren?</summary><p>Für denselben Abend online bis 17:00 Uhr, für andere Tage jederzeit. Später am Tag rufen Sie uns bitte an: 08231 957 46 75.</p></details>
@@ -166,6 +189,23 @@
         <details><summary>Größere Gruppen und Feiern?</summary><p>Rufen Sie uns an, wir planen Tisch und Menü mit Ihnen. Für zu Hause oder im Büro bieten wir Catering an.</p></details>
         <details><summary>Wo kann ich den Gutschein einlösen?</summary><p>In allen vier Restaurants der Gruppe: Lounge Méditerranée, Azsteakas, SPIESSWERK und SteakManufaktur.</p></details>
       </div>
+    </div>
+  </section>
+
+  <!-- 4b · Das Haus (Bildleiste mit Kapitälchen-Titeln) -->
+  <section class="place" id="haus" aria-labelledby="haus-title">
+    <div class="recs__head">
+      <h2 id="haus-title">Das Haus</h2>
+      <div class="slider__nav"><button class="pill" type="button" data-place-prev aria-label="Zurück"><svg viewBox="0 0 24 12" width="22" height="11" aria-hidden="true"><path d="M23 6H2M7 1L2 6l5 5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></button><button class="pill" type="button" data-place-next aria-label="Weiter"><svg viewBox="0 0 24 12" width="22" height="11" aria-hidden="true"><path d="M1 6h21M17 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></button></div>
+    </div>
+    <div class="place__track">
+      <figure class="spot"><picture><source type="image/webp" srcset="assets/img/lounge.webp"><img src="assets/img/lounge.jpg" width="1600" height="721" alt="Lounge mit senfgelben Samtbänken, Pflanzenwand und goldenen Leuchten" loading="lazy"></picture><figcaption><b>Die Lounge</b><span>Senfgelber Samt, eine Wand aus Blumen und Grün, goldene Glasleuchten.</span></figcaption></figure>
+      <figure class="spot"><picture><source type="image/webp" srcset="assets/img/saal.webp"><img src="assets/img/saal.jpg" width="1600" height="721" alt="Gastraum mit Samtsesseln vor großen Fenstern" loading="lazy"></picture><figcaption><b>Der Gastraum</b><span>Hell, mit großen Fenstern – für den Abend zu zweit und für die große Runde.</span></figcaption></figure>
+      <figure class="spot"><picture><source type="image/webp" srcset="assets/img/abend.webp"><img src="assets/img/abend.jpg" width="1600" height="893" alt="Gäste am Abend im Restaurant" loading="lazy"></picture><figcaption><b>Am Abend</b><span>Täglich ab 17:30 Uhr, Küche mit mediterranen Gerichten und Steaks.</span></figcaption></figure>
+      <figure class="spot"><picture><source type="image/webp" srcset="assets/img/terrasse.webp"><img src="assets/img/terrasse.jpg" width="1600" height="1200" alt="Terrasse unter Sonnensegel mit Palmen" loading="lazy"></picture><figcaption><b>Unter dem Segel</b><span>Die Sommerterrasse mit Sonnensegel und Palmen.</span></figcaption></figure>
+      <figure class="spot"><picture><source type="image/webp" srcset="assets/img/terrasse-pavillon.webp"><img src="assets/img/terrasse-pavillon.jpg" width="1200" height="628" alt="Pavillon auf der Terrasse mit kariertem Boden" loading="lazy"></picture><figcaption><b>Der Pavillon</b><span>Karierter Boden, rote Kissen – draußen auch bei wechselhaftem Wetter.</span></figcaption></figure>
+      <figure class="spot"><picture><source type="image/webp" srcset="assets/img/steak.webp"><img src="assets/img/steak.jpg" width="693" height="438" alt="Rib-Eye-Steak mit Kräuterbutter und Baguette" loading="lazy"></picture><figcaption><b>Vom Grill</b><span>Black Angus mit Kräuter-Baguette, Olivenöl und Fleur de sel.</span></figcaption></figure>
+      <figure class="spot"><picture><source type="image/webp" srcset="assets/img/fassade.webp"><img src="assets/img/fassade.jpg" width="1400" height="1050" alt="Eingang mit gelben Schirmen und Palmen an der Rathausstraße" loading="lazy"></picture><figcaption><b>Rathausstraße 2</b><span>Mitten in Königsbrunn – eines von vier Häusern der Azsteakas-Gruppe.</span></figcaption></figure>
     </div>
   </section>
 
@@ -235,7 +275,7 @@
 
   <!-- 10 · Hunger? + andere Häuser -->
   <section class="duo duo--end" aria-label="Reservieren und weitere Restaurants">
-    <div class="duo__col">
+    <div class="duo__col stick">
       <h2>Lust bekommen?</h2>
       <p>Täglich ab 17:30 Uhr – drinnen, an der Pflanzenwand, oder draußen unter den Palmen.</p>
       <a class="box box--solid" href="#reservieren">Tisch reservieren</a>
@@ -315,6 +355,6 @@
 </div>
 
 <script src="assets/js/data.js?v=3"></script>
-<script src="assets/js/app.js?v=10"></script>
+<script src="assets/js/app.js?v=12"></script>
 </body>
 </html>

@@ -500,6 +500,8 @@
       var t = $('[data-track]', s);
       wire(t, $('[data-prev]', s), $('[data-next]', s), function () { return t.clientWidth; });
     });
+    var pt = $('.place__track');
+    wire(pt, $('[data-place-prev]'), $('[data-place-next]'), function () { var c = $('.spot', pt); return c ? c.offsetWidth + 18 : 260; });
     var rt = $('.recs__track');
     wire(rt, $('[data-rec-prev]'), $('[data-rec-next]'), function () { var c = $('.fav', rt); return c ? c.offsetWidth + 18 : 300; });
   }
