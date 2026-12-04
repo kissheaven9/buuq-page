@@ -312,12 +312,21 @@
         '<dl><dt>Datum</dt><dd>' + esc(fmtDate(parseYmd(book.date))) + '</dd><dt>Uhrzeit</dt><dd>' + hm(book.time) + ' Uhr</dd>' +
         '<dt>Personen</dt><dd>' + guests + '</dd>' + ($('#b-note').value.trim() ? '<dt>Anmerkung</dt><dd>' + esc($('#b-note').value.trim()) + '</dd>' : '') + '</dl>' +
         '<p class="modal__note">Dies ist eine Vorschau der neuen Website. Es wurde kein Tisch reserviert und keine Daten wurden gesendet.</p>';
+      closeModal($('#bookModal'));
       openModal($('#okModal'));
       $('#bookForm').reset(); book.date = null; book.time = null; renderSlots();
     });
   }
 
   /* ---------- Modal ---------- */
+  /* Jede „Reservieren“-Schaltfläche öffnet das Formular als Fenster (Olga, 04.12.2026) */
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a[href="#reservieren"]'); if (!a) return;
+    e.preventDefault();
+    var nav = document.getElementById('nav'), burger = document.querySelector('.burger');
+    if (nav && nav.classList.contains('is-open') && burger) burger.click();
+    openModal(document.getElementById('bookModal'));
+  });
   var lastFocus = null;
   function openModal(m) {
     lastFocus = document.activeElement;

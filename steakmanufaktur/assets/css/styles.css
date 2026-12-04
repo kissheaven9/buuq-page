@@ -554,3 +554,26 @@ main > section { padding: clamp(72px, 10vw, 152px) var(--gutter); max-width: var
 .houses__list em { display: inline-flex; align-items: center; gap: 8px; }
 .arr { width: 12px; height: 12px; flex: none; color: var(--gold); transition: transform 0.35s var(--ease); }
 .houses__list a:hover .arr { transform: translate(2px, -2px); }
+
+/* Reservierung als Fenster */
+.book { align-items: center; }
+.book__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: calc(var(--sp) * 4); }
+.book__pic picture { aspect-ratio: 3 / 2; height: auto; }
+.modal--book .modal__dialog { width: min(760px, 100%); padding: calc(var(--sp) * 6) calc(var(--sp) * 6) calc(var(--sp) * 5); }
+.modal--book .eyebrow { margin-bottom: 12px; }
+.modal__lead { color: var(--ink-2); margin-bottom: calc(var(--sp) * 4); }
+.modal__lead a { color: var(--ink); }
+@media (max-width: 760px) {
+  .modal--book { padding: 0; place-items: stretch; }
+  .modal--book .modal__dialog { width: 100%; max-height: none; height: 100%; border: 0; padding: 64px var(--gutter) calc(32px + env(safe-area-inset-bottom, 0px)); }
+}
+
+/* Studio-Hinweis BUUQ im Fuß – auf allen Seiten (Olga, 04.12.2026) */
+.studio { display: inline-flex; align-items: center; gap: 14px; margin: calc(var(--sp) * 4) auto 0; padding: 14px 22px; border: 1px solid var(--line); border-radius: 999px; text-decoration: none; color: var(--ink); transition: border-color 0.25s; text-align: left; }
+.studio:hover { border-color: #FFABF8; }
+.studio__mark { flex: none; }
+.studio__tx { display: block; line-height: 1.25; }
+.studio__by { margin-right: 6px; }
+.studio__by { font-size: 0.8125rem; color: var(--ink-2); }
+.studio__tx b { font: 500 1.125rem/1 'Jost', var(--sans); letter-spacing: 0.04em; }
+.studio__what { display: block; font-size: 0.75rem; color: var(--ink-2); margin-top: 4px; }
