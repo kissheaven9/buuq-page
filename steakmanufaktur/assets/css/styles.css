@@ -601,14 +601,20 @@ a[href^="tel:"] { white-space: nowrap; }
    v2: Ladebild „Gewölbe“ + klassische Karte (statt Seitenleiste)
    ========================================================================== */
 .loader { display: none; }
-.js .loader { position: fixed; inset: 0; z-index: 200; display: grid; place-content: center; justify-items: center; gap: 18px; background: var(--bg); color: var(--gold); transition: opacity 0.8s var(--ease), visibility 0.8s, transform 0.9s var(--ease); }
-.js.is-loaded .loader { opacity: 0; visibility: hidden; transform: translateY(-3%); }
-.loader__arch { width: 170px; height: auto; }
-.loader__arch .ln { stroke-dasharray: 520; stroke-dashoffset: 520; animation: draw 1.5s var(--ease) forwards; }
-.loader__arch .l2 { animation-delay: 0.25s; } .loader__arch .l3 { animation-delay: 0.5s; } .loader__arch .l4 { animation-delay: 0.8s; stroke-dasharray: 40; stroke-dashoffset: 40; }
-@keyframes draw { to { stroke-dashoffset: 0; } }
-.loader__logo { width: 120px; margin-top: -92px; opacity: 0; animation: fadeUp 0.9s 0.9s var(--ease) forwards; }
-.loader__line { margin: 26px 0 0; font: 500 0.6875rem/1 var(--sans); letter-spacing: 0.3em; text-transform: uppercase; color: var(--ink-2); opacity: 0; animation: fadeUp 0.8s 1.2s var(--ease) forwards; }
+.js .loader { position: fixed; inset: 0; z-index: 200; display: grid; place-content: center; justify-items: center; gap: 30px; pointer-events: auto; }
+.js .loader::before { content: ''; position: absolute; inset: 0; background: var(--bg); transition: opacity 0.9s var(--ease); }
+.js.is-loaded .loader { pointer-events: none; }
+.js.is-loaded .loader::before { opacity: 0; }
+.loader__mark { position: relative; width: min(340px, 72vw); aspect-ratio: 480 / 298; transform-origin: 0 0; transition: transform 0.95s cubic-bezier(.65,.05,.25,1); }
+.loader__hide { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.loader__hide path { fill: none; stroke: var(--ink); stroke-width: 3.2; stroke-linejoin: round; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: smDraw 1.4s 0.1s cubic-bezier(.6,.1,.3,1) forwards, smOut 0.4s 2.2s forwards; }
+.loader__logo { position: absolute; inset: 0; width: 100%; height: auto; clip-path: inset(0 100% 0 0); animation: smWipe 1s 1.15s cubic-bezier(.65,.05,.35,1) forwards; }
+.loader__line { position: relative; margin: 0; font: 500 0.6875rem/1 var(--sans); letter-spacing: 0.3em; text-transform: uppercase; color: var(--ink-2); opacity: 0; animation: fadeUp 0.8s 1.6s var(--ease) forwards; transition: opacity 0.4s; }
+.js.is-loaded .loader__line { opacity: 0 !important; animation: none; }
+.js:not(.is-landed) .brand img { opacity: 0; }
+@keyframes smDraw { to { stroke-dashoffset: 0; } }
+@keyframes smOut { to { opacity: 0; } }
+@keyframes smWipe { to { clip-path: inset(0 0 0 0); } }
 @keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 .js .hero__bg img { animation: none; transform: scale(1.12); transition: transform 2.4s var(--ease); }
 .js.is-loaded .hero__bg img { transform: scale(1); }

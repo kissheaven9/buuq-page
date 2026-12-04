@@ -482,14 +482,23 @@
     $$('.stick img').forEach(function (i) { if (!i.complete) i.addEventListener('load', fit); });
   }
 
-  /* ---------- Ladebild: Gewölbebogen zeichnet sich, Logo erscheint ---------- */
+  /* ---------- Ladebild: Logo zeichnet sich und fliegt an seinen Platz im Kopf ---------- */
   function initLoader() {
-    var L = document.getElementById('loader'), root = document.documentElement, t0 = Date.now(), done = false;
-    function finish() { if (done) return; done = true; root.classList.add('is-loaded'); if (L) setTimeout(function () { L.hidden = true; }, 900); }
-    if (!L || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) { finish(); return; }
-    function later() { setTimeout(finish, Math.max(0, 2100 - (Date.now() - t0))); }
+    var L = document.getElementById('loader'), M = document.getElementById('loaderMark'), root = document.documentElement, t0 = Date.now(), done = false;
+    function land() { root.classList.add('is-landed'); if (L) L.hidden = true; }
+    function finish() {
+      if (done) return; done = true;
+      var target = document.querySelector('.brand img');
+      root.classList.add('is-loaded');
+      if (!M || !target || window.scrollY > 40) { setTimeout(land, 800); return; }
+      var m = M.getBoundingClientRect(), b = target.getBoundingClientRect();
+      M.style.transform = 'translate(' + (b.left - m.left) + 'px,' + (b.top - m.top) + 'px) scale(' + (b.width / m.width) + ')';
+      setTimeout(land, 1000);
+    }
+    if (!L || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) { done = true; root.classList.add('is-loaded'); land(); return; }
+    function later() { setTimeout(finish, Math.max(0, 2500 - (Date.now() - t0))); }
     if (document.readyState === 'complete') later(); else window.addEventListener('load', later);
-    setTimeout(finish, 4500); L.addEventListener('click', finish);
+    setTimeout(finish, 5000); L.addEventListener('click', finish);
   }
 
   /* ---------- Start ---------- */
