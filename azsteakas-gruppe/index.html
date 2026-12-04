@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Azsteakas Restaurantgruppe · Vier Häuser in Augsburg und Königsbrunn</title>
+  <meta name="description" content="Azsteakas, SPIESSWERK, SteakManufaktur und Lounge Méditerranée: vier Restaurants, eigener Direktimport, hauseigene Metzgerei und Dry Aging. Seit fast 20 Jahren in Augsburg.">
+  <!-- Entwurf: nicht indexieren. Beim Umzug auf die eigene Domain canonical/OG umstellen -->
+  <meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:site_name" content="Azsteakas Restaurantgruppe">
+  <meta property="og:title" content="Azsteakas Restaurantgruppe · Entwurf der neuen Website">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#151413">
+  <link rel="preload" href="assets/fonts/SortsMillGoudy-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/Cabin-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <script>document.documentElement.classList.add("js")</script>
+  <link rel="stylesheet" href="assets/css/styles.css?v=1">
+  <script src="assets/js/guard.js?v=1"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Azsteakas Restaurant GmbH & Co. KG",
+    "address": { "@type": "PostalAddress", "streetAddress": "Ludwigstraße 19", "postalCode": "86152", "addressLocality": "Augsburg", "addressCountry": "DE" },
+    "subOrganization": [
+      { "@type": "Restaurant", "name": "Azsteakas", "address": { "@type": "PostalAddress", "streetAddress": "Ludwigstraße 19", "postalCode": "86152", "addressLocality": "Augsburg", "addressCountry": "DE" }, "telephone": "+49 821 42070936" },
+      { "@type": "Restaurant", "name": "SPIESSWERK Bar & Grill", "address": { "@type": "PostalAddress", "streetAddress": "Ludwigstraße 21", "postalCode": "86152", "addressLocality": "Augsburg", "addressCountry": "DE" }, "telephone": "+49 821 78088802" },
+      { "@type": "Restaurant", "name": "SteakManufaktur", "address": { "@type": "PostalAddress", "streetAddress": "Schertlinstraße 23", "postalCode": "86159", "addressLocality": "Augsburg", "addressCountry": "DE" }, "telephone": "+49 821 78088800" },
+      { "@type": "Restaurant", "name": "Lounge Méditerranée", "address": { "@type": "PostalAddress", "streetAddress": "Rathausstraße 2", "postalCode": "86343", "addressLocality": "Königsbrunn", "addressCountry": "DE" }, "telephone": "+49 8231 9574675" }
+    ]
+  }
+  </script>
+</head>
+<body>
+
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="loader__stage">
+    <span class="ld ld--1"><img src="assets/img/logo-azsteakas.png" width="277" height="326" alt=""><b>Azsteakas</b></span>
+    <span class="ld ld--2"><b>Spiesswerk</b><i>Bar &amp; Grill</i></span>
+    <span class="ld ld--3"><img src="assets/img/logo-steakmanufaktur.png" width="480" height="298" alt=""></span>
+    <span class="ld ld--4"><img src="assets/img/logo-lounge.png" width="527" height="213" alt=""></span>
+  </div>
+  <div class="loader__end">
+    <span class="wordmark"><span class="wordmark__name">Azsteakas</span><span class="wordmark__sub">Restaurantgruppe</span></span>
+    <span class="loader__line">Vier Häuser · ein Versprechen</span>
+  </div>
+</div>
+
+<a class="skip" href="#haeuser">Zu den Häusern springen</a>
+
+<header class="header" id="top">
+  <button class="burger" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menü öffnen"><span></span><span></span></button>
+  <nav class="nav" id="nav" aria-label="Hauptnavigation">
+    <a href="#haeuser">Häuser</a>
+    <a href="#geschichte">Geschichte</a>
+    <a href="#qualitaet">Qualität</a>
+    <a href="#adressen">Adressen</a>
+    <a class="m-only" href="#feiern">Feiern</a>
+    <a class="m-only" href="#gutscheine">Gutscheine</a>
+    <a class="m-only" href="#karriere">Karriere</a>
+    <a class="m-only nav__cta" href="#reservieren">Tisch reservieren</a>
+  </nav>
+  <a class="brand" href="#top" aria-label="Azsteakas Restaurantgruppe – zum Seitenanfang">
+    <span class="wordmark"><span class="wordmark__name">Azsteakas</span><span class="wordmark__sub">Restaurantgruppe</span></span>
+  </a>
+  <div class="header__end">
+    <nav class="nav-r" aria-label="Service">
+      <a href="#feiern">Feiern</a>
+      <a href="#gutscheine">Gutscheine</a>
+      <a href="#karriere">Karriere</a>
+    </nav>
+    <a class="pill" href="#reservieren"><span class="pill__l">Tisch reservieren</span><span class="pill__s">Reservieren</span></a>
+  </div>
+</header>
+
+<main>
+
+  <!-- Erster Bildschirm: dunkel, gerahmtes Fenster, ein Satz -->
+  <section class="intro" aria-label="Willkommen">
+    <div class="intro__window">
+      <img src="assets/img/intro-grill.webp" width="1400" height="700" alt="Steaks auf dem Grill" fetchpriority="high">
+      <div class="intro__text">
+        <p class="intro__kicker">Herzlich willkommen</p>
+        <h1 class="intro__quote">„Vier Häuser, ein Versprechen: kompromisslose Fleischkultur, echtes Handwerk und herzliche Gastfreundschaft.“</h1>
+      </div>
+    </div>
+    <a class="intro__down" href="#haeuser"><span>Unsere Häuser</span><svg width="14" height="22" viewBox="0 0 14 22" aria-hidden="true"><path d="M7 1v19M1 14l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></a>
+  </section>
+
+  <div class="rule" aria-hidden="true"></div>
+
+  <!-- Geschichte: versetzter Satz, gerahmte Fotos mit Bildunterschrift -->
+  <section class="story" id="geschichte" aria-label="Unsere Geschichte">
+    <p class="story__lead rv">
+      <span>Was vor fast zwanzig Jahren in der Ludwigstraße begann –</span>
+      <span>ist heute ein Dach für vier eigenständige Restaurants, verbunden durch höchste Qualitätsstandards und einen unerschütterlichen Anspruch an uns selbst.</span>
+    </p>
+    <div class="story__grid">
+      <div class="story__pics">
+        <figure class="frame rv">
+          <img src="assets/img/az-fassade.webp" width="995" height="560" alt="Das Azsteakas in der Ludwigstraße am Abend" loading="lazy">
+          <figcaption><b>Oben:</b> Das Stammhaus in der Augsburger Ludwigstraße – hier begann alles.</figcaption>
+        </figure>
+        <figure class="frame frame--side rv">
+          <img src="assets/img/sm-reife.webp" width="550" height="733" alt="Reifeschrank mit Dry-Aged-Beef" loading="lazy">
+          <figcaption class="cap-v"><b>Rechts:</b> Dry Aging im eigenen Reifeschrank</figcaption>
+        </figure>
+      </div>
+      <div class="story__text stick">
+        <p>Seit fast 20 Jahren steht die Azsteakas Restaurant GmbH &amp; Co. KG in der Region Augsburg für kompromisslose Fleischkultur. Aus einer klaren Vision und langjähriger Erfahrung in Küche, Service, Catering und gehobener Gastronomie ist eine feste Institution geworden.</p>
+        <p>Jedes unserer Häuser hat seinen eigenen Charakter – vom gemütlichen Stammhaus in der Innenstadt über die Gewölbe des Prinz-Karl-Palais bis zum kulinarischen Kurzurlaub in Königsbrunn. Gemeinsam ist allen, was auf den Teller kommt: Fleisch, das wir selbst importieren, selbst zerlegen und selbst reifen lassen.</p>
+        <div class="btns">
+          <a class="btn" href="#qualitaet">Unsere Qualität</a>
+          <a class="btn" href="#haeuser">Die vier Häuser</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="dots" aria-hidden="true"></div>
+
+  <!-- Vier Häuser: Karten mit gerahmtem Schild -->
+  <section class="houses" id="haeuser" aria-labelledby="haeuser-title">
+    <header class="head rv">
+      <p class="head__kicker">Vier Häuser, ein Qualitätsversprechen</p>
+      <h2 class="head__title" id="haeuser-title">Unsere Häuser</h2>
+    </header>
+    <ul class="cards">
+      <li class="card rv" data-c="az">
+        <div class="card__top"><a href="#haus-az" class="card__pic"><img src="assets/img/az-gewoelbe.webp" width="641" height="427" alt="Gastraum des Azsteakas mit roten Lampen" loading="lazy"></a><a href="#haus-az" class="card__sign"><span class="card__name">Azsteakas</span><span class="card__line">Der Klassiker – wo alles begann</span></a></div>
+        <p class="card__ort">Augsburg-Innenstadt · Ludwigstraße 19</p>
+      </li>
+      <li class="card rv" data-c="sw">
+        <div class="card__top"><a href="#haus-sw" class="card__pic"><img src="assets/img/sw-spiess.webp" width="600" height="400" alt="Hängender Grillspieß im SPIESSWERK" loading="lazy"></a><a href="#haus-sw" class="card__sign"><span class="card__name">Spiesswerk</span><span class="card__line">Feuer, Stil und Leidenschaft</span></a></div>
+        <p class="card__ort">Augsburg-Innenstadt · Ludwigstraße 21</p>
+      </li>
+      <li class="card rv" data-c="sm">
+        <div class="card__top"><a href="#haus-sm" class="card__pic"><img src="assets/img/sm-saal.webp" width="1600" height="1066" alt="Gewölbe der SteakManufaktur" loading="lazy"></a><a href="#haus-sm" class="card__sign"><span class="card__name">SteakManufaktur</span><span class="card__line">Die Königsklasse des Fleischgenusses</span></a></div>
+        <p class="card__ort">Augsburg-Hochfeld · Schertlinstraße 23</p>
+      </li>
+      <li class="card rv" data-c="lm">
+        <div class="card__top"><a href="#haus-lm" class="card__pic"><img src="assets/img/lm-saal.webp" width="2000" height="1125" alt="Gastraum der Lounge Méditerranée" loading="lazy"></a><a href="#haus-lm" class="card__sign"><span class="card__name">Lounge Méditerranée</span><span class="card__line">Ein kulinarischer Kurzurlaub</span></a></div>
+        <p class="card__ort">Königsbrunn · Rathausstraße 2</p>
+      </li>
+    </ul>
+  </section>
+
+  <!-- Je Haus eine Geschichte: Text links, gerahmte Fotos rechts (abwechselnd) -->
+  <section class="house" id="haus-az" aria-labelledby="h-az">
+    <div class="house__text stick">
+      <p class="kicker">Augsburg-Innenstadt · das Stammhaus</p>
+      <h3 class="house__title" id="h-az">Azsteakas – der Klassiker für echte Steak-Liebhaber</h3>
+      <p class="house__first">Wo vor fast 20 Jahren alles begann.</p>
+      <p>Mitten in der Augsburger Innenstadt liegt unser Stammhaus: gemütlich, auf zwei Etagen und seit fast zwei Jahrzehnten eine feste Adresse für Business Lunch und genussvolle Abende.</p>
+      <p>Im Mittelpunkt stehen Steaks vom argentinischen Angus-Rind, das wir direkt importieren und auf den Punkt grillen. Dazu knackige Kreationen vom frischen Salatbuffet, hausgemachte Black-Angus-Burger und täglich wechselnde Mittagsgerichte.</p>
+      <dl class="house__facts">
+        <dt>Adresse</dt><dd>Ludwigstraße 19, 86152 Augsburg</dd>
+        <dt>Geöffnet</dt><dd>Täglich ab 11:30 Uhr · <span class="state" data-state="az"></span></dd>
+      </dl>
+      <div class="btns">
+        <a class="btn btn--solid" href="../azsteakas/">Zur Website</a>
+        <a class="btn" href="#reservieren" data-house="az">Tisch reservieren</a>
+      </div>
+    </div>
+    <div class="house__pics">
+      <figure class="frame rv"><img src="assets/img/az-gastraum.webp" width="999" height="666" alt="Voller Gastraum im Azsteakas am Abend" loading="lazy"><figcaption><b>Oben:</b> Abends im Gewölbe des Stammhauses</figcaption></figure>
+      <div class="pair">
+        <figure class="frame rv"><img src="assets/img/az-buffet.webp" width="750" height="562" alt="Salatbuffet im Azsteakas" loading="lazy"><figcaption><b>Links:</b> Das frische Salatbuffet</figcaption></figure>
+        <figure class="frame rv"><img src="assets/img/az-burger.webp" width="800" height="450" alt="Hausgemachter Black-Angus-Burger" loading="lazy"><figcaption><b>Rechts:</b> Black-Angus-Burger aus eigener Metzgerei</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="house house--flip" id="haus-sw" aria-labelledby="h-sw">
+    <div class="house__text stick">
+      <p class="kicker">Augsburg-Innenstadt · direkt nebenan</p>
+      <h3 class="house__title" id="h-sw">SPIESSWERK – Erlebnisgastronomie mit Feuer</h3>
+      <p class="house__first">Spektakulär, stilvoll, mit Leidenschaft.</p>
+      <p>Direkt neben dem Stammhaus verbindet das SPIESSWERK erstklassige Fleischkultur mit moderner Erlebnisgastronomie. Unser Markenzeichen sind hängende Lavastein-Grill-Spieße – mit zartem Rinderfilet, Black Angus, Pute oder King Prawns, auf Wunsch am Tisch flambiert.</p>
+      <p>An der stilvollen Bar klingt der Abend mit Signature-Cocktails und erlesenen Drinks aus.</p>
+      <dl class="house__facts">
+        <dt>Adresse</dt><dd>Ludwigstraße 21, 86152 Augsburg</dd>
+        <dt>Geöffnet</dt><dd>Mittags und abends · <span class="state" data-state="sw"></span></dd>
+      </dl>
+      <div class="btns">
+        <a class="btn btn--solid" href="../spiesswerk/">Zur Website</a>
+        <a class="btn" href="#reservieren" data-house="sw">Tisch reservieren</a>
+      </div>
+    </div>
+    <div class="house__pics">
+      <figure class="frame rv"><img src="assets/img/sw-raum.webp" width="600" height="400" alt="Gastraum des SPIESSWERK mit goldenen Wänden" loading="lazy"><figcaption><b>Oben:</b> Gold, Gewölbe und hängende Spieße</figcaption></figure>
+      <div class="pair">
+        <figure class="frame rv"><img src="assets/img/sw-bar.webp" width="600" height="400" alt="Bar des SPIESSWERK" loading="lazy"><figcaption><b>Links:</b> Die Cocktailbar</figcaption></figure>
+        <figure class="frame rv"><img src="assets/img/sw-fassade.webp" width="600" height="400" alt="Eingang des SPIESSWERK in der Ludwigstraße" loading="lazy"><figcaption><b>Rechts:</b> Ludwigstraße 21</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="house" id="haus-sm" aria-labelledby="h-sm">
+    <div class="house__text stick">
+      <p class="kicker">Augsburg-Hochfeld · im Prinz-Karl-Palais</p>
+      <h3 class="house__title" id="h-sm">SteakManufaktur – exklusives Fleischhandwerk</h3>
+      <p class="house__first">Die Königsklasse des Fleischgenusses.</p>
+      <p>Hier treffen die Meisterstücke aus unserer hauseigenen Metzgerei und unserem eigenen Dry-Aging-Reiferaum auf zeitlos-elegantes Design. Freuen Sie sich auf rare Spezialitäten wie U.S. Prime Beef, Wagyu und echtes japanisches Kobe-Beef.</p>
+      <p>Eine weitläufige Sommerterrasse und abtrennbare Räume bieten den Rahmen für Hochzeiten, Firmenfeiern, Tagungen und exklusives Catering.</p>
+      <dl class="house__facts">
+        <dt>Adresse</dt><dd>Schertlinstraße 23, 86159 Augsburg</dd>
+        <dt>Geöffnet</dt><dd>Abends ab 17:00 Uhr · <span class="state" data-state="sm"></span></dd>
+      </dl>
+      <div class="btns">
+        <a class="btn btn--solid" href="../steakmanufaktur/">Zur Website</a>
+        <a class="btn" href="#reservieren" data-house="sm">Tisch reservieren</a>
+      </div>
+    </div>
+    <div class="house__pics">
+      <figure class="frame rv"><img src="assets/img/sm-steak.webp" width="620" height="620" alt="Aufgeschnittenes Dry-Aged-Steak" loading="lazy"><figcaption><b>Oben:</b> Dry Aged aus dem eigenen Reiferaum</figcaption></figure>
+      <div class="pair">
+        <figure class="frame rv"><img src="assets/img/sm-terrasse.webp" width="620" height="620" alt="Sommerterrasse der SteakManufaktur am Abend" loading="lazy"><figcaption><b>Links:</b> Die Sommerterrasse</figcaption></figure>
+        <figure class="frame rv"><img src="assets/img/sm-saal.webp" width="1600" height="1066" alt="Gewölbe im Prinz-Karl-Palais" loading="lazy"><figcaption><b>Rechts:</b> Unter den Gewölben des Palais</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="house house--flip" id="haus-lm" aria-labelledby="h-lm">
+    <div class="house__text stick">
+      <p class="kicker">Königsbrunn · im Herzen der Stadt</p>
+      <h3 class="house__title" id="h-lm">Lounge Méditerranée – Grillkunst und Süden</h3>
+      <p class="house__first">Ein kulinarischer Kurzurlaub für alle Sinne.</p>
+      <p>Wir schlagen eine Brücke zwischen erstklassiger Grillkunst und der Leichtigkeit des Südens: edle Steaks, fangfrischer Fisch, erlesenes Seafood und mediterrane Vorspeisen, begleitet von passenden Spitzenweinen.</p>
+      <p>Warmes Holz und ein einladender Außenbereich sorgen vom ersten Moment an für Urlaubsstimmung.</p>
+      <dl class="house__facts">
+        <dt>Adresse</dt><dd>Rathausstraße 2, 86343 Königsbrunn</dd>
+        <dt>Geöffnet</dt><dd>Täglich ab 17:30 Uhr · <span class="state" data-state="lm"></span></dd>
+      </dl>
+      <div class="btns">
+        <a class="btn btn--solid" href="../lounge-mediterranee/">Zur Website</a>
+        <a class="btn" href="#reservieren" data-house="lm">Tisch reservieren</a>
+      </div>
+    </div>
+    <div class="house__pics">
+      <figure class="frame rv"><img src="assets/img/lm-terrasse.webp" width="1600" height="1200" alt="Terrasse der Lounge Méditerranée mit Palmen" loading="lazy"><figcaption><b>Oben:</b> Der Außenbereich unter dem Sonnensegel</figcaption></figure>
+      <div class="pair">
+        <figure class="frame rv"><img src="assets/img/lm-steak.webp" width="693" height="438" alt="Steak auf einem Teller in der Lounge Méditerranée" loading="lazy"><figcaption><b>Links:</b> Steak, mediterran begleitet</figcaption></figure>
+        <figure class="frame rv"><img src="assets/img/lm-abend.webp" width="1600" height="893" alt="Gäste am Abend in der Lounge Méditerranée" loading="lazy"><figcaption><b>Rechts:</b> Abends in der Lounge</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- Vollbild mit Liste der Häuser rechts; Bild wechselt beim Zeigen auf ein Haus -->
+  <section class="places" aria-label="Alle Häuser auf einen Blick">
+    <div class="places__bg" aria-hidden="true">
+      <img class="is-on" data-bg="all" src="assets/img/sm-tafel.webp" width="1200" height="900" alt="" loading="lazy">
+      <img data-bg="az" src="assets/img/az-fassade.webp" width="995" height="560" alt="" loading="lazy">
+      <img data-bg="sw" src="assets/img/sw-bar.webp" width="600" height="400" alt="" loading="lazy">
+      <img data-bg="sm" src="assets/img/sm-saal.webp" width="1600" height="1066" alt="" loading="lazy">
+      <img data-bg="lm" src="assets/img/lm-saal.webp" width="2000" height="1125" alt="" loading="lazy">
+    </div>
+    <div class="places__in">
+      <div class="places__say">
+        <p>Ein Mittag in der Innenstadt, ein Abend unter Gewölben oder ein Kurzurlaub im Süden – wo dürfen wir Sie empfangen?</p>
+        <a class="arrow-link" href="#adressen">Alle Adressen <svg width="44" height="10" viewBox="0 0 44 10" aria-hidden="true"><path d="M0 5h42M37 1l5 4-5 4" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M0 2.5h6M0 7.5h6" stroke="currentColor" stroke-width="1.2"/></svg></a>
+      </div>
+      <div class="places__list">
+        <p class="places__group">Augsburg</p>
+        <a href="../azsteakas/" data-hover="az">Azsteakas</a>
+        <a href="../spiesswerk/" data-hover="sw">Spiesswerk</a>
+        <a href="../steakmanufaktur/" data-hover="sm">SteakManufaktur</a>
+        <p class="places__group">Königsbrunn</p>
+        <a href="../lounge-mediterranee/" data-hover="lm">Lounge Méditerranée</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Qualität: zentrierter Kopf, Säulen als gerahmte Urkunden -->
+  <section class="quality" id="qualitaet" aria-labelledby="q-title">
+    <header class="head rv">
+      <p class="head__kicker">Unsere Manufaktur-Qualität</p>
+      <h2 class="head__title" id="q-title">Vom Direktimport bis zur Veredelung</h2>
+      <div class="star" aria-hidden="true"></div>
+      <p class="head__text">Spitzenqualität entsteht nur, wenn man jeden einzelnen Schritt selbst kontrolliert. Deshalb verlassen wir uns nicht auf anonyme Zwischenhändler oder industrielle Standardware, sondern halten die gesamte Wertschöpfungskette in eigener Hand.</p>
+    </header>
+    <ol class="pillars">
+      <li class="cert rv">
+        <svg class="doodle" viewBox="0 0 80 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 44h64l-7 11H15z"/><path d="M20 44V30h18v14M38 44V24h16v20"/><path d="M27 30v-6M46 24v-7M44 17h6"/><path d="M4 59c6-3 10 3 16 0s10 3 16 0 10 3 16 0 10 3 16 0 6 2 8 1"/><circle cx="62" cy="12" r="5"/></g></svg>
+        <p class="cert__no">Säule 01 · Herkunft</p>
+        <h3 class="cert__title">Hauseigener Direktimport</h3>
+        <div class="cert__rule" aria-hidden="true"></div>
+        <p>Über langjährige Partnerschaften mit ausgewählten Züchtern importieren wir selbst: argentinisches Weiderind, U.S. Prime Beef, Wagyu und zertifiziertes Kobe-Beef aus Japan.</p>
+      </li>
+      <li class="cert rv">
+        <svg class="doodle" viewBox="0 0 80 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 14h38v22H14z"/><circle cx="44" cy="21" r="3"/><path d="M52 22h18l3 6-3 6H52"/><path d="M10 52c4-6 12-9 22-8s18 4 26 2"/><path d="M16 56c10 2 22 2 34-1"/><path d="M24 46c3 3 3 7 0 9M38 45c3 3 3 7 0 10"/></g></svg>
+        <p class="cert__no">Säule 02 · Handwerk</p>
+        <h3 class="cert__title">Hauseigene Metzgerei</h3>
+        <div class="cert__rule" aria-hidden="true"></div>
+        <p>Unsere Fachleute schneiden und veredeln jeden Cut selbst – für höchste Frische, perfekte Marmorierung und lückenlose Rückverfolgbarkeit bis zum Ursprung.</p>
+      </li>
+      <li class="cert rv">
+        <svg class="doodle" viewBox="0 0 80 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6h44v54H10z"/><path d="M10 22h44M10 40h44"/><path d="M20 8v6M32 8v6M44 8v6"/><path d="M18 26c4-2 10-2 12 2s-2 8-6 8-8-6-6-10zM34 27c5-1 11 1 11 5s-5 5-9 4-6-7-2-9z"/><path d="M66 10v36"/><circle cx="66" cy="52" r="5"/><path d="M66 46v-20"/><path d="M70 18h3M70 26h3M70 34h3"/></g></svg>
+        <p class="cert__no">Säule 03 · Reifung</p>
+        <h3 class="cert__title">Dry Aging vor Ort</h3>
+        <div class="cert__rule" aria-hidden="true"></div>
+        <p>In klimatisierten Reifekammern, bei genau überwachter Temperatur, Luftfeuchtigkeit und Luftzirkulation, entwickelt das Fleisch sein nussig-intensives Aroma.</p>
+      </li>
+      <li class="cert rv">
+        <svg class="doodle" viewBox="0 0 80 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 30c0-12 12-20 26-20s26 8 26 20z"/><path d="M28 18l1 1M40 15l1 1M52 19l1 1M34 24l1 1M47 24l1 1"/><path d="M10 36c8 4 14-2 20 1s12 3 18 0 12-3 22 0"/><path d="M12 42h56c2 0 3 2 2 4l-1 2H11l-1-2c-1-2 0-4 2-4z"/><path d="M14 52h52c0 4-4 6-10 6H24c-6 0-10-2-10-6z"/></g></svg>
+        <p class="cert__no">Säule 04 · Eigenproduktion</p>
+        <h3 class="cert__title">Hausgemachte Pattys</h3>
+        <div class="cert__rule" aria-hidden="true"></div>
+        <p>Täglich frisch in unserer Metzgerei, zu 100 Prozent aus Black-Angus-Rindfleisch, grob gewolft und schonend geformt – für den puren Eigengeschmack.</p>
+      </li>
+    </ol>
+    <div class="years rv">
+      <p class="years__big"><span class="years__w">Fast</span><span class="years__n">20</span><span class="years__w">Jahre</span></p>
+      <div class="cert__rule" aria-hidden="true"></div>
+      <p class="years__txt">Erfahrung in Küche, Service, Catering und Gastronomie – mit strengsten Hygiene- und Frischestandards, einer lückenlosen Kühlkette und einem eingespielten Team.</p>
+    </div>
+  </section>
+
+  <!-- Adressen: Schema-Karte (fährt mit), daneben vier Häuser -->
+  <section class="where" id="adressen" aria-labelledby="w-title">
+    <div class="where__map stick">
+      <svg class="schema" viewBox="0 0 400 572" role="img" aria-labelledby="schema-t">
+        <title id="schema-t">Lage der vier Häuser: drei in Augsburg, eines in Königsbrunn</title>
+        <g fill="none" stroke="currentColor" stroke-linecap="round">
+          <path class="schema__city" d="M92 40c40-26 160-30 214-4 30 14 32 70 22 104-12 40-36 58-80 64-58 8-130 0-158-30-24-26-38-108 2-134z"/>
+          <path class="schema__city" d="M120 452c26-18 110-22 150-4 24 12 26 52 10 72-16 18-58 26-106 22-40-4-70-20-74-44-2-18 6-34 20-46z"/>
+          <path class="schema__road" d="M206 70c-6 60 8 100 4 150-4 60-22 110-20 170 1 30 0 54-4 92"/>
+          <path class="schema__river" d="M352 0c-14 70 8 130-10 210-14 70 6 140-12 220-10 50-2 90-8 130"/>
+        </g>
+        <text class="schema__lbl" x="196" y="234" text-anchor="end">Augsburg</text>
+        <text class="schema__lbl" x="112" y="440">Königsbrunn</text>
+        <text class="schema__tiny" x="214" y="320">B 17</text>
+        <text class="schema__tiny" x="330" y="300" transform="rotate(-80 330 300)">Lech</text>
+        <g class="schema__pins">
+          <a href="#ort-az" data-pin="az"><circle cx="222" cy="76" r="15"/><text x="222" y="81">1</text></a>
+          <a href="#ort-sw" data-pin="sw"><circle cx="186" cy="84" r="15"/><text x="186" y="89">2</text></a>
+          <a href="#ort-sm" data-pin="sm"><circle cx="214" cy="164" r="15"/><text x="214" y="169">3</text></a>
+          <a href="#ort-lm" data-pin="lm"><circle cx="190" cy="494" r="15"/><text x="190" y="499">4</text></a>
+        </g>
+        <text class="schema__tiny" x="200" y="566" text-anchor="middle">Schema, nicht maßstabsgetreu</text>
+      </svg>
+    </div>
+    <div class="where__list">
+      <header class="where__head">
+        <div class="kicker-rule" aria-hidden="true"></div>
+        <p class="kicker">Adressen &amp; Öffnungszeiten</p>
+        <h2 class="where__title" id="w-title">Vier Adressen, kurze Wege</h2>
+        <p>Drei Häuser liegen in Augsburg, zwei davon Tür an Tür in der Ludwigstraße. Die Lounge Méditerranée erreichen Sie in rund zwanzig Minuten Richtung Süden.</p>
+      </header>
+      <div class="addr" data-addr></div>
+    </div>
+  </section>
+
+  <!-- Feiern: Vollbild mit gerahmter Karte -->
+  <section class="events" id="feiern" aria-labelledby="f-title">
+    <img class="events__bg" src="assets/img/sm-tafel.webp" width="1200" height="900" alt="Festlich gedeckte Tafel unter Gewölben" loading="lazy">
+    <div class="events__card rv">
+      <p class="kicker">Feiern &amp; Catering</p>
+      <h2 class="events__title" id="f-title">Für Feste groß und klein</h2>
+      <p>Hochzeiten, Firmenfeiern, Tagungen oder ein Abend nur für Ihre Gäste: Die SteakManufaktur bietet abtrennbare Räume und eine weitläufige Sommerterrasse, unser Catering bringt die Küche zu Ihnen. Erzählen Sie uns, was Sie vorhaben – wir finden das passende Haus.</p>
+      <a class="u-link" href="#anfrage" data-open="eventModal">Anfrage senden</a>
+    </div>
+  </section>
+
+  <!-- Gutscheine: gerahmtes Foto, zentrierter Text -->
+  <section class="gift" id="gutscheine" aria-labelledby="g-title">
+    <figure class="frame rv"><img src="assets/img/wein.webp" width="1065" height="868" alt="Anstoßen mit Wein" loading="lazy"></figure>
+    <div class="gift__text rv">
+      <p class="head__kicker">Freude verschenken</p>
+      <h2 class="head__title" id="g-title">Gutscheine für unsere Häuser</h2>
+      <div class="star" aria-hidden="true"></div>
+      <p>Ein Abend am Grill ist ein Geschenk, das in Erinnerung bleibt – ob Kobe-Beef im Palais, Spieße vom Lavastein oder ein Kurzurlaub in Königsbrunn. Wählen Sie Haus und Betrag, wir melden uns mit allen Details.</p>
+      <a class="btn" href="#gutschein" data-open="giftModal">Gutschein anfragen</a>
+    </div>
+  </section>
+
+  <!-- Karriere -->
+  <section class="jobs" id="karriere" aria-labelledby="k-title">
+    <div class="jobs__text stick">
+      <div class="kicker-rule" aria-hidden="true"></div>
+      <p class="kicker">Karriere</p>
+      <h2 class="where__title" id="k-title">Arbeiten in vier Häusern</h2>
+      <p>Küche, Service, Bar oder Metzgerei: In unseren Restaurants arbeiten Menschen, die Gastfreundschaft ernst nehmen. Die offenen Stellen finden Sie bei den einzelnen Häusern.</p>
+      <ul class="jobs__list">
+        <li><a href="../azsteakas/#karriere"><span>Azsteakas</span><small>Augsburg-Innenstadt</small></a></li>
+        <li><a href="../spiesswerk/#karriere"><span>SPIESSWERK</span><small>Augsburg-Innenstadt</small></a></li>
+        <li><a href="../steakmanufaktur/#karriere"><span>SteakManufaktur</span><small>Augsburg-Hochfeld</small></a></li>
+        <li><a href="../lounge-mediterranee/#karriere"><span>Lounge Méditerranée</span><small>Königsbrunn</small></a></li>
+      </ul>
+    </div>
+    <figure class="frame rv"><img src="assets/img/team-bar.webp" width="708" height="398" alt="Team an der Bar des Azsteakas" loading="lazy"><figcaption><b>Oben:</b> Das Team im Stammhaus</figcaption></figure>
+  </section>
+
+  <!-- Zitat im Vollbild -->
+  <section class="saying" aria-label="Leitsatz">
+    <img src="assets/img/lm-abend.webp" width="1600" height="893" alt="" loading="lazy">
+    <p class="saying__text">„Vom Züchter bis auf Ihren Teller –<br><span>in eigener Hand.“</span></p>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="footer__cols">
+    <div>
+      <p class="footer__h">Unsere Häuser</p>
+      <ul class="footer__big">
+        <li><a href="../azsteakas/">Azsteakas</a></li>
+        <li><a href="../spiesswerk/">Spiesswerk</a></li>
+        <li><a href="../steakmanufaktur/">SteakManufaktur</a></li>
+        <li><a href="../lounge-mediterranee/">Lounge Méditerranée</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="footer__h">Besuch</p>
+      <ul class="footer__big">
+        <li><a href="#reservieren">Reservieren</a></li>
+        <li><a href="#feiern">Feiern &amp; Catering</a></li>
+        <li><a href="#gutscheine">Gutscheine</a></li>
+        <li><a href="#karriere">Karriere</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="footer__h">Unternehmen</p>
+      <ul class="footer__small">
+        <li>Azsteakas Restaurant GmbH &amp; Co. KG</li>
+        <li>Ludwigstraße 19 · 86152 Augsburg</li>
+        <li><a href="tel:+4982142070936">0821 420 70 936</a></li>
+        <li><a href="mailto:info@azsteakas.de">info@azsteakas.de</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer__base">
+    <p class="footer__note"><i>Fotos: aus den Häusern der Gruppe (Lizenzen der Azsteakas Restaurant GmbH &amp; Co. KG).</i></p>
+    <p class="footer__legal"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></p>
+  </div>
+  <a class="studio" href="https://buuq.de/" target="_blank" rel="noopener">
+    <svg class="studio__mark" viewBox="0 0 28 29" width="28" height="29" aria-hidden="true"><path d="M2.7 16.3 A10.5 10.5 0 0 0 23.7 16.3" fill="none" stroke="#FFABF8" stroke-width="3.97" stroke-linecap="round"/><circle cx="12.28" cy="5.84" r="1.95" fill="#FFABF8"/><circle cx="17.64" cy="6.78" r="1.95" fill="#FFABF8"/><circle cx="21.47" cy="9.84" r="1.95" fill="#FFABF8"/><circle cx="23.34" cy="13.58" r="1.95" fill="#FFABF8"/></svg>
+    <span class="studio__tx"><span class="studio__by">Website gestaltet von</span><b>BUUQ</b><span class="studio__what">Webdesign &amp; Marketing für Restaurants und Hotels · buuq.de</span></span>
+  </a>
+  <p class="footer__draft">Entwurf – Nutzung erst nach Vertragsschluss.</p>
+</footer>
+
+<!-- Reservierung: erst Haus, dann Datum und Uhrzeit -->
+<div class="modal modal--book" id="bookModal" role="dialog" aria-modal="true" aria-labelledby="bookTitle" hidden>
+  <div class="modal__dialog" tabindex="-1">
+    <button class="modal__close" type="button" data-close aria-label="Schließen">
+      <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+    </button>
+    <p class="kicker">Reservierung</p>
+    <h2 class="modal__title" id="bookTitle">Tisch reservieren</h2>
+    <form id="bookForm" novalidate>
+      <fieldset class="field">
+        <legend>In welchem Haus?</legend>
+        <div class="pick" data-pick></div>
+        <p class="field__err" id="e-house" hidden></p>
+      </fieldset>
+      <div class="book__rest" data-rest hidden>
+        <p class="modal__lead" data-lead></p>
+        <div class="grid2">
+          <div class="field">
+            <label for="b-date">Datum</label>
+            <input id="b-date" name="date" type="date" required>
+            <p class="field__err" id="e-date" hidden></p>
+          </div>
+          <div class="field">
+            <label for="b-guests">Personen</label>
+            <select id="b-guests" name="guests">
+              <option value="1">1 Person</option>
+              <option value="2" selected>2 Personen</option>
+              <option value="3">3 Personen</option>
+              <option value="4">4 Personen</option>
+              <option value="5">5 Personen</option>
+              <option value="6">6 Personen</option>
+              <option value="7">7 Personen</option>
+              <option value="8">8 Personen</option>
+              <option value="9">mehr als 8 – bitte anrufen</option>
+            </select>
+            <p class="field__err" id="e-guests" hidden></p>
+          </div>
+        </div>
+        <fieldset class="field">
+          <legend>Uhrzeit</legend>
+          <div class="slots" data-slots></div>
+          <p class="field__err" id="e-time" hidden></p>
+        </fieldset>
+        <div class="grid2">
+          <div class="field">
+            <label for="b-name">Name</label>
+            <input id="b-name" type="text" autocomplete="name" required>
+            <p class="field__err" id="e-name" hidden></p>
+          </div>
+          <div class="field">
+            <label for="b-phone">Telefon</label>
+            <input id="b-phone" type="tel" autocomplete="tel" inputmode="tel" required>
+            <p class="field__err" id="e-phone" hidden></p>
+          </div>
+        </div>
+        <div class="field">
+          <label for="b-mail">E-Mail</label>
+          <input id="b-mail" type="email" autocomplete="email" required>
+          <p class="field__err" id="e-mail" hidden></p>
+        </div>
+        <div class="field">
+          <label for="b-note">Anmerkung <span class="opt">(optional)</span></label>
+          <textarea id="b-note" rows="2" placeholder="Anlass, Kinderstuhl, Allergien …"></textarea>
+        </div>
+        <div class="field field--check">
+          <input id="b-consent" type="checkbox" required>
+          <label for="b-consent">Ich bin einverstanden, dass meine Angaben zur Bearbeitung der Reservierung verarbeitet werden (<a href="datenschutz.html">Datenschutz</a>).</label>
+          <p class="field__err" id="e-consent" hidden></p>
+        </div>
+        <div class="submit">
+          <button class="btn btn--solid btn--lg" type="submit">Verbindlich reservieren</button>
+          <p class="summary" data-summary aria-live="polite"></p>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Anfrage für Feiern und Catering -->
+<div class="modal" id="eventModal" role="dialog" aria-modal="true" aria-labelledby="evTitle" hidden>
+  <div class="modal__dialog" tabindex="-1">
+    <button class="modal__close" type="button" data-close aria-label="Schließen">
+      <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+    </button>
+    <p class="kicker">Feiern &amp; Catering</p>
+    <h2 class="modal__title" id="evTitle">Ihre Anfrage</h2>
+    <form id="eventForm" novalidate>
+      <div class="grid2">
+        <div class="field">
+          <label for="v-kind">Anlass</label>
+          <select id="v-kind">
+            <option value="">Bitte wählen</option>
+            <option>Hochzeit</option><option>Firmenfeier</option><option>Tagung</option><option>Geburtstag</option><option>Catering</option><option>Sonstiges</option>
+          </select>
+          <p class="field__err" id="e-v-kind" hidden></p>
+        </div>
+        <div class="field">
+          <label for="v-house">Haus</label>
+          <select id="v-house">
+            <option value="">Beraten Sie mich</option>
+            <option>Azsteakas</option><option>SPIESSWERK</option><option>SteakManufaktur</option><option>Lounge Méditerranée</option>
+          </select>
+        </div>
+      </div>
+      <div class="grid2">
+        <div class="field">
+          <label for="v-date">Wunschtermin</label>
+          <input id="v-date" type="date">
+          <p class="field__err" id="e-v-date" hidden></p>
+        </div>
+        <div class="field">
+          <label for="v-guests">Gäste (ungefähr)</label>
+          <input id="v-guests" type="number" min="1" max="500" inputmode="numeric">
+          <p class="field__err" id="e-v-guests" hidden></p>
+        </div>
+      </div>
+      <div class="grid2">
+        <div class="field">
+          <label for="v-name">Name</label>
+          <input id="v-name" type="text" autocomplete="name">
+          <p class="field__err" id="e-v-name" hidden></p>
+        </div>
+        <div class="field">
+          <label for="v-mail">E-Mail</label>
+          <input id="v-mail" type="email" autocomplete="email">
+          <p class="field__err" id="e-v-mail" hidden></p>
+        </div>
+      </div>
+      <div class="field">
+        <label for="v-note">Was haben Sie vor? <span class="opt">(optional)</span></label>
+        <textarea id="v-note" rows="3" placeholder="Uhrzeit, Menüwünsche, Technik …"></textarea>
+      </div>
+      <div class="field field--check">
+        <input id="v-consent" type="checkbox">
+        <label for="v-consent">Ich bin einverstanden, dass meine Angaben zur Bearbeitung der Anfrage verarbeitet werden (<a href="datenschutz.html">Datenschutz</a>).</label>
+        <p class="field__err" id="e-v-consent" hidden></p>
+      </div>
+      <div class="submit"><button class="btn btn--solid btn--lg" type="submit">Anfrage senden</button></div>
+    </form>
+  </div>
+</div>
+
+<!-- Gutschein -->
+<div class="modal" id="giftModal" role="dialog" aria-modal="true" aria-labelledby="giTitle" hidden>
+  <div class="modal__dialog" tabindex="-1">
+    <button class="modal__close" type="button" data-close aria-label="Schließen">
+      <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+    </button>
+    <p class="kicker">Freude verschenken</p>
+    <h2 class="modal__title" id="giTitle">Gutschein anfragen</h2>
+    <form id="giftForm" novalidate>
+      <div class="field">
+        <label for="g-house">Für welches Haus?</label>
+        <select id="g-house">
+          <option value="">Bitte wählen</option>
+          <option>Azsteakas</option><option>SPIESSWERK</option><option>SteakManufaktur</option><option>Lounge Méditerranée</option>
+        </select>
+        <p class="field__err" id="e-g-house" hidden></p>
+      </div>
+      <fieldset class="field">
+        <legend>Betrag</legend>
+        <div class="amounts" data-amounts>
+          <button type="button" class="slot" data-amount="50" aria-pressed="false">50 €</button>
+          <button type="button" class="slot" data-amount="100" aria-pressed="true">100 €</button>
+          <button type="button" class="slot" data-amount="150" aria-pressed="false">150 €</button>
+          <button type="button" class="slot" data-amount="250" aria-pressed="false">250 €</button>
+        </div>
+      </fieldset>
+      <div class="grid2">
+        <div class="field">
+          <label for="g-name">Ihr Name</label>
+          <input id="g-name" type="text" autocomplete="name">
+          <p class="field__err" id="e-g-name" hidden></p>
+        </div>
+        <div class="field">
+          <label for="g-mail">E-Mail</label>
+          <input id="g-mail" type="email" autocomplete="email">
+          <p class="field__err" id="e-g-mail" hidden></p>
+        </div>
+      </div>
+      <div class="field">
+        <label for="g-for">Für wen? <span class="opt">(optional)</span></label>
+        <input id="g-for" type="text" placeholder="Name auf dem Gutschein">
+      </div>
+      <div class="field field--check">
+        <input id="g-consent" type="checkbox">
+        <label for="g-consent">Ich bin einverstanden, dass meine Angaben zur Bearbeitung der Anfrage verarbeitet werden (<a href="datenschutz.html">Datenschutz</a>).</label>
+        <p class="field__err" id="e-g-consent" hidden></p>
+      </div>
+      <div class="submit"><button class="btn btn--solid btn--lg" type="submit">Gutschein anfragen</button></div>
+    </form>
+  </div>
+</div>
+
+<!-- Bestätigung -->
+<div class="modal" id="okModal" role="dialog" aria-modal="true" aria-labelledby="okTitle" hidden>
+  <div class="modal__dialog modal__dialog--ok" tabindex="-1">
+    <button class="modal__close" type="button" data-close aria-label="Schließen">
+      <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+    </button>
+    <div class="star" aria-hidden="true"></div>
+    <h2 class="modal__title" id="okTitle">Vielen Dank</h2>
+    <div id="okBody"></div>
+    <button class="btn" type="button" data-close>Schließen</button>
+  </div>
+</div>
+
+<script src="assets/js/data.js?v=1"></script>
+<script src="assets/js/app.js?v=1"></script>
+</body>
+</html>

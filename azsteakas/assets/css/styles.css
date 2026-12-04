@@ -601,3 +601,7 @@ main > section + section { border-top: 2px solid var(--line-strong); }
 .loader__name { margin: 4px 0 0; font: 600 1.5rem/1 var(--display); text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink); }
 @keyframes azBurn { to { stroke-dashoffset: 0; } }
 @keyframes azPulse { from { transform: scale(1); } to { transform: scale(1.06); } }
+
+/* Verweise auf die anderen Häuser der Gruppe */
+.footer__houses { margin: calc(var(--sp) * 2) 0 0; font-size: 0.9375rem; }
+.footer__houses a { color: inherit; text-underline-offset: 3px; }
