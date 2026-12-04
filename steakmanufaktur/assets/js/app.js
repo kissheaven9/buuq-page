@@ -456,10 +456,26 @@
     $$('.rv').forEach(function (el) { io.observe(el); });
   }
 
+  /* ---------- Kürzere Spalte fährt mit ---------- */
+  function initStick() {
+    var els = $$('.stick'); if (!els.length) return;
+    var HEAD = 92, GAP = 24;
+    function fit() {
+      var vh = window.innerHeight;
+      els.forEach(function (el) {
+        var h = el.offsetHeight;
+        el.style.top = (h + HEAD + GAP > vh ? Math.round(vh - h - GAP) : HEAD) + 'px';
+      });
+    }
+    fit(); window.addEventListener('resize', fit);
+    window.addEventListener('load', fit);
+    $$('.stick img').forEach(function (i) { if (!i.complete) i.addEventListener('load', fit); });
+  }
+
   /* ---------- Start ---------- */
 
   renderStatus(); renderHours(); setInterval(renderStatus, 60000);
-  initMenu(); renderFavs(); renderOrigins(); renderBar(); initBook(); initNav(); initHeader(); initCredo(); initReveal();
+  initMenu(); renderFavs(); renderOrigins(); renderBar(); initBook(); initNav(); initHeader(); initCredo(); initReveal(); initStick();
   var ml = $('#mapLoad'); if (ml) ml.addEventListener('click', loadMap);
   typo(document.body);
 })();

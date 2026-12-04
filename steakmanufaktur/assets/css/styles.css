@@ -246,7 +246,7 @@ main > section { padding: clamp(72px, 10vw, 152px) var(--gutter); max-width: var
 
 /* ---------- Bar ---------- */
 .bar { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: calc(var(--sp) * 10); align-items: start; border-top: 1px solid var(--line); }
-.bar__imgs { display: grid; gap: calc(var(--sp) * 3); position: sticky; top: 96px; }
+.bar__imgs { display: grid; gap: calc(var(--sp) * 3); }
 .bar__imgs .pic:first-child picture { aspect-ratio: 3 / 2; height: auto; }
 .bar__imgs .pic:last-child { width: 72%; margin-left: auto; }
 .bar__imgs .pic:last-child picture { aspect-ratio: 16 / 9; height: auto; }
@@ -440,7 +440,6 @@ main > section { padding: clamp(72px, 10vw, 152px) var(--gutter); max-width: var
   .origin__list { grid-column: 1; grid-row: auto; }
   .origin__pic { grid-row: auto; max-width: 520px; }
   .bar, .house, .events, .contact, .book { grid-template-columns: 1fr; gap: calc(var(--sp) * 6); }
-  .bar__imgs { position: static; }
   .terrace { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .terrace__text { grid-column: 1 / -1; grid-row: 1; max-width: 60ch; }
   .terrace__b picture { aspect-ratio: 1; }
@@ -543,3 +542,10 @@ main > section { padding: clamp(72px, 10vw, 152px) var(--gutter); max-width: var
   font-variant-numeric: lining-nums tabular-nums; font-feature-settings: "lnum" 1, "tnum" 1;
 }
 .score__n, .rooms b { font-variant-numeric: lining-nums proportional-nums; font-feature-settings: "lnum" 1; }
+
+/* Zwei Spalten: die kürzere Spalte fährt beim Scrollen mit (wie die Kapitel der Speisekarte).
+   Höher als der Bildschirm → app.js setzt top so, dass erst ihr Ende sichtbar wird, dann bleibt sie stehen. */
+@media (min-width: 1181px) {
+  .origin, .bar, .book, .house, .events, .contact { align-items: start; }
+  .stick { position: sticky; top: 92px; align-self: start; }
+}
