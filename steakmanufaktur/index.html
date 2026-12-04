@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SteakManufaktur Augsburg · Steakhaus im Prinz-Karl-Palais</title>
+  <meta name="description" content="U.S. Prime, Black Angus, bayerischer Jungbulle dry aged und original Kobe Beef unter den Ziegelgewölben des Prinz-Karl-Palais. Speisekarte mit Preisen, Bar, Events und Tischreservierung.">
+  <!-- Entwurf: nicht indexieren. Beim Umzug auf steakmanufaktur.com canonical/OG umstellen -->
+  <meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:site_name" content="SteakManufaktur">
+  <meta property="og:title" content="SteakManufaktur · Entwurf der neuen Website">
+  <meta property="og:description" content="Steakhaus im Prinz-Karl-Palais, Augsburg.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="theme-color" content="#1b1410">
+  <link rel="preload" href="assets/fonts/CormorantGaramond-300-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/Jost-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/styles.css?v=1">
+  <script src="assets/js/guard.js?v=1"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Restaurant",
+    "name": "SteakManufaktur",
+    "description": "Steakhaus im historischen Prinz-Karl-Palais in Augsburg: U.S. Prime, Black Angus, bayerischer Jungbulle dry aged und Kobe Beef.",
+    "url": "https://www.steakmanufaktur.com/",
+    "telephone": "+49 821 78088800",
+    "email": "info@steakmanufaktur.com",
+    "servesCuisine": ["Steakhaus"],
+    "acceptsReservations": "True",
+    "priceRange": "€€€",
+    "address": { "@type": "PostalAddress", "streetAddress": "Schertlinstraße 23", "postalCode": "86159", "addressLocality": "Augsburg", "addressRegion": "Bayern", "addressCountry": "DE" },
+    "geo": { "@type": "GeoCoordinates", "latitude": 48.3532, "longitude": 10.8958 },
+    "openingHoursSpecification": [
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday"], "opens": "17:30", "closes": "21:30" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Friday", "Saturday", "Sunday"], "opens": "17:00", "closes": "21:30" }
+    ]
+  }
+  </script>
+</head>
+<body>
+
+<a class="skip" href="#karte">Zur Speisekarte springen</a>
+
+<header class="header" id="top">
+  <div class="nav" id="nav">
+    <nav class="nav__main" aria-label="Hauptnavigation">
+      <a href="#karte">Speisekarte</a>
+      <a href="#fleisch">Fleisch</a>
+      <a href="#bar">Bar &amp; Wein</a>
+      <a href="#haus">Das Haus</a>
+    </nav>
+    <nav class="nav__more" aria-label="Weitere Bereiche">
+      <a href="#feiern">Events</a>
+      <a href="#gutscheine">Gutscheine</a>
+      <a href="#kontakt">Kontakt</a>
+    </nav>
+  </div>
+  <a class="brand" href="#top" aria-label="SteakManufaktur – zum Seitenanfang">
+    <img src="assets/img/logo.png" width="480" height="298" alt="SteakManufaktur Restaurant">
+  </a>
+  <div class="header__end">
+    <nav class="nav-r" aria-label="Weitere Bereiche">
+      <a href="#feiern">Events</a>
+      <a href="#gutscheine">Gutscheine</a>
+      <a href="#kontakt">Kontakt</a>
+    </nav>
+    <a class="btn btn--line" href="#reservieren">Reservieren</a>
+  </div>
+  <button class="burger" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menü öffnen">
+    <span></span><span></span>
+  </button>
+</header>
+
+<main>
+
+  <section class="hero" aria-labelledby="hero-title">
+    <picture class="hero__bg">
+      <source media="(max-width: 760px)" type="image/webp" srcset="assets/img/hero-m.webp">
+      <source media="(max-width: 760px)" srcset="assets/img/hero-m.jpg">
+      <source type="image/webp" srcset="assets/img/hero.webp">
+      <img src="assets/img/hero.jpg" width="1600" height="1066" alt="Ziegelgewölbe der SteakManufaktur mit Kronleuchter und gedeckten Tischen" fetchpriority="high">
+    </picture>
+    <div class="hero__inner">
+      <p class="eyebrow">Im Prinz-Karl-Palais · Augsburg</p>
+      <h1 id="hero-title">Bestes Fleisch.<br><em>Perfektes Handwerk.</em></h1>
+      <ul class="hero__facts">
+        <li>U.S. Prime dry aged</li>
+        <li>Original Kobe Beef</li>
+        <li>Abends ab 17 Uhr</li>
+      </ul>
+      <div class="hero__actions">
+        <a class="btn btn--gold" href="#reservieren">Tisch reservieren</a>
+        <a class="btn btn--line" href="#karte">Speisekarte</a>
+      </div>
+      <p class="hero__proof"><a href="#bewertungen"><b>4,8</b> bei Google · 2.569 Bewertungen</a><span>Schlemmer Atlas 2026 · empfohlen</span></p>
+    </div>
+    <a class="hero__scroll" href="#credo" aria-label="Weiter nach unten"><span></span></a>
+  </section>
+
+  <section class="credo" id="credo" aria-label="Unser Credo">
+    <p class="eyebrow">Herzlich willkommen</p>
+    <p class="credo__text" data-reveal>Unser Name ist unser Credo. Bestes Fleisch und perfektes Handwerk – unter den Ziegelgewölben des Prinz-Karl-Palais, am Kamin oder im Sommer draußen auf der Gartenterrasse.</p>
+    <div class="credo__hours">
+      <div class="credo__status"><span class="status status--big" data-status></span></div>
+      <dl class="hours" data-hours></dl>
+      <p class="credo__note">Küche bis 21:30 Uhr · Reservierungen für denselben Abend online bis 14:00 Uhr, danach telefonisch: <a href="tel:+4982178088800">0821 780 88 800</a></p>
+    </div>
+  </section>
+
+  <section class="origin" id="fleisch" aria-labelledby="fleisch-title">
+    <div class="origin__head">
+      <p class="eyebrow">Fleischqualität</p>
+      <h2 id="fleisch-title">Vier Herkünfte,<br><em>ein Anspruch</em></h2>
+      <p>Wir legen größten Wert auf hervorragende Fleischqualität und verarbeiten überwiegend diese vier Herkünfte. Gäste erzählen vom Reifeschrank im Gastraum – vom Rindernacken bis zum echten Kobe.</p>
+    </div>
+    <ol class="origin__list" data-origins></ol>
+    <figure class="pic origin__pic">
+      <picture><source type="image/webp" srcset="assets/img/reifeschrank.webp"><img src="assets/img/reifeschrank.jpg" width="550" height="733" alt="Reifeschrank mit trocken reifenden Rinderrücken und Steaks" loading="lazy"></picture>
+      <figcaption>Der Reifeschrank im Gastraum<span class="pic__src">Foto: Gast auf Restaurant Guru</span></figcaption>
+    </figure>
+  </section>
+
+  <section class="favs" id="empfehlungen" aria-labelledby="favs-title">
+    <div class="section__head">
+      <div><p class="eyebrow">Empfehlungen des Hauses</p><h2 id="favs-title">Was Gäste <em>bestellen</em></h2></div>
+      <p>Drei Teller, die in den Bewertungen immer wieder genannt werden.</p>
+    </div>
+    <div class="favs__grid" data-favs></div>
+  </section>
+
+  <section class="menu" id="karte" aria-labelledby="karte-title">
+    <div class="section__head">
+      <div><p class="eyebrow">Food</p><h2 id="karte-title">Speise<em>karte</em></h2></div>
+      <p>Sechs Kapitel, Preise in Euro inkl. Mehrwertsteuer und Bedienung. Stand Dezember 2026.</p>
+    </div>
+    <div class="menu__layout">
+      <aside class="menu__side">
+        <div class="tabs" role="tablist" aria-label="Speisekarte nach Kapiteln" data-tabs></div>
+        <div class="chips" data-filters>
+          <button class="chip" type="button" data-filter="veg" aria-pressed="false">vegetarisch</button>
+          <button class="chip" type="button" data-filter="vegan" aria-pressed="false">vegan</button>
+        </div>
+      </aside>
+      <div class="menu__main">
+        <div class="menu__panel" data-panel role="tabpanel"></div>
+        <div class="menu__end">
+          <p>Zutaten und Allergene erklärt Ihnen das Team am Tisch.</p>
+          <a class="btn btn--gold" href="#reservieren">Tisch reservieren</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bar" id="bar" aria-labelledby="bar-title">
+    <div class="bar__imgs">
+      <figure class="pic"><picture><source type="image/webp" srcset="assets/img/bar.webp"><img src="assets/img/bar.jpg" width="970" height="646" alt="Bar unter dem Ziegelgewölbe mit Kronleuchter und Barhockern" loading="lazy"></picture><figcaption>Die Bar</figcaption></figure>
+      <figure class="pic"><picture><source type="image/webp" srcset="assets/img/weinwand.webp"><img src="assets/img/weinwand.jpg" width="970" height="546" alt="Hinterleuchtete Weinwand mit liegenden Flaschen" loading="lazy"></picture><figcaption>Die Weinwand</figcaption></figure>
+    </div>
+    <div class="bar__text">
+      <p class="eyebrow">Bar &amp; Wein</p>
+      <h2 id="bar-title">Vor dem Steak,<br><em>nach dem Dessert</em></h2>
+      <p>Neben den Klassikern und unseren Favoriten mixen wir Ihnen gern etwas ganz Neues. Zitrusfrüchte pressen wir täglich frisch. Die umfangreiche Weinkarte liegt im Restaurant bereit – darauf sind wir stolz.</p>
+      <div class="bar__cols">
+        <div>
+          <h3>Cocktails</h3>
+          <ul class="drinks" data-bar></ul>
+        </div>
+        <div>
+          <h3>Offene Weine <small>0,2 l</small></h3>
+          <ul class="drinks drinks--wine" data-wine></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="book" id="reservieren" aria-labelledby="book-title">
+    <div class="book__text">
+      <p class="eyebrow">Reservierung</p>
+      <h2 id="book-title">Ihr Tisch<br><em>im Palais</em></h2>
+      <p>Für denselben Abend nehmen wir Reservierungen online bis 14:00 Uhr an – danach und für Gruppen ab neun Personen telefonisch unter <a href="tel:+4982178088800">0821 780 88 800</a>. Die Bestätigung kommt per E-Mail.</p>
+      <p class="book__hint">Mo–Do ab 17:30 Uhr, Fr–So ab 17:00 Uhr · Küche bis 21:30 Uhr. Ab 17:00 Uhr parken Sie kostenlos in unserer Tiefgarage.</p>
+    </div>
+    <form class="book__form" id="bookForm" novalidate>
+      <div class="book__grid">
+        <div class="field">
+          <label for="b-date">Datum</label>
+          <input id="b-date" name="date" type="date" required>
+          <p class="field__err" id="e-date" hidden></p>
+        </div>
+        <div class="field">
+          <label for="b-guests">Personen</label>
+          <select id="b-guests" name="guests" required>
+            <option value="1">1 Person</option>
+            <option value="2" selected>2 Personen</option>
+            <option value="3">3 Personen</option>
+            <option value="4">4 Personen</option>
+            <option value="5">5 Personen</option>
+            <option value="6">6 Personen</option>
+            <option value="7">7 Personen</option>
+            <option value="8">8 Personen</option>
+            <option value="9">mehr als 8 – bitte anrufen</option>
+          </select>
+          <p class="field__err" id="e-guests" hidden></p>
+        </div>
+      </div>
+      <fieldset class="field field--slots">
+        <legend>Uhrzeit</legend>
+        <div class="slots" data-slots></div>
+        <p class="field__err" id="e-time" hidden></p>
+      </fieldset>
+      <div class="book__grid">
+        <div class="field">
+          <label for="b-name">Name</label>
+          <input id="b-name" name="name" type="text" autocomplete="name" required>
+          <p class="field__err" id="e-name" hidden></p>
+        </div>
+        <div class="field">
+          <label for="b-phone">Telefon</label>
+          <input id="b-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required>
+          <p class="field__err" id="e-phone" hidden></p>
+        </div>
+      </div>
+      <div class="field">
+        <label for="b-mail">E-Mail</label>
+        <input id="b-mail" name="mail" type="email" autocomplete="email" required>
+        <p class="field__err" id="e-mail" hidden></p>
+      </div>
+      <div class="field">
+        <label for="b-note">Anmerkung <span class="field__opt">(optional)</span></label>
+        <textarea id="b-note" name="note" rows="2" placeholder="Jahrestag, Platz am Kamin, Allergien …"></textarea>
+      </div>
+      <div class="field field--check">
+        <input id="b-consent" name="consent" type="checkbox" required>
+        <label for="b-consent">Ich bin einverstanden, dass meine Angaben zur Bearbeitung der Reservierung verarbeitet werden (<a href="datenschutz.html">Datenschutz</a>).</label>
+        <p class="field__err" id="e-consent" hidden></p>
+      </div>
+      <div class="book__submit">
+        <button class="btn btn--gold btn--lg" type="submit">Verbindlich reservieren</button>
+        <p class="book__summary" data-summary aria-live="polite"></p>
+      </div>
+    </form>
+  </section>
+
+  <section class="reviews" id="bewertungen" aria-labelledby="rev-title">
+    <div class="section__head">
+      <div><p class="eyebrow">Gästestimmen</p><h2 id="rev-title">Über 4.300 <em>Bewertungen</em></h2></div>
+      <p>Durchschnitt auf vier Portalen, Stand 2. Dezember 2026. Empfohlen im Schlemmer Atlas 2026, bei Restaurant Guru 2026 als „Das beste Steaks“ ausgezeichnet und auf Platz 8 von 1.056 Restaurants in Augsburg.</p>
+    </div>
+    <div class="scores">
+      <a class="score" href="https://www.google.com/maps/search/SteakManufaktur+Augsburg" target="_blank" rel="noopener noreferrer"><span class="score__n">4,8</span><span class="score__src">Google</span><span class="score__cnt">2.569 Bewertungen</span></a>
+      <a class="score" href="https://www.tripadvisor.de/Search?q=SteakManufaktur%20Augsburg" target="_blank" rel="noopener noreferrer"><span class="score__n">4,7</span><span class="score__src">Tripadvisor</span><span class="score__cnt">1.247 Bewertungen</span></a>
+      <a class="score" href="https://www.facebook.com/search/top?q=SteakManufaktur%20Augsburg" target="_blank" rel="noopener noreferrer"><span class="score__n">4,5</span><span class="score__src">Facebook</span><span class="score__cnt">457 Bewertungen</span></a>
+      <a class="score" href="https://de.restaurantguru.com/Steakmanufaktur-Augsburg" target="_blank" rel="noopener noreferrer"><span class="score__n">8,9</span><span class="score__src">Foursquare <small>von 10</small></span><span class="score__cnt">38 Bewertungen</span></a>
+    </div>
+    <div class="stars">
+      <p class="stars__lead">Vier von fünf Gästen geben <em>fünf Sterne</em></p>
+      <ul class="bars" aria-label="Sterneverteilung der 2.550 Google-Rezensionen">
+        <li><span>5</span><i style="--w: 83%"></i><span>83 %</span></li>
+        <li><span>4</span><i style="--w: 12%"></i><span>12 %</span></li>
+        <li><span>3</span><i style="--w: 4%"></i><span>4 %</span></li>
+        <li><span>2</span><i style="--w: 1%"></i><span>1 %</span></li>
+        <li><span>1</span><i style="--w: 1%"></i><span>&lt; 1 %</span></li>
+      </ul>
+    </div>
+    <ul class="quotes">
+      <li class="quote">
+        <blockquote>„Der Reifeschrank ist ein absoluter Hingucker. Tolle gereifte verschiedene Fleischsorten vom Rindernacken bis hin zum echten Kobe! Erstklassiger Service für einen unvergesslichen Abend.“</blockquote>
+        <footer>gregor fizzler · August 2026 · <a href="https://de.restaurantguru.com/Steakmanufaktur-Augsburg" target="_blank" rel="noopener noreferrer">Restaurant Guru</a></footer>
+      </li>
+      <li class="quote">
+        <blockquote>„Super Service &amp; die besten Steaks in Augsburg! Wir waren rundum zufrieden und kommen gerne wieder!“</blockquote>
+        <footer>Rudi Waldmann · November 2026 · Google</footer>
+      </li>
+      <li class="quote">
+        <blockquote>„Unglaublich lecker. Ich habe noch nie ein so gutes Steak gegessen. Ihr müsst unbedingt das US Prime Beef bestellen.“</blockquote>
+        <footer>pepe · August 2026 · <a href="https://de.restaurantguru.com/Steakmanufaktur-Augsburg" target="_blank" rel="noopener noreferrer">Restaurant Guru</a></footer>
+      </li>
+    </ul>
+  </section>
+
+  <section class="house" id="haus" aria-labelledby="haus-title">
+    <div class="house__text">
+      <p class="eyebrow">Das Haus</p>
+      <h2 id="haus-title">Unter den Gewölben<br><em>des Palais</em></h2>
+      <p>Die SteakManufaktur liegt im historischen Prinz-Karl-Palais im Augsburger Hochfeld. Unter hell ausgeleuchteten Ziegelgewölben und Steinsäulen stehen lange Tafeln und Nischen, am Ende des Saals brennt der Kamin. Unser Anspruch gilt auch hier: Das Beste ist gerade gut genug.</p>
+      <ul class="facts">
+        <li><b>Lage</b><span>Prinz-Karl-Viertel, Hochfeld – Schertlinstraße 23</span></li>
+        <li><b>Parken</b><span>ab 17:00 Uhr kostenlos in unserer Tiefgarage, Einfahrt gleich hinter der Bäckerei Wolf</span></li>
+        <li><b>Räume</b><span>Gewölbesaal, Kamin-Lounge, Bar, separate Eventräume bis 180 Gäste</span></li>
+        <li><b>Draußen</b><span>Gartenterrasse in der warmen Jahreszeit</span></li>
+        <li><b>Gruppe</b><span>eines von vier Restaurants der Azsteakas-Gruppe – Gutscheine gelten in allen</span></li>
+      </ul>
+    </div>
+    <div class="mosaic">
+      <figure class="pic mosaic__a"><picture><source type="image/webp" srcset="assets/img/saal.webp"><img src="assets/img/saal.jpg" width="970" height="646" alt="Gewölbesaal mit Steinsäulen und Blick auf den Kamin" loading="lazy"></picture><figcaption>Gewölbesaal</figcaption></figure>
+      <figure class="pic mosaic__b"><picture><source type="image/webp" srcset="assets/img/kamin.webp"><img src="assets/img/kamin.jpg" width="970" height="646" alt="Kamin-Lounge mit Ledersesseln und Kronleuchter" loading="lazy"></picture><figcaption>Kamin-Lounge</figcaption></figure>
+      <figure class="pic mosaic__c"><picture><source type="image/webp" srcset="assets/img/nische.webp"><img src="assets/img/nische.jpg" width="970" height="646" alt="Nische mit Lederbänken unter dem Gewölbe" loading="lazy"></picture><figcaption>Nischen</figcaption></figure>
+      <figure class="pic mosaic__d"><picture><source type="image/webp" srcset="assets/img/raum-blau.webp"><img src="assets/img/raum-blau.jpg" width="970" height="646" alt="Separater Raum mit blauen Polsterbänken" loading="lazy"></picture><figcaption>Separater Raum</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="terrace" id="terrasse" aria-labelledby="terrasse-title">
+    <figure class="pic terrace__a"><picture><source type="image/webp" srcset="assets/img/terrasse-abend.webp"><img src="assets/img/terrasse-abend.jpg" width="620" height="620" alt="Gartenterrasse am Abend mit Holztafeln, Kerzen und beleuchteten Bäumen" loading="lazy"></picture><figcaption>Gartenterrasse am Abend</figcaption></figure>
+    <div class="terrace__text">
+      <p class="eyebrow">Sommer</p>
+      <h2 id="terrasse-title">Draußen<br><em>im Garten</em></h2>
+      <p>In der warmen Jahreszeit decken wir auf der Gartenterrasse des Palais ein – unter Bäumen, an langen Holztafeln, bei Kerzenlicht. Für Feiern nehmen wir die Terrasse bei schönem Wetter gern dazu.</p>
+      <a class="btn btn--line" href="#reservieren">Tisch reservieren</a>
+    </div>
+    <figure class="pic terrace__b"><picture><source type="image/webp" srcset="assets/img/terrasse-tag.webp"><img src="assets/img/terrasse-tag.jpg" width="700" height="1244" alt="Festlich gedeckte lange Tafel auf der Terrasse bei Sonne" loading="lazy"></picture><figcaption>Gedeckte Tafel im Sommer</figcaption></figure>
+  </section>
+
+  <section class="events" id="feiern" aria-labelledby="events-title">
+    <div class="events__text">
+      <p class="eyebrow">Events im Palais</p>
+      <h2 id="events-title">Ihr Fest im<br><em>Prinz-Karl-Palais</em></h2>
+      <p>Firmenfeier, Hochzeit, Geburtstag oder Jubiläum: So individuell Ihre Anforderungen sind, so flexibel planen wir mit Ihnen. Bei schönem Wetter nehmen wir die Gartenterrasse dazu.</p>
+      <ul class="rooms" aria-label="Raumgrößen">
+        <li><b>15</b><span>Gäste</span></li>
+        <li><b>40</b><span>Gäste</span></li>
+        <li><b>60</b><span>Gäste</span></li>
+        <li><b>100</b><span>Gäste</span></li>
+        <li class="rooms__x"><b>180</b><span>exklusiv</span></li>
+      </ul>
+      <div class="events__contact">
+        <p>Ihre Ansprechpartnerin: <b>Leonie Steiner</b>, Veranstaltungsleitung</p>
+        <a class="btn btn--gold" href="mailto:event@steakmanufaktur.com?subject=Anfrage%20Veranstaltung">Event anfragen</a>
+        <a class="btn btn--line" href="tel:+4982178088800">0821 780 88 800</a>
+      </div>
+    </div>
+    <figure class="pic events__pic"><picture><source type="image/webp" srcset="assets/img/tafel.webp"><img src="assets/img/tafel.jpg" width="1200" height="900" alt="Festlich gedeckte lange Tafeln im Gewölbesaal" loading="lazy"></picture><figcaption>Festtafel im Gewölbesaal</figcaption></figure>
+  </section>
+
+  <section class="vouchers" id="gutscheine" aria-labelledby="gs-title">
+    <div class="section__head">
+      <div><p class="eyebrow">Die Idee</p><h2 id="gs-title">Verschenken Sie<br><em>einen Abend</em></h2></div>
+      <p>Ihr Gutschein gilt in allen vier Restaurants der Gruppe. Betrag frei wählbar, zahlbar mit Kreditkarte oder PayPal.</p>
+    </div>
+    <div class="vouchers__grid">
+      <article class="voucher">
+        <span class="voucher__n">I</span>
+        <h3>Selbst ausdrucken</h3>
+        <p>Sie erhalten per E-Mail einen einlösbaren QR-Code und einen Gutschein zum Ausdrucken.</p>
+        <p class="voucher__meta">sofort · ohne Versandkosten</p>
+      </article>
+      <article class="voucher">
+        <span class="voucher__n">II</span>
+        <h3>Per Post</h3>
+        <p>Unser edler Geschenkgutschein im A6-Format mit SteakManufaktur-Flyer, versichert zu Ihnen nach Hause.</p>
+        <p class="voucher__meta">4,95 € Versand, unabhängig vom Betrag</p>
+      </article>
+      <article class="voucher">
+        <span class="voucher__n">III</span>
+        <h3>Im Restaurant</h3>
+        <p>Direkt bei uns kaufen – wir verpacken ihn gern für Sie.</p>
+        <p class="voucher__meta">zu unseren Öffnungszeiten</p>
+      </article>
+    </div>
+    <div class="vouchers__actions">
+      <a class="btn btn--gold" href="https://my.apro.at/web/locations/12657/giftcards" target="_blank" rel="noopener noreferrer">Gutschein bestellen</a>
+    </div>
+  </section>
+
+  <section class="houses" id="haeuser" aria-labelledby="haeuser-title">
+    <div class="section__head">
+      <div><p class="eyebrow">Die Gruppe</p><h2 id="haeuser-title">Unsere <em>vier Häuser</em></h2></div>
+      <p>Vier Restaurants in Augsburg und Königsbrunn – jedes mit eigenem Charakter.</p>
+    </div>
+    <ul class="houses__list">
+      <li class="is-here"><span class="houses__n">SteakManufaktur</span><span>im Prinz-Karl-Palais · Schertlinstraße 23, Augsburg</span><em>Sie sind hier</em></li>
+      <li><a href="https://www.azsteakas.de/" target="_blank" rel="noopener noreferrer"><span class="houses__n">Azsteakas</span><span>Steakhaus · Ludwigstraße 19, Augsburg</span><em>Website ↗</em></a></li>
+      <li><a href="https://www.spiesswerk.de/" target="_blank" rel="noopener noreferrer"><span class="houses__n">SPIESSWERK</span><span>Bar &amp; Grill · Ludwigstraße 21, Augsburg</span><em>Website ↗</em></a></li>
+      <li><a href="https://www.lounge-mediterranee.de/" target="_blank" rel="noopener noreferrer"><span class="houses__n">Lounge Méditerranée</span><span>Mediterrane Küche · Rathausstraße 2, Königsbrunn</span><em>Website ↗</em></a></li>
+    </ul>
+  </section>
+
+  <section class="contact" id="kontakt" aria-labelledby="kontakt-title">
+    <div class="contact__text">
+      <p class="eyebrow">Kontakt &amp; Anfahrt</p>
+      <h2 id="kontakt-title">Schertlinstraße <em>23</em></h2>
+      <address><b>SteakManufaktur</b><br>im Prinz-Karl-Palais<br>Schertlinstraße 23<br>86159 Augsburg</address>
+      <p><a href="tel:+4982178088800">0821 780 88 800</a><br><a href="mailto:info@steakmanufaktur.com">info@steakmanufaktur.com</a></p>
+      <dl class="hours hours--compact" data-hours></dl>
+      <p class="contact__note">Öffnung bis Küchenschluss. Parken ab 17:00 Uhr kostenlos in der Tiefgarage – Einfahrt hinter der Bäckerei Wolf. Die Stellplätze vor dem EDEKA-Markt werden extern überwacht.</p>
+    </div>
+    <div class="map" id="map">
+      <div class="map__consent">
+        <p>Die Karte lädt Kartenkacheln von OpenStreetMap. Dabei wird Ihre IP-Adresse an die OpenStreetMap Foundation übertragen.</p>
+        <button class="btn btn--gold" type="button" id="mapLoad">Karte laden</button>
+        <a class="map__ext" href="https://www.openstreetmap.org/?mlat=48.3532&amp;mlon=10.8958#map=17/48.3532/10.8958" target="_blank" rel="noopener noreferrer">In OpenStreetMap öffnen</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <img class="footer__logo" src="assets/img/logo.png" width="480" height="298" alt="" loading="lazy">
+  <div class="footer__row">
+    <p>© 2026 Azsteakas Restaurant GmbH &amp; Co. KG · SteakManufaktur · Schertlinstraße 23 · 86159 Augsburg</p>
+    <nav aria-label="Rechtliches">
+      <a href="impressum.html">Impressum</a>
+      <a href="datenschutz.html">Datenschutz</a>
+    </nav>
+  </div>
+  <p class="footer__credits">Fotos Restaurant: Robert Sprang © 2014, Innenarchitektur Kolb © 2017 · Terrasse: Atelier Tobias Pollak © 2015 · Food-Bilder: Shutterstock (Lizenz des Hauses) – alle von steakmanufaktur.com.</p>
+  <p class="footer__draft">Entwurf – Nutzung erst nach Vertragsschluss. Konzept, Gestaltung &amp; Umsetzung © ATREA GmbH · BUUQ</p>
+</footer>
+
+<div class="nowbar" aria-label="Schnellzugriff">
+  <a href="#karte">Karte</a>
+  <span class="status status--bar" data-status="short"></span>
+  <a class="nowbar__cta" href="#reservieren">Reservieren</a>
+</div>
+
+<div class="modal" id="okModal" role="dialog" aria-modal="true" aria-labelledby="okTitle" hidden>
+  <div class="modal__dialog" tabindex="-1">
+    <button class="modal__close" type="button" data-close aria-label="Schließen">
+      <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+    </button>
+    <h2 class="modal__title" id="okTitle">Reservierung angefragt</h2>
+    <div class="modal__body" id="okBody"></div>
+  </div>
+</div>
+
+<script src="assets/js/data.js?v=1"></script>
+<script src="assets/js/app.js?v=1"></script>
+</body>
+</html>
