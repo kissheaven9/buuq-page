@@ -264,7 +264,8 @@ main > section { padding: clamp(72px, 10vw, 152px) var(--gutter); max-width: var
 /* ---------- Reservierung ---------- */
 .book { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: calc(var(--sp) * 10); max-width: none !important; background: var(--bg-2); padding-left: max(var(--gutter), calc((100vw - var(--maxw)) / 2 + var(--gutter))) !important; padding-right: max(var(--gutter), calc((100vw - var(--maxw)) / 2 + var(--gutter))) !important; }
 .book__text > p:not(.eyebrow) { color: var(--ink-2); max-width: 46ch; }
-.book__text a { color: var(--ink); }
+.book__text p a { color: var(--ink); }
+a[href^="tel:"] { white-space: nowrap; }
 .book__hint { border-top: 1px solid var(--line); padding-top: calc(var(--sp) * 2); font-size: 0.9375rem; }
 .book__form { display: grid; gap: calc(var(--sp) * 3); }
 .book__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: calc(var(--sp) * 3); }

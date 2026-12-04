@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lounge Méditerranée Königsbrunn · Steak &amp; Seafood, mediterrane Küche</title>
+  <meta name="description" content="Ein Stück Urlaub in Königsbrunn: Black-Angus-Steaks, Bouillabaisse, Fisch und Kreationen unserer Chefköchin, Terrasse unter Palmen. Speisekarte mit Preisen und Tischreservierung.">
+  <!-- Entwurf: nicht indexieren. Beim Umzug auf lounge-mediterranee.de canonical/OG umstellen -->
+  <meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:site_name" content="Lounge Méditerranée">
+  <meta property="og:title" content="Lounge Méditerranée · Entwurf der neuen Website">
+  <meta property="og:description" content="Steak &amp; Seafood, mediterrane Küche in Königsbrunn.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="theme-color" content="#f5eee1">
+  <link rel="stylesheet" href="assets/css/styles.css?v=3">
+  <script src="assets/js/guard.js?v=1"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Restaurant",
+    "name": "Lounge Méditerranée",
+    "alternateName": "Gordion",
+    "description": "Mediterrane Küche, Steak & Seafood in Königsbrunn bei Augsburg.",
+    "url": "https://www.lounge-mediterranee.de/",
+    "telephone": "+49 8231 9574675",
+    "email": "info@lounge-mediterranee.de",
+    "servesCuisine": ["Mediterran", "Steakhaus", "Fisch und Meeresfrüchte"],
+    "acceptsReservations": "True",
+    "priceRange": "€€",
+    "address": { "@type": "PostalAddress", "streetAddress": "Rathausstraße 2", "postalCode": "86343", "addressLocality": "Königsbrunn", "addressRegion": "Bayern", "addressCountry": "DE" },
+    "geo": { "@type": "GeoCoordinates", "latitude": 48.2675, "longitude": 10.8880 },
+    "openingHoursSpecification": [
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "opens": "17:30", "closes": "22:30" }
+    ]
+  }
+  </script>
+</head>
+<body>
+
+<a class="skip" href="#karte">Zur Speisekarte springen</a>
+
+<header class="header" id="top">
+  <a class="brand" href="#top" aria-label="Lounge Méditerranée – zum Seitenanfang">
+    <img src="assets/img/logo.png" width="527" height="213" alt="Lounge Méditerranée · Steak &amp; Seafood">
+  </a>
+  <div class="nav" id="nav">
+    <nav class="nav__main" aria-label="Hauptnavigation">
+      <a href="#kueche">Küche</a>
+      <a href="#karte">Speisekarte</a>
+      <a href="#haus">Das Haus</a>
+      <a href="#terrasse">Terrasse</a>
+    </nav>
+    <nav class="nav__more" aria-label="Weitere Bereiche">
+      <a href="#catering">Catering</a>
+      <a href="#gutscheine">Gutscheine</a>
+      <a href="#kontakt">Kontakt</a>
+    </nav>
+  </div>
+  <div class="header__end">
+    <a class="btn btn--solid" href="#reservieren">Reservieren</a>
+  </div>
+  <button class="burger" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menü öffnen">
+    <span></span><span></span>
+  </button>
+</header>
+
+<main>
+
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero__text">
+      <p class="eyebrow">Steak &amp; Seafood · Königsbrunn</p>
+      <h1 id="hero-title">Ein Stück Urlaub<br><em>in Königsbrunn</em></h1>
+      <p class="hero__lead">Mediterrane Küche, die begeistert: Bouillabaisse mit Safran, Oktopus und Dorade, Black Angus aus Südamerika – und im Sommer die Terrasse unter Palmen.</p>
+      <div class="hero__actions">
+        <a class="btn btn--solid" href="#reservieren">Tisch reservieren</a>
+        <a class="btn btn--line" href="#karte">Speisekarte</a>
+      </div>
+      <p class="hero__proof"><a href="#bewertungen"><b>4,7</b> bei Google · 939 Bewertungen</a><span>Nr. 4 von 61 Restaurants in Königsbrunn</span></p>
+    </div>
+    <figure class="hero__arch arch">
+      <picture><source type="image/webp" srcset="assets/img/hero.webp"><img src="assets/img/hero.jpg" width="1100" height="1375" alt="Terrasse mit Sonnensegel, Palmen und gedeckten Tischen am Abend" fetchpriority="high"></picture>
+      <figcaption class="hero__stamp"><span>täglich</span><b>17:30</b><span>bis 22:30</span></figcaption>
+    </figure>
+  </section>
+
+  <div class="band" aria-hidden="true"></div>
+
+  <section class="welcome" id="willkommen" aria-label="Willkommen">
+    <div class="welcome__card">
+      <p class="eyebrow">Willkommen</p>
+      <blockquote class="welcome__quote">„Wir bereiten Ihnen jedes Gericht mit allergrößter Sorgfalt, erlesenen Gewürzen und marktfrischem Gemüse zu.“</blockquote>
+      <p class="welcome__who">aus unserer Speisekarte</p>
+    </div>
+    <div class="welcome__hours">
+      <div class="welcome__status"><span class="status status--big" data-status></span></div>
+      <dl class="hours" data-hours></dl>
+      <p class="welcome__note">Reservierungen für denselben Abend online bis 17:00 Uhr, danach telefonisch: <a href="tel:+4982319574675">08231 957 46 75</a></p>
+    </div>
+  </section>
+
+  <section class="kitchen" id="kueche" aria-labelledby="kueche-title">
+    <div class="section__head">
+      <div><p class="eyebrow">Unsere Küche</p><h2 id="kueche-title">Steak <em>&amp;</em> Seafood</h2></div>
+      <p>Zwei Welten auf einer Karte: vom Grill und aus dem Meer. Dazu Kreationen unserer Chefköchin und vegetarische und vegane Gerichte.</p>
+    </div>
+    <div class="kitchen__grid">
+      <article class="world">
+        <figure class="world__pic"><picture><source type="image/webp" srcset="assets/img/steak.webp"><img src="assets/img/steak.jpg" width="693" height="438" alt="Rib-Eye-Steak mit Kräuterbutter und Baguette auf einem Teller" loading="lazy"></picture></figure>
+        <p class="world__k">Vom Grill</p>
+        <h3>Black Angus aus Südamerika</h3>
+        <p>Von ganzjährig freilaufenden Rindern aus den besten Gegenden Südamerikas – gegrillt ganz nach Ihrem Wunsch, ab medium-well schneiden wir Butterfly. Dazu hausgemachtes Kräuter-Baguette mit Olivenöl, Fleur de sel und Kräuterbutter.</p>
+        <ul class="world__list">
+          <li><span>Hüftsteak 180 g</span><b>21,70</b></li>
+          <li><span>Rib-Eye 220 g</span><b>26,50</b></li>
+          <li><span>Filet 160 g</span><b>31,70</b></li>
+          <li><span>Angus Wagyu 180 g</span><b>31,50</b></li>
+        </ul>
+        <button class="link" type="button" data-goto-tab="steaks">Alle Steaks</button>
+      </article>
+      <article class="world world--sea">
+        <div class="world__tile" aria-hidden="true"></div>
+        <p class="world__k">Aus dem Meer</p>
+        <h3>Fisch, Oktopus &amp; Bouillabaisse</h3>
+        <p>Provenzalische Fischsuppe mit Safran und Rouille, Calamari vom Grill, Fisch im Feuertopf und Lachs an Hummersauce – mediterran, wie man es aus dem Urlaub kennt.</p>
+        <ul class="world__list">
+          <li><span>Bouillabaisse</span><b>14,50</b></li>
+          <li><span>Calamari vom Grill</span><b>19,00</b></li>
+          <li><span>Fisch „Soté“ im Feuertopf</span><b>25,50</b></li>
+          <li><span>Oktopus, Dorade, Garnele</span><b>34,80</b></li>
+        </ul>
+        <button class="link" type="button" data-goto-tab="fleisch">Fisch in der Karte</button>
+      </article>
+    </div>
+  </section>
+
+  <section class="favs" id="empfehlungen" aria-labelledby="favs-title">
+    <div class="section__head">
+      <div><p class="eyebrow">Die Küchenchefin empfiehlt</p><h2 id="favs-title">Auserlesene <em>Kreationen</em></h2></div>
+      <p>Neu auf der Karte und vom Grill – die Teller, die unsere Chefköchin Ihnen ans Herz legt.</p>
+    </div>
+    <div class="favs__grid" data-favs></div>
+  </section>
+
+  <section class="menu" id="karte" aria-labelledby="karte-title">
+    <div class="section__head">
+      <div><p class="eyebrow">À la carte</p><h2 id="karte-title">Speise<em>karte</em></h2></div>
+      <p>Sieben Kapitel, Preise in Euro inkl. Service und MwSt. Stand Dezember 2026.</p>
+    </div>
+    <div class="menu__layout">
+      <aside class="menu__side">
+        <div class="tabs" role="tablist" aria-label="Speisekarte nach Kapiteln" data-tabs></div>
+        <div class="chips" data-filters>
+          <button class="chip" type="button" data-filter="veg" aria-pressed="false">vegetarisch</button>
+          <button class="chip" type="button" data-filter="vegan" aria-pressed="false">vegan</button>
+          <button class="chip" type="button" data-filter="scharf" aria-pressed="false">pikant</button>
+        </div>
+      </aside>
+      <div class="menu__main">
+        <div class="menu__panel" data-panel role="tabpanel"></div>
+        <div class="menu__end">
+          <p>Die Allergenliste zeigen wir Ihnen gern im Restaurant.</p>
+          <a class="btn btn--solid" href="#reservieren">Tisch reservieren</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="book" id="reservieren" aria-labelledby="book-title">
+    <figure class="book__pic arch">
+      <picture><source type="image/webp" srcset="assets/img/abend.webp"><img src="assets/img/abend.jpg" width="1600" height="893" alt="Gäste am Abend zwischen Samtsesseln und Pflanzenwand" loading="lazy"></picture>
+    </figure>
+    <div class="book__text stick">
+      <p class="eyebrow">Reservierung</p>
+      <h2 id="book-title">Ihr Tisch<br><em>für heute Abend</em></h2>
+      <p>Für denselben Abend nehmen wir Reservierungen online bis 17:00 Uhr an – danach und für größere Gruppen sehr gern telefonisch. Passt Ihr Wunschtermin nicht ins System, rufen Sie uns an: Wir finden eine Lösung.</p>
+      <p class="book__hint">Täglich 17:30–22:30 Uhr · Rathausstraße 2, Königsbrunn</p>
+      <div class="book__actions">
+        <a class="btn btn--solid btn--lg" href="#reservieren">Tisch reservieren</a>
+        <a class="btn btn--line" href="tel:+4982319574675">08231 957 46 75</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="reviews" id="bewertungen" aria-labelledby="rev-title">
+    <div class="section__head">
+      <div><p class="eyebrow">Gästestimmen</p><h2 id="rev-title">Was Gäste <em>erzählen</em></h2></div>
+      <p>Über 1.200 Bewertungen auf drei Portalen, Stand Dezember 2026. Restaurant Guru führt uns auf Platz 4 von 61 Restaurants in Königsbrunn.</p>
+    </div>
+    <div class="scores">
+      <a class="score" href="https://www.google.com/maps/search/Lounge+M%C3%A9diterran%C3%A9e+K%C3%B6nigsbrunn" target="_blank" rel="noopener noreferrer"><span class="score__n">4,7</span><span class="score__src">Google</span><span class="score__cnt">939 Bewertungen</span></a>
+      <a class="score" href="https://www.facebook.com/search/top?q=Lounge%20M%C3%A9diterran%C3%A9e%20K%C3%B6nigsbrunn" target="_blank" rel="noopener noreferrer"><span class="score__n">4,5</span><span class="score__src">Facebook</span><span class="score__cnt">193 Bewertungen</span></a>
+      <a class="score" href="https://www.tripadvisor.de/Search?q=Gordion%20K%C3%B6nigsbrunn" target="_blank" rel="noopener noreferrer"><span class="score__n">4,3</span><span class="score__src">Tripadvisor</span><span class="score__cnt">148 Bewertungen</span></a>
+    </div>
+    <ul class="quotes">
+      <li class="quote">
+        <blockquote>„Die Gerichte waren ein Gedicht: aromatisch, pikant und perfekt gegart. Den krönenden Abschluss bildete köstliches Tiramisu im Glas.“</blockquote>
+        <footer>Ruediger Vieweger · Juli 2026 · <a href="https://de.restaurantguru.com/Gordion-Konigsbrunn" target="_blank" rel="noopener noreferrer">Restaurant Guru</a></footer>
+      </li>
+      <li class="quote">
+        <blockquote>„Besonders das Steak war auf den Punkt gegart und die Ofenkartoffel mit Sour Cream einfach köstlich. Man fühlt sich vom ersten Moment an willkommen.“</blockquote>
+        <footer>J. S. · August 2026 · Google</footer>
+      </li>
+      <li class="quote">
+        <blockquote>„Sehr leckeres Essen, freundliches Personal und eine angenehme Atmosphäre. Wir haben uns rundum wohlgefühlt.“</blockquote>
+        <footer>Victor Fernandez · November 2026 · Google</footer>
+      </li>
+    </ul>
+  </section>
+
+  <section class="house" id="haus" aria-labelledby="haus-title">
+    <div class="house__text stick">
+      <p class="eyebrow">Das Haus</p>
+      <h2 id="haus-title">Samt, Blumen<br><em>&amp; goldenes Licht</em></h2>
+      <p>Senfgelbe Samtsessel, eine Wand aus Blumen und Grün, goldene Glasleuchten über den Tischen: Drinnen ist die Lounge Méditerranée warm und gemütlich – für den Abend zu zweit genauso wie für die große Runde.</p>
+      <ul class="facts">
+        <li><b>Lage</b><span>Rathausstraße 2, im Zentrum von Königsbrunn</span></li>
+        <li><b>Küche</b><span>mediterran, Steak &amp; Seafood, vegetarisch und vegan, Kinderkarte</span></li>
+        <li><b>Draußen</b><span>Terrasse mit Sonnensegel, Palmen und Pavillon</span></li>
+        <li><b>Catering</b><span>auf Anfrage – fragen Sie uns einfach</span></li>
+        <li><b>Gruppe</b><span>eines von vier Restaurants der Azsteakas-Gruppe – Gutscheine gelten in allen</span></li>
+      </ul>
+    </div>
+    <div class="mosaic">
+      <figure class="pic mosaic__a"><picture><source type="image/webp" srcset="assets/img/lounge.webp"><img src="assets/img/lounge.jpg" width="1600" height="721" alt="Gastraum mit senfgelben Samtbänken, Pflanzenwand und goldenen Leuchten" loading="lazy"></picture><figcaption>Die Lounge</figcaption></figure>
+      <figure class="pic mosaic__b"><picture><source type="image/webp" srcset="assets/img/saal.webp"><img src="assets/img/saal.jpg" width="1600" height="721" alt="Gedeckte Tische mit Samtsesseln vor großen Fenstern" loading="lazy"></picture><figcaption>Der Gastraum</figcaption></figure>
+      <figure class="pic mosaic__c"><picture><source type="image/webp" srcset="assets/img/abend.webp"><img src="assets/img/abend.jpg" width="1600" height="893" alt="Gäste am Abend im Restaurant" loading="lazy"></picture><figcaption>Am Abend</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="terrace" id="terrasse" aria-labelledby="terrasse-title">
+    <figure class="terrace__bg">
+      <picture><source type="image/webp" srcset="assets/img/terrasse.webp"><img src="assets/img/terrasse.jpg" width="1600" height="1200" alt="Terrasse mit großem Sonnensegel, Palmen und roten Sitzkissen" loading="lazy"></picture>
+    </figure>
+    <div class="terrace__card">
+      <p class="eyebrow">Sommer</p>
+      <h2 id="terrasse-title">Unter Palmen<br><em>und Segeln</em></h2>
+      <p>Wenn es warm wird, ziehen wir nach draußen: Sonnensegel, Palmen, Pavillon und karierter Boden – der Teil von Königsbrunn, der sich am meisten nach Süden anfühlt.</p>
+      <a class="btn btn--solid" href="#reservieren">Platz auf der Terrasse</a>
+    </div>
+  </section>
+
+  <section class="catering" id="catering" aria-labelledby="catering-title">
+    <div class="catering__inner">
+      <p class="eyebrow">Wussten Sie schon?</p>
+      <h2 id="catering-title">Wir kochen<br><em>auch bei Ihnen</em></h2>
+      <p>Für Ihre Feier, Ihr Firmenessen oder den Abend im Garten bieten wir auch Catering an. Fragen Sie uns einfach – wir stellen das Menü mit Ihnen zusammen.</p>
+      <div class="catering__actions">
+        <a class="btn btn--light" href="mailto:info@lounge-mediterranee.de?subject=Anfrage%20Catering">Catering anfragen</a>
+        <a class="btn btn--ghost" href="tel:+4982319574675">08231 957 46 75</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="vouchers" id="gutscheine" aria-labelledby="gs-title">
+    <div class="section__head">
+      <div><p class="eyebrow">Geschenkidee</p><h2 id="gs-title">Ein Abend<br><em>zum Verschenken</em></h2></div>
+      <p>Der Gutschein gilt in allen vier Restaurants der Gruppe. Betrag frei wählbar, zahlbar mit Kreditkarte.</p>
+    </div>
+    <div class="vouchers__grid">
+      <article class="voucher">
+        <h3>Selbst ausdrucken</h3>
+        <p>Sie erhalten eine E-Mail mit einlösbarem QR-Code und einem Gutschein zum Ausdrucken und Ausschneiden.</p>
+        <p class="voucher__meta">sofort · ohne Versandkosten</p>
+      </article>
+      <article class="voucher">
+        <h3>Per Post</h3>
+        <p>Unser edler Geschenkgutschein im A6-Format, versichert zu Ihnen nach Hause.</p>
+        <p class="voucher__meta">4,95 € Versand, unabhängig vom Betrag</p>
+      </article>
+      <article class="voucher">
+        <h3>Im Restaurant</h3>
+        <p>Direkt bei uns kaufen – und dem Beschenkten einen schönen Abend wünschen.</p>
+        <p class="voucher__meta">täglich ab 17:30 Uhr</p>
+      </article>
+    </div>
+    <div class="vouchers__actions">
+      <a class="btn btn--solid" href="https://my.apro.at/web/locations/12657/giftcards" target="_blank" rel="noopener noreferrer">Gutschein bestellen</a>
+    </div>
+  </section>
+
+  <section class="houses" id="haeuser" aria-labelledby="haeuser-title">
+    <div class="section__head">
+      <div><p class="eyebrow">Die Gruppe</p><h2 id="haeuser-title">Unsere <em>vier Häuser</em></h2></div>
+      <p>Vier Restaurants in Augsburg und Königsbrunn – jedes mit eigenem Charakter.</p>
+    </div>
+    <ul class="houses__list">
+      <li class="is-here"><span class="houses__n">Lounge Méditerranée</span><span>Steak &amp; Seafood · Rathausstraße 2, Königsbrunn</span><em>Sie sind hier</em></li>
+      <li><a href="https://www.azsteakas.de/" target="_blank" rel="noopener noreferrer"><span class="houses__n">Azsteakas</span><span>Steakhaus · Ludwigstraße 19, Augsburg</span><em>Website <svg class="arr" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M4.5 11.5l7-7M6 4.5h5.5V10" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></em></a></li>
+      <li><a href="https://www.spiesswerk.de/" target="_blank" rel="noopener noreferrer"><span class="houses__n">SPIESSWERK</span><span>Bar &amp; Grill · Ludwigstraße 21, Augsburg</span><em>Website <svg class="arr" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M4.5 11.5l7-7M6 4.5h5.5V10" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></em></a></li>
+      <li><a href="https://buuq.de/steakmanufaktur/" target="_blank" rel="noopener noreferrer"><span class="houses__n">SteakManufaktur</span><span>im Prinz-Karl-Palais · Schertlinstraße 23, Augsburg</span><em>Website <svg class="arr" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M4.5 11.5l7-7M6 4.5h5.5V10" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></em></a></li>
+    </ul>
+  </section>
+
+  <section class="contact" id="kontakt" aria-labelledby="kontakt-title">
+    <div class="contact__text">
+      <p class="eyebrow">Kontakt &amp; Anfahrt</p>
+      <h2 id="kontakt-title">Rathausstraße <em>2</em></h2>
+      <address><b>Lounge Méditerranée</b><br>Rathausstraße 2<br>86343 Königsbrunn</address>
+      <p><a href="tel:+4982319574675">08231 957 46 75</a><br><a href="mailto:info@lounge-mediterranee.de">info@lounge-mediterranee.de</a></p>
+      <dl class="hours hours--compact" data-hours></dl>
+      <figure class="pic contact__pic"><picture><source type="image/webp" srcset="assets/img/fassade.webp"><img src="assets/img/fassade.jpg" width="1400" height="1050" alt="Eingang mit gelben Schirmen und Palmen an der Rathausstraße" loading="lazy"></picture><figcaption>Unser Eingang an der Rathausstraße</figcaption></figure>
+    </div>
+    <div class="map stick" id="map">
+      <div class="map__consent">
+        <p>Die Karte lädt Kartenkacheln von OpenStreetMap. Dabei wird Ihre IP-Adresse an die OpenStreetMap Foundation übertragen.</p>
+        <button class="btn btn--solid" type="button" id="mapLoad">Karte laden</button>
+        <a class="map__ext" href="https://www.openstreetmap.org/?mlat=48.2675&amp;mlon=10.8880#map=17/48.2675/10.8880" target="_blank" rel="noopener noreferrer">In OpenStreetMap öffnen</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="band band--thin" aria-hidden="true"></div>
+  <img class="footer__logo" src="assets/img/logo.png" width="527" height="213" alt="" loading="lazy">
+  <div class="footer__row">
+    <p>© 2026 Azsteakas Restaurant GmbH &amp; Co. KG · Lounge Méditerranée · Rathausstraße 2 · 86343 Königsbrunn</p>
+    <nav aria-label="Rechtliches">
+      <a href="impressum.html">Impressum</a>
+      <a href="datenschutz.html">Datenschutz</a>
+    </nav>
+  </div>
+  <p class="footer__credits">Fotos: Atelier Tobias Pollak, Shutterstock (Lizenz des Hauses) – laut lounge-mediterranee.de.</p>
+  <a class="studio" href="https://buuq.de/" target="_blank" rel="noopener">
+    <svg class="studio__mark" viewBox="0 0 28 29" width="28" height="29" aria-hidden="true"><path d="M2.7 16.3 A10.5 10.5 0 0 0 23.7 16.3" fill="none" stroke="#FFABF8" stroke-width="3.97" stroke-linecap="round"/><circle cx="12.28" cy="5.84" r="1.95" fill="#FFABF8"/><circle cx="17.64" cy="6.78" r="1.95" fill="#FFABF8"/><circle cx="21.47" cy="9.84" r="1.95" fill="#FFABF8"/><circle cx="23.34" cy="13.58" r="1.95" fill="#FFABF8"/></svg>
+    <span class="studio__tx"><span class="studio__by">Website gestaltet von</span><b>BUUQ</b><span class="studio__what">Webdesign &amp; Marketing für Restaurants und Hotels · buuq.de</span></span>
+  </a>
+  <p class="footer__draft">Entwurf – Nutzung erst nach Vertragsschluss.</p>
+</footer>
+
+<div class="nowbar" aria-label="Schnellzugriff">
+  <a href="#karte">Karte</a>
+  <span class="status status--bar" data-status="short"></span>
+  <a class="nowbar__cta" href="#reservieren">Reservieren</a>
+</div>
+
+<div class="modal modal--book" id="bookModal" role="dialog" aria-modal="true" aria-labelledby="bookTitle" hidden>
+  <div class="modal__dialog" tabindex="-1">
+    <button class="modal__close" type="button" data-close aria-label="Schließen">
+      <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+    </button>
+    <p class="eyebrow">Reservierung</p>
+    <h2 class="modal__title" id="bookTitle">Tisch reservieren</h2>
+    <p class="modal__lead">Für denselben Abend online bis 17:00 Uhr, danach telefonisch: <a href="tel:+4982319574675">08231 957 46 75</a>.</p>
+    <form class="book__form" id="bookForm" novalidate>
+      <div class="book__grid">
+        <div class="field">
+          <label for="b-date">Datum</label>
+          <input id="b-date" name="date" type="date" required>
+          <p class="field__err" id="e-date" hidden></p>
+        </div>
+        <div class="field">
+          <label for="b-guests">Personen</label>
+          <select id="b-guests" name="guests" required>
+            <option value="1">1 Person</option>
+            <option value="2" selected>2 Personen</option>
+            <option value="3">3 Personen</option>
+            <option value="4">4 Personen</option>
+            <option value="5">5 Personen</option>
+            <option value="6">6 Personen</option>
+            <option value="7">7 Personen</option>
+            <option value="8">8 Personen</option>
+            <option value="9">mehr als 8 – bitte anrufen</option>
+          </select>
+          <p class="field__err" id="e-guests" hidden></p>
+        </div>
+      </div>
+      <fieldset class="field field--slots">
+        <legend>Uhrzeit</legend>
+        <div class="slots" data-slots></div>
+        <p class="field__err" id="e-time" hidden></p>
+      </fieldset>
+      <div class="book__grid">
+        <div class="field">
+          <label for="b-name">Name</label>
+          <input id="b-name" name="name" type="text" autocomplete="name" required>
+          <p class="field__err" id="e-name" hidden></p>
+        </div>
+        <div class="field">
+          <label for="b-phone">Telefon</label>
+          <input id="b-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required>
+          <p class="field__err" id="e-phone" hidden></p>
+        </div>
+      </div>
+      <div class="field">
+        <label for="b-mail">E-Mail</label>
+        <input id="b-mail" name="mail" type="email" autocomplete="email" required>
+        <p class="field__err" id="e-mail" hidden></p>
+      </div>
+      <div class="field">
+        <label for="b-note">Anmerkung <span class="field__opt">(optional)</span></label>
+        <textarea id="b-note" name="note" rows="2" placeholder="Terrasse, Kinderstuhl, Geburtstag, Allergien …"></textarea>
+      </div>
+      <div class="field field--check">
+        <input id="b-consent" name="consent" type="checkbox" required>
+        <label for="b-consent">Ich bin einverstanden, dass meine Angaben zur Bearbeitung der Reservierung verarbeitet werden (<a href="datenschutz.html">Datenschutz</a>).</label>
+        <p class="field__err" id="e-consent" hidden></p>
+      </div>
+      <div class="book__submit">
+        <button class="btn btn--solid btn--lg" type="submit">Verbindlich reservieren</button>
+        <p class="book__summary" data-summary aria-live="polite"></p>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="modal" id="okModal" role="dialog" aria-modal="true" aria-labelledby="okTitle" hidden>
+  <div class="modal__dialog" tabindex="-1">
+    <button class="modal__close" type="button" data-close aria-label="Schließen">
+      <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+    </button>
+    <h2 class="modal__title" id="okTitle">Reservierung angefragt</h2>
+    <div class="modal__body" id="okBody"></div>
+  </div>
+</div>
+
+<script src="assets/js/data.js?v=2"></script>
+<script src="assets/js/app.js?v=1"></script>
+</body>
+</html>
