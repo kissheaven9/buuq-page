@@ -578,3 +578,21 @@ a[href^="tel:"] { white-space: nowrap; }
 .studio__by { font-size: 0.8125rem; color: var(--ink-2); }
 .studio__tx b { font: 500 1.125rem/1 'Jost', var(--sans); letter-spacing: 0.04em; }
 .studio__what { display: block; font-size: 0.75rem; color: var(--ink-2); margin-top: 4px; }
+
+/* Das loben Gäste (Struktur wie Azsteakas) */
+.praise__h { font-size: clamp(1.75rem, 1.4rem + 1vw, 2.25rem); font-weight: 300; margin: 0 0 calc(var(--sp) * 3); }
+.praise { list-style: none; margin: 0 0 calc(var(--sp) * 8); padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: calc(var(--sp) * 3); }
+.praise picture { display: block; aspect-ratio: 4 / 3; overflow: hidden; margin-bottom: 14px; }
+.praise img { width: 100%; height: 100%; object-fit: cover; }
+.praise b { display: block; font: 500 0.75rem/1.3 var(--sans); letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 6px; }
+.praise span { font-size: 0.9375rem; color: var(--ink-2); }
+.reviews__src { margin: calc(var(--sp) * 4) 0 0; font-size: 0.8125rem; color: var(--ink-2); }
+
+/* Karriere */
+.jobs { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: calc(var(--sp) * 10); align-items: start; border-top: 1px solid var(--line); }
+.jobs__text > p:not(.eyebrow) { color: var(--ink-2); max-width: 54ch; }
+.jobs .facts { margin-bottom: calc(var(--sp) * 3); }
+.jobs__who { font-size: 0.9375rem; }
+.jobs__pic picture { aspect-ratio: 1; height: auto; }
+@media (max-width: 1180px) { .jobs { grid-template-columns: 1fr; gap: calc(var(--sp) * 5); } .jobs__pic { max-width: 460px; } .praise { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 760px) { .praise { gap: 16px; } }

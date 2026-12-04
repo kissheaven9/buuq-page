@@ -16,7 +16,7 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <meta name="theme-color" content="#fbf8f1">
   <link rel="preload" href="assets/fonts/InstrumentSerif-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/styles.css?v=12">
+  <link rel="stylesheet" href="assets/css/styles.css?v=13">
   <script src="assets/js/guard.js?v=1"></script>
   <script type="application/ld+json">
   {
@@ -57,12 +57,14 @@
         <a href="#empfehlungen">Die Chefköchin empfiehlt</a>
         <a href="#haus">Das Haus</a>
         <a href="#rund-um">Reservierung &amp; Feiern</a>
+        <a href="#terrasse">Terrasse</a>
         <a href="#fragen">Ihre Fragen</a>
       </nav>
       <nav class="nav__more" aria-label="Weitere Bereiche">
         <a href="#bewertungen">Gästestimmen</a>
         <a href="#catering">Catering</a>
         <a href="#gutscheine">Gutscheine</a>
+        <a href="#karriere">Karriere</a>
         <a href="#kontakt">Kontakt &amp; Anfahrt</a>
       </nav>
       <p class="nav__foot">Rathausstraße 2 · 86343 Königsbrunn<br><a href="tel:+4982319574675">08231 957 46 75</a></p>
@@ -85,6 +87,12 @@
       <h1 id="hero-title">Lounge<br>Méditerranée</h1>
       <p class="hero__sub">Mediterrane Küche · Steak &amp; Seafood · in Königsbrunn</p>
       <a class="box box--white" href="#reservieren">Tisch reservieren</a>
+      <ul class="hero__facts">
+        <li><b>ab 21,70 €</b>Black-Angus-Steak</li>
+        <li><b>14,50 €</b>Bouillabaisse</li>
+        <li><b>täglich</b>17:30–22:30 Uhr</li>
+      </ul>
+      <p class="hero__proof"><a href="#bewertungen"><b>4,7</b> ★ bei Google · 939 Bewertungen</a> <span class="status" data-status></span></p>
     </div>
   </section>
 
@@ -152,10 +160,10 @@
         <div><p>Für unsere kleinen Gäste gibt es eine eigene Kinderkarte: Pommes, Penne mit Tomatensauce oder paniertes Steak vom Hähnchenfilet.</p>
         <div class="card__btns"><button class="box box--line box--s" type="button" data-goto-tab="dessert">Zur Kinderkarte</button></div></div>
       </article>
-      <article class="card">
-        <h3>So finden Sie uns</h3>
-        <div><p>Rathausstraße 2, in Königsbrunn bei Augsburg. Täglich ab 17:30 Uhr geöffnet.</p>
-        <div class="card__btns"><a class="box box--line box--s" href="#kontakt">Anfahrt</a></div></div>
+      <article class="card" id="karriere">
+        <h3>Karriere</h3>
+        <div><p>Mit vier Restaurants gehören wir zu den größeren Anbietern der gehobenen Gastronomie in und um Augsburg. Wir suchen Menschen für Service und Küche, in Voll- oder Teilzeit – Quereinsteiger mit Ehrgeiz und Begeisterung sind willkommen. Grit Matanda freut sich auf Ihren Anruf oder Ihre Mail.</p>
+        <div class="card__btns"><a class="box box--solid box--s" href="mailto:info@azsteakas.de?subject=Bewerbung%20Lounge%20M%C3%A9diterran%C3%A9e">Bewerbung per E-Mail</a><a class="box box--line box--s" href="tel:+4982142070936">0821 420 70 936</a></div></div>
       </article>
     </div>
   </section>
@@ -207,6 +215,13 @@
       <figure class="spot"><picture><source type="image/webp" srcset="assets/img/steak.webp"><img src="assets/img/steak.jpg" width="693" height="438" alt="Rib-Eye-Steak mit Kräuterbutter und Baguette" loading="lazy"></picture><figcaption><b>Vom Grill</b><span>Black Angus mit Kräuter-Baguette, Olivenöl und Fleur de sel.</span></figcaption></figure>
       <figure class="spot"><picture><source type="image/webp" srcset="assets/img/fassade.webp"><img src="assets/img/fassade.jpg" width="1400" height="1050" alt="Eingang mit gelben Schirmen und Palmen an der Rathausstraße" loading="lazy"></picture><figcaption><b>Rathausstraße 2</b><span>Mitten in Königsbrunn – eines von vier Häusern der Azsteakas-Gruppe.</span></figcaption></figure>
     </div>
+    <ul class="facts">
+      <li><b>Lage</b><span>Rathausstraße 2, Königsbrunn bei Augsburg</span></li>
+      <li><b>Küche</b><span>mediterran, Steak &amp; Seafood, vegetarisch und vegan, Kinderkarte</span></li>
+      <li><b>Draußen</b><span>Sommerterrasse mit Sonnensegel, Palmen und Pavillon</span></li>
+      <li><b>Service</b><span>Catering auf Anfrage, Gruppen und Feiern nach Absprache</span></li>
+      <li><b>Gruppe</b><span>eines von vier Restaurants der Azsteakas-Gruppe – Gutscheine gelten in allen</span></li>
+    </ul>
   </section>
 
   <!-- 5 · Empfehlungen (Kartenleiste) -->
@@ -244,12 +259,26 @@
   <section class="reviews" id="bewertungen" aria-labelledby="rev-title">
     <h2 id="rev-title">Was Gäste erzählen</h2>
     <p class="rating"><b>4,7</b> <span class="stars" aria-hidden="true">★★★★★</span> <span>939 Google-Bewertungen</span></p>
-    <p class="rating__more">Facebook 4,5 (193) · Tripadvisor 4,3 (148) · Restaurant Guru: Platz 4 von 61 in Königsbrunn</p>
+    <p class="rating__more">Über 1.200 Bewertungen, Stand Dezember 2026 · Restaurant Guru: Platz 4 von 61 Restaurants in Königsbrunn</p>
+    <div class="scores">
+      <a class="score" href="https://www.google.com/maps/search/Lounge+M%C3%A9diterran%C3%A9e+K%C3%B6nigsbrunn" target="_blank" rel="noopener noreferrer"><b>4,7</b><span>Google</span><small>939 Bewertungen</small></a>
+      <a class="score" href="https://www.facebook.com/search/top?q=Lounge%20M%C3%A9diterran%C3%A9e%20K%C3%B6nigsbrunn" target="_blank" rel="noopener noreferrer"><b>4,5</b><span>Facebook</span><small>193 Bewertungen</small></a>
+      <a class="score" href="https://www.tripadvisor.de/Search?q=Gordion%20K%C3%B6nigsbrunn" target="_blank" rel="noopener noreferrer"><b>4,3</b><span>Tripadvisor</span><small>148 Bewertungen</small></a>
+      <a class="score" href="https://de.restaurantguru.com/Gordion-Konigsbrunn" target="_blank" rel="noopener noreferrer"><b>Nr. 4</b><span>Restaurant Guru</span><small>von 61 in Königsbrunn</small></a>
+    </div>
+    <h3 class="praise__h">Das loben Gäste</h3>
+    <ul class="praise">
+      <li><picture><source type="image/webp" srcset="assets/img/steak.webp"><img src="assets/img/steak.jpg" width="693" height="438" alt="Rib-Eye-Steak mit Kräuterbutter" loading="lazy"></picture><b>Steaks &amp; Burger</b><span>Gut zubereitete Rib-Steaks und Steakburger, „auf den Punkt gegart“.</span></li>
+      <li><picture><source type="image/webp" srcset="assets/img/abend.webp"><img src="assets/img/abend.jpg" width="1600" height="893" alt="Gäste am Abend" loading="lazy"></picture><b>Service</b><span>Aufmerksam, herzlich, ohne aufdringlich zu sein.</span></li>
+      <li><picture><source type="image/webp" srcset="assets/img/lounge.webp"><img src="assets/img/lounge.jpg" width="1600" height="721" alt="Lounge mit Samtbänken" loading="lazy"></picture><b>Ambiente</b><span>Stilvoll und gemütlich – Samt, Blumen, goldenes Licht.</span></li>
+      <li><picture><source type="image/webp" srcset="assets/img/saal.webp"><img src="assets/img/saal.jpg" width="1600" height="721" alt="Gastraum" loading="lazy"></picture><b>Desserts &amp; Preise</b><span>Tiramisu und Crème brûlée – und angemessene Preise für die Qualität.</span></li>
+    </ul>
     <ul class="quotes">
       <li><blockquote>„Die Gerichte waren ein Gedicht: aromatisch, pikant und perfekt gegart. Den krönenden Abschluss bildete köstliches Tiramisu im Glas.“</blockquote><p>Ruediger Vieweger · Juli 2026 · <a href="https://de.restaurantguru.com/Gordion-Konigsbrunn" target="_blank" rel="noopener noreferrer">Restaurant Guru</a></p></li>
       <li><blockquote>„Besonders das Steak war auf den Punkt gegart und die Ofenkartoffel mit Sour Cream einfach köstlich. Man fühlt sich vom ersten Moment an willkommen.“</blockquote><p>J. S. · August 2026 · Google</p></li>
       <li><blockquote>„Sehr leckeres Essen, freundliches Personal und eine angenehme Atmosphäre. Wir haben uns rundum wohlgefühlt.“</blockquote><p>Victor Fernandez · November 2026 · Google</p></li>
     </ul>
+    <p class="reviews__src">Themen aus der Auswertung von Restaurant Guru und Google-Rezensionen, Dezember 2026.</p>
   </section>
 
   <!-- 8 · Kontakt (zentriert, Wochenzeile) -->
@@ -267,8 +296,13 @@
     </div>
   </section>
 
-  <!-- 9 · Bilder in voller Breite -->
-  <section class="wide" aria-label="Eindrücke">
+  <!-- 9 · Terrasse -->
+  <section class="terrace" id="terrasse" aria-labelledby="terrasse-title">
+    <h2 id="terrasse-title">Unter Palmen und Segeln</h2>
+    <p>Wenn es warm wird, ziehen wir nach draußen: Sonnensegel, Palmen, Pavillon und karierter Boden – der Teil von Königsbrunn, der sich am meisten nach Süden anfühlt. Ein Glas Wein am Abend, ein ganzes Menü oder nur ein Dessert: draußen ist Platz.</p>
+    <a class="box box--solid" href="#reservieren">Platz auf der Terrasse</a>
+  </section>
+  <section class="wide" aria-label="Terrasse und Lounge">
     <figure><picture><source type="image/webp" srcset="assets/img/terrasse.webp"><img src="assets/img/terrasse.jpg" width="1600" height="1200" alt="Terrasse unter Sonnensegel mit Palmen" loading="lazy"></picture></figure>
     <figure><picture><source type="image/webp" srcset="assets/img/lounge.webp"><img src="assets/img/lounge.jpg" width="1600" height="721" alt="Lounge mit Samtbänken und Pflanzenwand" loading="lazy"></picture></figure>
   </section>
@@ -355,6 +389,6 @@
 </div>
 
 <script src="assets/js/data.js?v=3"></script>
-<script src="assets/js/app.js?v=12"></script>
+<script src="assets/js/app.js?v=13"></script>
 </body>
 </html>
