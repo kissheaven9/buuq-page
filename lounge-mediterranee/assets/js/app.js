@@ -75,7 +75,7 @@
     var order = [1, 2, 3, 4, 5, 6, 0];
     var html = order.map(function (i) {
       var h = D.HOURS[i];
-      return '<div' + (i === today ? ' class="is-today"' : '') + '><dt>' + DAYS_SHORT[i] + (i === today ? ' · heute' : '') + '</dt>' +
+      return '<div' + (i === today ? ' class="is-today"' : '') + '><dt>' + DAYS[i] + '</dt>' +
         '<dd><b>' + h.open + '–' + h.close + '</b></dd></div>';
     }).join('');
     $$('[data-hours]').forEach(function (el) { el.innerHTML = html; });
@@ -188,11 +188,11 @@
     box.innerHTML = D.FAVS.map(function (f) {
       return '<article class="fav"><p class="fav__k">' + esc(f.k) + '</p>' +
         '<h3 class="fav__name">' + esc(f.n) + '</h3><p class="fav__d">' + esc(f.d) + '</p>' +
-        '<p class="fav__price">' + esc(f.p) + '</p>' +
-        '<button class="fav__link" type="button" data-goto-tab="' + f.tab + '">In der Karte</button></article>';
+        '<p class="fav__price"><span>' + esc(f.p) + ' €</span><button class="fav__link" type="button" data-goto-tab="' + f.tab + '">In der Karte</button></p></article>';
     }).join('');
     typo(box);
   }
+
 
   document.addEventListener('click', function (e) {
     var b = e.target.closest('[data-goto-tab]'); if (b) { e.preventDefault(); gotoTab(b.getAttribute('data-goto-tab')); }
@@ -368,7 +368,7 @@
     nav.addEventListener('click', function (e) {
       if (e.target.closest('a') && nav.classList.contains('is-open')) burger.click();
     });
-    var links = $$('.nav a, .nav-r a'), sections = links.map(function (a) { return $(a.getAttribute('href')); });
+    var links = $$('.nav a[href^="#"], .nav-r a[href^="#"]'), sections = links.map(function (a) { return $(a.getAttribute('href')); });
     if ('IntersectionObserver' in window) {
       var current = null;
       var io = new IntersectionObserver(function (entries) {
@@ -484,10 +484,30 @@
     $$('.stick img').forEach(function (i) { if (!i.complete) i.addEventListener('load', fit); });
   }
 
+  /* ---------- Bildfolgen (Big-Mamma-Pfeile) ---------- */
+  function initSliders() {
+    function wire(track, prev, next, stepFn) {
+      if (!track || !prev || !next) return;
+      function upd() {
+        prev.disabled = track.scrollLeft <= 4;
+        next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
+      }
+      prev.addEventListener('click', function () { track.scrollBy({ left: -stepFn(), behavior: 'smooth' }); });
+      next.addEventListener('click', function () { track.scrollBy({ left: stepFn(), behavior: 'smooth' }); });
+      track.addEventListener('scroll', upd, { passive: true }); window.addEventListener('resize', upd); upd();
+    }
+    $$('[data-slider]').forEach(function (s) {
+      var t = $('[data-track]', s);
+      wire(t, $('[data-prev]', s), $('[data-next]', s), function () { return t.clientWidth; });
+    });
+    var rt = $('.recs__track');
+    wire(rt, $('[data-rec-prev]'), $('[data-rec-next]'), function () { var c = $('.fav', rt); return c ? c.offsetWidth + 18 : 300; });
+  }
+
   /* ---------- Start ---------- */
 
   renderStatus(); renderHours(); setInterval(renderStatus, 60000);
-  initMenu(); renderFavs(); renderOrigins(); renderBar(); initBook(); initNav(); initHeader(); initCredo(); initReveal(); initStick();
+  initMenu(); renderFavs(); renderOrigins(); renderBar(); initBook(); initNav(); initHeader(); initCredo(); initReveal(); initStick(); initSliders();
   var ml = $('#mapLoad'); if (ml) ml.addEventListener('click', loadMap);
   typo(document.body);
 })();
