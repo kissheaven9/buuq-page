@@ -178,6 +178,7 @@
       '<figcaption>' + esc(caption) + (src ? '<span class="pic__src">' + esc(src) + '</span>' : '') + '</figcaption></figure>';
   }
   function gotoTab(id) {
+    if (window.KarteM && window.KarteM.active()) { window.KarteM.goto(id); return; }
     menuState.tab = id; renderTabs(); renderMenu();
     var sec = $('#karte'); if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }

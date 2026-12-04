@@ -32,6 +32,18 @@ window.SM = {
     { img: 'reifeschrank-q', n: 'U.S. Prime dry aged', p: 'nach Angebot', d: 'Aus dem Reifeschrank im Gastraum – welche Stücke heute bereit sind, sagt Ihnen das Team.', tab: 'steaks', src: 'Foto: Gast auf Restaurant Guru' }
   ],
 
+  /* Hauptkategorien für die Speisekarte auf dem Telefon (karte-m.js) */
+  MOBILE_CATS: [
+    { label: 'Vorspeisen', ch: 'vorspeisen' },
+    { label: 'Salate', ch: 'salate', g: [0] },
+    { label: 'Suppen', ch: 'salate', g: [1] },
+    { label: 'Steaks', ch: 'steaks' },
+    { label: 'Klassiker', ch: 'klassiker' },
+    { label: 'Fisch', ch: 'fisch', g: [0] },
+    { label: 'Vegetarisch & vegan', ch: 'fisch', g: [1] },
+    { label: 'Dessert', ch: 'dessert' }
+  ],
+  MOBILE_TAGS: { veg: 'vegetarisch', vegan: 'vegan' },
   MENU: [
     {
       id: 'vorspeisen', tab: 'Vorspeisen', title: 'Vorspeisen',

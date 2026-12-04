@@ -180,6 +180,7 @@
       '<figcaption>' + esc(caption) + (src ? '<span class="pic__src">' + esc(src) + '</span>' : '') + '</figcaption></figure>';
   }
   function gotoTab(id) {
+    if (window.KarteM && window.KarteM.active()) { window.KarteM.goto(id); return; }
     accOpen = id; renderAcc();
     var el = document.getElementById('a-' + id) || $('#karte');
     if (el) setTimeout(function () { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60);

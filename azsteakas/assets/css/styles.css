@@ -605,3 +605,15 @@ main > section + section { border-top: 2px solid var(--line-strong); }
 /* Verweise auf die anderen Häuser der Gruppe */
 .footer__houses { margin: calc(var(--sp) * 2) 0 0; font-size: 0.9375rem; }
 .footer__houses a { color: inherit; text-underline-offset: 3px; }
+
+/* Speisekarte auf dem Telefon (karte-m.css) – Farben und Schriften dieses Hauses */
+.km {
+  --km-bg: #161312; --km-pill: #2b2624; --km-pill-ink: #f2ece4; --km-on: #d2232a; --km-on-ink: #fff;
+  --km-ink: #f2ece4; --km-ink-2: rgba(242, 236, 228, 0.76); --km-line: rgba(242, 236, 228, 0.14); --km-line-2: rgba(242, 236, 228, 0.32);
+  --km-text: var(--text); --km-gutter: var(--gutter);
+  --km-pill-font: 600 1.0625rem/1 var(--display); --km-pill-case: uppercase; --km-pill-ls: 0.04em;
+  --km-title-font: 700 2rem/1.05 var(--display); --km-title-case: uppercase; --km-title-ls: 0.01em;
+  --km-h-font: 600 1rem/1.2 var(--display); --km-h-ink: #f26357;
+  --km-name-font: 600 1.0625rem/1.3 var(--text); --km-price-font: 700 1.1875rem/1.2 var(--display);
+  --km-tag-bg: rgba(242, 236, 228, 0.1); --km-tag-ink: #f2ece4; --km-vegan-bg: rgba(124, 196, 127, 0.16); --km-vegan-ink: #a5dba7; --km-hot-bg: rgba(210, 35, 42, 0.22); --km-hot-ink: #ff8a80;
+}

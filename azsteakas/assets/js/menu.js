@@ -38,6 +38,20 @@ window.AZ = {
     { img: 'suppe', n: 'Curry-Chili-Suppe', p: '9,70', d: 'Mit Sahnetopping und Riesengarnele.', tab: 'vorweg' },
     { img: 'dessert', n: 'Dunkle Schokoladenmousse', p: '11,20', d: 'Mit Jack Daniel’s Old No. 7.', tab: 'desserts' }
   ],
+  /* Hauptkategorien für die Speisekarte auf dem Telefon (karte-m.js) */
+  MOBILE_CATS: [
+    { label: 'Vorspeisen', ch: 'vorweg', g: [0] },
+    { label: 'Suppen', ch: 'vorweg', g: [1] },
+    { label: 'Salate', ch: 'vorweg', g: [2, 3] },
+    { label: 'Steaks', ch: 'steaks' },
+    { label: 'Burger & mehr', ch: 'mehr' },
+    { label: 'Fisch', ch: 'wasser' },
+    { label: 'Vegetarisch & vegan', ch: 'veggie' },
+    { label: 'Beilagen & Saucen', ch: 'beilagen' },
+    { label: 'Desserts', ch: 'desserts' },
+    { label: 'Kids', ch: 'kids' }
+  ],
+  MOBILE_TAGS: { veg: 'vegetarisch', vegan: 'vegan', scharf: 'scharf' },
   MENU: [
     {
       id: 'vorweg', tab: 'Vorweg', title: 'Vorspeisen, Suppen & Salate',

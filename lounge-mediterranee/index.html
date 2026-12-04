@@ -17,7 +17,8 @@
   <meta name="theme-color" content="#fbf8f1">
   <link rel="preload" href="assets/fonts/InstrumentSerif-latin.woff2" as="font" type="font/woff2" crossorigin>
   <script>document.documentElement.classList.add("js")</script>
-  <link rel="stylesheet" href="assets/css/styles.css?v=15">
+  <link rel="stylesheet" href="assets/css/styles.css?v=16">
+  <link rel="stylesheet" href="assets/css/karte-m.css?v=1">
   <script src="assets/js/guard.js?v=1"></script>
   <script type="application/ld+json">
   {
@@ -246,7 +247,7 @@
   <!-- 6 · Speisekarte -->
   <section class="menu" id="karte" aria-labelledby="karte-title">
     <h2 id="karte-title">Speisekarte</h2>
-    <div class="acc-bar">
+    <div data-km-hide class="acc-bar">
       <p class="acc-hint">Kapitel antippen zum Öffnen</p>
       <div class="chips" data-filters>
         <button class="chip" type="button" data-filter="veg" aria-pressed="false">vegetarisch</button>
@@ -254,7 +255,7 @@
         <button class="chip" type="button" data-filter="scharf" aria-pressed="false">pikant</button>
       </div>
     </div>
-    <div class="acc" data-acc></div>
+    <div data-km-hide class="acc" data-acc></div>
     <div class="menu__end">
       <p>Alle Preise in Euro inkl. Service und MwSt. · Stand Dezember 2026</p>
       <a class="box box--solid" href="#reservieren">Tisch reservieren</a>
@@ -395,7 +396,8 @@
   </div>
 </div>
 
-<script src="assets/js/data.js?v=3"></script>
-<script src="assets/js/app.js?v=14"></script>
+<script src="assets/js/data.js?v=4"></script>
+<script src="assets/js/app.js?v=15"></script>
+<script src="assets/js/karte-m.js?v=3"></script>
 </body>
 </html>

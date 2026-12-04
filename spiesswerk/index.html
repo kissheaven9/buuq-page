@@ -17,7 +17,8 @@
   <meta name="theme-color" content="#ffffff">
   <link rel="preload" href="assets/fonts/Newsreader-400_500-latin.woff2" as="font" type="font/woff2" crossorigin>
   <script>document.documentElement.classList.add("js")</script>
-  <link rel="stylesheet" href="assets/css/styles.css?v=4">
+  <link rel="stylesheet" href="assets/css/styles.css?v=7">
+  <link rel="stylesheet" href="assets/css/karte-m.css?v=1">
   <script src="assets/js/guard.js?v=1"></script>
   <script type="application/ld+json">
   {
@@ -161,7 +162,7 @@
   <!-- 5 · Hängende Spiesse (Collage, Bestseller) -->
   <section class="skewers" id="spiesse" aria-labelledby="spiesse-title">
     <figure class="sk-a u-img"><picture><source type="image/webp" srcset="assets/img/spiess.webp"><img src="assets/img/spiess.jpg" width="600" height="400" alt="Spieß mit Fleisch und Gemüse auf einer schwarzen Grillschale" loading="lazy"></picture></figure>
-    <div class="sk-text">
+    <div class="sk-text stick">
       <h2 id="spiesse-title">Am hängenden<br><em>Spieß</em></h2>
       <p class="mono">Über Lavastein gegrillt, in der Garstufe Ihrer Wahl, mit Kräuterbutter und Knoblauchbrot. Täglich ab 17:00 Uhr, samstags, sonn- und feiertags ganztags.</p>
       <ol class="sk-list" data-favs></ol>
@@ -175,7 +176,7 @@
   <!-- 6 · Speisekarte -->
   <section class="menu grid-box" id="karte" aria-labelledby="karte-title">
     <div class="menu__head"><h2 id="karte-title">Speisekarte</h2><p class="mono">Fünf Kapitel auf einen Blick · alle Preise in Euro inkl. MwSt. und Bedienung · Stand Dezember 2026</p></div>
-    <div class="carte__bar">
+    <div data-km-hide class="carte__bar">
       <nav class="carte__jump mono" aria-label="Kapitel der Speisekarte" data-jump></nav>
       <div class="chips" data-filters>
         <button class="chip" type="button" data-filter="veg" aria-pressed="false">vegetarisch</button>
@@ -183,7 +184,7 @@
         <button class="chip" type="button" data-filter="scharf" aria-pressed="false">scharf</button>
       </div>
     </div>
-    <div class="carte" data-carte></div>
+    <div data-km-hide class="carte" data-carte></div>
     <div class="menu__end"><p class="mono">Allergene und Zutaten erklärt Ihnen das Team am Tisch.</p><a class="btn btn--red" href="#reservieren">Reservieren</a></div>
   </section>
 
@@ -371,7 +372,8 @@
   </div>
 </div>
 
-<script src="assets/js/data.js?v=2"></script>
-<script src="assets/js/app.js?v=2"></script>
+<script src="assets/js/data.js?v=3"></script>
+<script src="assets/js/app.js?v=3"></script>
+<script src="assets/js/karte-m.js?v=3"></script>
 </body>
 </html>

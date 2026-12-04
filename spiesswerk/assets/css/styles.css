@@ -162,7 +162,7 @@ main > section:not(.hero):not(.cols):not(.hours-box) { padding: clamp(56px, 7vw,
 .skewers img { width: 100%; object-fit: cover; }
 .sk-a { grid-column: 1 / span 5; grid-row: 1; }
 .sk-a img { aspect-ratio: 4 / 5; }
-.sk-text { grid-column: 7 / span 6; grid-row: 1 / span 2; }
+.sk-text { grid-column: 7 / span 6; grid-row: 1 / span 3; }
 .sk-text h2 { font-size: clamp(2.5rem, 1.8rem + 2.4vw, 4.375rem); font-weight: 400; line-height: 1; margin-bottom: 20px; }
 .sk-text > p { color: var(--ink-2); max-width: 46ch; }
 .sk-list { list-style: none; margin: 22px 0 26px; padding: 0; border-top: 1px solid var(--ink); }
@@ -537,3 +537,16 @@ main > section:not(.hero):not(.cols):not(.hours-box) { padding: clamp(56px, 7vw,
 }
 @media (prefers-reduced-motion: reduce) { .js .u-img { clip-path: none; } .js .u-img img { transform: none; } }
 .u-img { overflow: hidden; }
+
+/* Speisekarte auf dem Telefon (karte-m.css) – Farben und Schriften dieses Hauses */
+.km {
+  --km-bg: #fff; --km-pill: #f4ecd9; --km-pill-ink: #222; --km-on: #7c0b25; --km-on-ink: #fff;
+  --km-ink: #222; --km-ink-2: #555; --km-line: #e3e3e3; --km-line-2: #cfcfcf; --km-radius: 0; --km-radius-s: 0;
+  --km-text: var(--mono); --km-gutter: var(--gutter);
+  --km-pill-font: 700 0.875rem/1 var(--mono);
+  --km-title-font: 400 2.25rem/1.05 var(--serif);
+  --km-h-font: 700 0.8125rem/1.2 var(--mono); --km-h-ink: var(--red);
+  --km-name-font: 500 1.1875rem/1.25 var(--serif); --km-price-font: 400 1rem/1.3 var(--mono);
+  --km-tag-bg: #f4ecd9; --km-tag-ink: #222; --km-vegan-bg: #e2f1e4; --km-vegan-ink: #22682f; --km-hot-bg: #fde4e4; --km-hot-ink: #a80c0c;
+}
+.km__flabel { display: none; }

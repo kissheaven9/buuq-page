@@ -179,6 +179,7 @@
       '<figcaption>' + esc(caption) + (src ? '<span class="pic__src">' + esc(src) + '</span>' : '') + '</figcaption></figure>';
   }
   function gotoTab(id) {
+    if (window.KarteM && window.KarteM.active()) { window.KarteM.goto(id); return; }
     var ch = document.getElementById('k-' + id) || $('#karte');
     if (ch) ch.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }

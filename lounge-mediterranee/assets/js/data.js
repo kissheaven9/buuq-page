@@ -29,6 +29,21 @@ window.SM = {
     { n: 'Australisches Angus Wagyu', p: 'ab 31,50', d: 'Zarter Schmelz, mager, buttrig, nussiges Aroma – 180 g oder 240 g.', tab: 'steaks', k: 'Vom Grill' }
   ],
 
+  /* Hauptkategorien für die Speisekarte auf dem Telefon (karte-m.js) */
+  MOBILE_CATS: [
+    { label: 'Vorspeisen', ch: 'vorspeisen' },
+    { label: 'Suppen', ch: 'suppen', g: [0] },
+    { label: 'Salate', ch: 'salate' },
+    { label: 'Gordion Specials', ch: 'specials' },
+    { label: 'Fleisch', ch: 'fleisch', g: [0] },
+    { label: 'Fisch', ch: 'fleisch', g: [1] },
+    { label: 'Steaks', ch: 'steaks', g: [0, 1] },
+    { label: 'Beilagen & Saucen', ch: 'steaks', g: [2, 3, 4] },
+    { label: 'Vegetarisch & vegan', ch: 'suppen', g: [1] },
+    { label: 'Dessert', ch: 'dessert', g: [0] },
+    { label: 'Kinder', ch: 'dessert', g: [1] }
+  ],
+  MOBILE_TAGS: { veg: 'vegetarisch', vegan: 'vegan', scharf: 'pikant' },
   MENU: [
     {
       id: 'vorspeisen', tab: 'Vorspeisen', title: 'Vorspeisen',

@@ -1,0 +1,35 @@
+/* Speisekarte auf dem Telefon – gemeinsame Struktur; Farben/Schriften setzt jedes Haus über --km-*. */
+.km { display: none; }
+@media (max-width: 760px) {
+  [data-km-hide] { display: none !important; }
+  .km { display: block; position: relative; margin: 8px 0 0; color: var(--km-ink); font-family: var(--km-text); }
+  .km__bar { position: sticky; top: var(--km-top, 64px); z-index: 30; margin: 0 calc(-1 * var(--km-gutter, 16px)); padding: 10px 0; background: var(--km-bg); border-bottom: 1px solid var(--km-line); box-shadow: 0 8px 14px -12px rgba(0, 0, 0, 0.45); }
+  .km__track { display: flex; gap: 8px; overflow-x: auto; padding: 0 var(--km-gutter, 16px); scroll-padding: 0 var(--km-gutter, 16px); scrollbar-width: none; -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 36px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 36px), transparent); }
+  .km__track::-webkit-scrollbar { display: none; }
+  .km__pill { flex: none; min-height: 40px; padding: 0 16px; border: 0; border-radius: var(--km-radius, 999px); background: var(--km-pill); color: var(--km-pill-ink); font: var(--km-pill-font); letter-spacing: var(--km-pill-ls, 0.02em); text-transform: var(--km-pill-case, none); white-space: nowrap; cursor: pointer; transition: background 0.2s, color 0.2s; -webkit-tap-highlight-color: transparent; }
+  .km__pill[aria-pressed="true"] { background: var(--km-on); color: var(--km-on-ink); }
+  .km__pill:last-child { margin-right: 28px; }
+  .km__filters { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 14px 0 4px; }
+  .km__flabel { font-size: 0.8125rem; color: var(--km-ink-2); margin-right: 2px; }
+  .km__panel { padding: 18px 0 8px; scroll-margin-top: calc(var(--km-top, 64px) + 64px); }
+  .km__title { margin: 0 0 10px; font: var(--km-title-font); color: var(--km-ink); letter-spacing: var(--km-title-ls, 0); text-transform: var(--km-title-case, none); }
+  .km__intro, .km__note { margin: 0 0 12px; font-size: 0.9375rem; line-height: 1.55; color: var(--km-ink-2); }
+  .km__h { margin: 22px 0 6px; padding-bottom: 8px; border-bottom: 2px solid var(--km-on); font: var(--km-h-font); letter-spacing: var(--km-h-ls, 0.08em); text-transform: uppercase; color: var(--km-h-ink, var(--km-ink)); }
+  .km__title + .km__h { margin-top: 8px; }
+  .km__list { list-style: none; margin: 0; padding: 0; }
+  .km__dish { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; padding: 14px 0; border-bottom: 1px solid var(--km-line); }
+  .km__n { font: var(--km-name-font); color: var(--km-ink); line-height: 1.3; }
+  .km__p { font: var(--km-price-font); color: var(--km-price-ink, var(--km-ink)); white-space: nowrap; text-align: right; }
+  .km__p--txt { font-size: 0.8125rem; white-space: normal; max-width: 9em; }
+  .km__d { grid-column: 1 / -1; font-size: 0.9rem; line-height: 1.5; color: var(--km-ink-2); }
+  .km__w { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px 18px; font: var(--km-price-font); color: var(--km-price-ink, var(--km-ink)); }
+  .km__w small { font: 400 0.8125rem/1 var(--km-text); color: var(--km-ink-2); margin-right: 4px; }
+  .km__tags { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px; }
+  .km__tag { display: inline-block; padding: 3px 8px; border-radius: var(--km-radius-s, 3px); background: var(--km-tag-bg); color: var(--km-tag-ink); font: 600 0.6875rem/1.2 var(--km-text); letter-spacing: 0.04em; text-transform: uppercase; }
+  .km__tag--vegan { background: var(--km-vegan-bg, var(--km-tag-bg)); color: var(--km-vegan-ink, var(--km-tag-ink)); }
+  .km__tag--scharf { background: var(--km-hot-bg, var(--km-tag-bg)); color: var(--km-hot-ink, var(--km-tag-ink)); }
+  .km__nav { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 22px; }
+  .km__prev, .km__next { min-height: 44px; padding: 0 14px; border: 1px solid var(--km-line-2, var(--km-line)); border-radius: var(--km-radius, 999px); background: transparent; color: var(--km-ink); font: var(--km-pill-font); letter-spacing: var(--km-pill-ls, 0.02em); text-transform: var(--km-pill-case, none); cursor: pointer; }
+  .km__next { margin-left: auto; background: var(--km-on); border-color: var(--km-on); color: var(--km-on-ink); }
+  .km__prev { color: var(--km-ink-2); }
+}

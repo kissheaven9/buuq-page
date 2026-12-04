@@ -45,6 +45,20 @@ window.SM = {
     ]
   },
 
+  /* Hauptkategorien für die Speisekarte auf dem Telefon (karte-m.js) */
+  MOBILE_CATS: [
+    { label: 'Vorspeisen', ch: 'vorspeisen', g: [0] },
+    { label: 'Suppen', ch: 'vorspeisen', g: [1] },
+    { label: 'Salate', ch: 'vorspeisen', g: [2] },
+    { label: 'Hängende Spieße', ch: 'spiesse', g: [0] },
+    { label: 'Steaks', ch: 'steaks', g: [0, 1] },
+    { label: 'Burger', ch: 'steaks', g: [2] },
+    { label: 'Vegetarisch & vegan', ch: 'vegan' },
+    { label: 'Beilagen & Saucen', ch: 'spiesse', g: [1] },
+    { label: 'Desserts', ch: 'dessert', g: [0] },
+    { label: 'Kids', ch: 'dessert', g: [1] }
+  ],
+  MOBILE_TAGS: { veg: 'vegetarisch', vegan: 'vegan', scharf: 'scharf' },
   MENU: [
     {
       id: 'vorspeisen', tab: 'Vorspeisen & Salate', title: 'Vorspeisen, Suppen & Salate',

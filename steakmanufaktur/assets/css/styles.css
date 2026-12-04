@@ -659,3 +659,15 @@ a[href^="tel:"] { white-space: nowrap; }
   .carte-page .dish__name { font-size: 1.3125rem; }
 }
 @media (prefers-reduced-motion: reduce) { .js .hero__inner > * { opacity: 1; transform: none; } }
+
+/* Speisekarte auf dem Telefon (karte-m.css) – Farben und Schriften dieses Hauses */
+.km {
+  --km-bg: #1b1410; --km-pill: #2e2219; --km-pill-ink: #efe6d6; --km-on: #c9a66b; --km-on-ink: #1b1410;
+  --km-ink: #efe6d6; --km-ink-2: rgba(239, 230, 214, 0.74); --km-line: rgba(239, 230, 214, 0.14); --km-line-2: rgba(239, 230, 214, 0.32);
+  --km-text: var(--sans); --km-gutter: var(--gutter);
+  --km-pill-font: 500 0.8125rem/1 var(--sans); --km-pill-case: uppercase; --km-pill-ls: 0.1em;
+  --km-title-font: italic 400 2.375rem/1.05 var(--serif);
+  --km-h-font: 500 0.75rem/1.2 var(--sans); --km-h-ls: 0.16em; --km-h-ink: #c9a66b;
+  --km-name-font: 500 1.3125rem/1.2 var(--serif); --km-price-font: 500 1.1875rem/1.2 var(--serif); --km-price-ink: #c9a66b;
+  --km-tag-bg: rgba(201, 166, 107, 0.16); --km-tag-ink: #c9a66b; --km-vegan-bg: rgba(159, 194, 138, 0.16); --km-vegan-ink: #b3d39f;
+}
