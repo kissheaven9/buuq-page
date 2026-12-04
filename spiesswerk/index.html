@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SPIESSWERK Augsburg · Bar &amp; Grill, hängende Spieße vom Lavastein</title>
+  <meta name="description" content="Hängende Spieße vom Lavastein, Steaks, Burger und eine vegane Küche in der Augsburger Ludwigstraße 21. Mittagskarte Mo–Fr, Bar mit Happy Hour, Tischreservierung online.">
+  <!-- Entwurf: nicht indexieren. Beim Umzug auf spiesswerk.de canonical/OG umstellen -->
+  <meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:site_name" content="SPIESSWERK">
+  <meta property="og:title" content="SPIESSWERK · Entwurf der neuen Website">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="preload" href="assets/fonts/Newsreader-400_500-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/styles.css?v=3">
+  <script src="assets/js/guard.js?v=1"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Restaurant",
+    "name": "SPIESSWERK Bar & Grill",
+    "url": "https://www.spiesswerk.de/",
+    "telephone": "+49 821 78088802",
+    "email": "food@spiesswerk.de",
+    "servesCuisine": ["Grill", "Steakhaus", "Burger", "Vegan"],
+    "acceptsReservations": "True",
+    "priceRange": "€€",
+    "address": { "@type": "PostalAddress", "streetAddress": "Ludwigstraße 21", "postalCode": "86152", "addressLocality": "Augsburg", "addressRegion": "Bayern", "addressCountry": "DE" },
+    "geo": { "@type": "GeoCoordinates", "latitude": 48.3707, "longitude": 10.8931 },
+    "openingHoursSpecification": [
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "11:30", "closes": "14:30" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday"], "opens": "17:00", "closes": "21:00" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": "Friday", "opens": "17:00", "closes": "22:00" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "11:30", "closes": "22:00" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "11:30", "closes": "21:00" }
+    ]
+  }
+  </script>
+</head>
+<body>
+
+<a class="skip" href="#karte">Zur Speisekarte springen</a>
+
+<header class="header" id="top">
+  <button class="burger" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menü öffnen"><span></span><span></span><span></span></button>
+  <a class="brand" href="#top" aria-label="SPIESSWERK – zum Seitenanfang"><span class="brand__name">Spiesswerk</span><span class="brand__sub">Bar &amp; Grill</span></a>
+  <a class="btn btn--red" href="#reservieren">Reservieren</a>
+  <div class="nav" id="nav">
+    <div class="nav__inner">
+      <nav class="nav__main" aria-label="Hauptnavigation">
+        <a href="#spiesse">Hängende Spiesse</a>
+        <a href="#karte">Speisekarte</a>
+        <a href="#mittag">Mittagskarte</a>
+        <a href="#bar">Bar</a>
+        <a href="#haus">Das Haus</a>
+      </nav>
+      <nav class="nav__more" aria-label="Weitere Bereiche">
+        <a href="#zeiten">Öffnungszeiten</a>
+        <a href="#bewertungen">Bewertungen</a>
+        <a href="#rund-um">Feiern &amp; Gutscheine</a>
+        <a href="#karriere">Karriere</a>
+        <a href="#kontakt">Kontakt</a>
+      </nav>
+      <p class="nav__foot">Ludwigstraße 21 · 86152 Augsburg · <a href="tel:+4982178088802">0821 780 88 802</a></p>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- 1 · Bühne: schwarze Tafel mit Strichzeichnung + Foto (wie Fabbrica) -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero__panel">
+      <svg class="hero__draw" viewBox="0 0 120 170" width="120" height="170" aria-hidden="true">
+        <g fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14 14h92"/><path d="M60 14v12"/><circle cx="60" cy="31" r="5"/>
+          <path d="M60 36v122"/><path d="M60 158l-3 6M60 158l3 6"/>
+          <rect x="47" y="46" width="26" height="18" rx="5"/>
+          <circle cx="60" cy="74" r="8"/>
+          <path d="M44 88c6-5 26-5 32 0c-6 5-26 5-32 0z"/>
+          <rect x="46" y="98" width="28" height="20" rx="6"/>
+          <path d="M48 128c4-6 20-6 24 0c-4 6-20 6-24 0z"/>
+          <circle cx="60" cy="143" r="7"/>
+          <path d="M84 30c4 6 4 12 0 18M90 26c6 9 6 18 0 27"/>
+        </g>
+      </svg>
+      <h1 id="hero-title"><span>Spiesswerk</span><em>Bar &amp; Grill · Ludwigstraße 21</em></h1>
+    </div>
+    <figure class="hero__photo">
+      <picture><source type="image/webp" srcset="assets/img/hero.webp"><img src="assets/img/hero.jpg" width="720" height="800" alt="Hängender Spieß mit Garnele, Kirschtomaten und Peperoni am Grillgestell" fetchpriority="high"></picture>
+    </figure>
+  </section>
+
+  <!-- 2 · Willkommen: großer Satz mit rotem Auftakt + Aufkleber -->
+  <section class="intro" id="willkommen" aria-label="Willkommen">
+    <div class="stickers" aria-hidden="true">
+      <span class="sticker sticker--pill"><small>frisch</small>VOM SPIESS</span>
+      <span class="sticker sticker--square">BAR &amp;<br>GRILL</span>
+    </div>
+    <p class="intro__lead"><em>Spiesswerk.</em> Feinstes Rinderfilet, Pute oder King Prawns: Wir spießen alles auf, grillen es über Lavastein nach Ihren Wünschen und servieren es am hängenden Spieß – auf Wunsch direkt am Tisch flambiert. Mittags gibt es Burger und ein wechselndes Gericht, abends die Spieße, und an der Bar mixt das Team, was Ihnen schmeckt.</p>
+    <ul class="intro__facts">
+      <li><b>ab 21,20 €</b><span>Spieß vom Lavastein</span></li>
+      <li><b>13,50 €</b><span>Mittagsgericht Mo–Fr, Suppe gratis</span></li>
+      <li><b>4,8 ★</b><span>bei Tripadvisor · 102 Bewertungen</span></li>
+    </ul>
+    <p class="intro__quote">„Auch das Anzünden des Spießes direkt am Tisch war ein tolles Erlebnis.“</p>
+    <p class="mono intro__src">Gast auf Google, Oktober 2025</p>
+  </section>
+
+  <!-- 3 · Öffnungszeiten & Kontakt (Foto + Schreibmaschinentabelle) -->
+  <section class="hours-box grid-box" id="zeiten" aria-labelledby="zeiten-title">
+    <figure class="hours-box__pic"><picture><source type="image/webp" srcset="assets/img/fassade.webp"><img src="assets/img/fassade.jpg" width="600" height="400" alt="Eingang des SPIESSWERK mit Leuchtschrift an der Ludwigstraße" loading="lazy"></picture></figure>
+    <div class="hours-box__text">
+      <h2 id="zeiten-title">Öffnungszeiten &amp; Kontakt</h2>
+      <dl class="mono times" data-hours></dl>
+      <p class="mono times__status"><span class="status" data-status></span></p>
+      <p class="mono contact-lines">A. <a href="#kontakt">Ludwigstraße 21, 86152 Augsburg</a><br>T. <a href="tel:+4982178088802">0821 780 88 802</a><br>E. <a href="mailto:food@spiesswerk.de">food@spiesswerk.de</a></p>
+      <div class="menu-btns">
+        <a class="btn btn--line" href="#karte">Speisekarte</a>
+        <a class="btn btn--line" href="#mittag">Mittagskarte</a>
+        <a class="btn btn--line" href="#bar">Drinks</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 · Vier Spalten wie „Réserver / Click & Collect / Livraison / Privatisation“ -->
+  <section class="cols grid-box" id="rund-um" aria-label="Reservieren, Mittag, Feiern, Gutscheine">
+    <article class="col" id="reservieren">
+      <h3>Reservieren</h3>
+      <p class="mono">Kleine und große Tische, mittags oder abends. Für denselben Abend online bis 17:00 Uhr, danach am Telefon.</p>
+      <a class="btn btn--line" href="#reservieren">Reservieren</a>
+    </article>
+    <article class="col">
+      <h3>Mittagstisch</h3>
+      <p class="mono">Mo–Fr 11:30–14:30 Uhr: Mittagsburger ab 11,50 €, Gericht 13,50 €, Tagessuppe gratis an der Suppenstation.</p>
+      <a class="btn btn--line" href="#mittag">Zur Woche</a>
+    </article>
+    <article class="col" id="feiern">
+      <h3>Feiern</h3>
+      <p class="mono">Geburtstag, Teamabend, Abschluss: Wir stellen die Tische zusammen und stimmen Spieße und Ablauf mit Ihnen ab.</p>
+      <a class="btn btn--line" href="mailto:food@spiesswerk.de?subject=Anfrage%20Feier">Anfragen</a>
+    </article>
+    <article class="col" id="gutscheine">
+      <h3>Gutscheine</h3>
+      <p class="mono">Gültig in allen vier Häusern. Per E-Mail mit QR-Code (Kreditkarte, PayPal) oder per Post im A6-Format für 4,95 €.</p>
+      <a class="btn btn--line" href="https://my.apro.at/web/locations/12657/giftcards" target="_blank" rel="noopener noreferrer">Bestellen</a>
+    </article>
+  </section>
+
+  <!-- 5 · Hängende Spiesse (Collage, Bestseller) -->
+  <section class="skewers" id="spiesse" aria-labelledby="spiesse-title">
+    <figure class="sk-a"><picture><source type="image/webp" srcset="assets/img/spiess.webp"><img src="assets/img/spiess.jpg" width="600" height="400" alt="Spieß mit Fleisch und Gemüse auf einer schwarzen Grillschale" loading="lazy"></picture></figure>
+    <div class="sk-text">
+      <h2 id="spiesse-title">Am hängenden<br><em>Spieß</em></h2>
+      <p class="mono">Über Lavastein gegrillt, in der Garstufe Ihrer Wahl, mit Kräuterbutter und Knoblauchbrot. Täglich ab 17:00 Uhr, samstags, sonn- und feiertags ganztags.</p>
+      <ol class="sk-list" data-favs></ol>
+      <button class="btn btn--line" type="button" data-goto-tab="spiesse">Alle Spieße &amp; Beilagen</button>
+    </div>
+    <figure class="sk-b"><picture><source type="image/webp" srcset="assets/img/muster.webp"><img src="assets/img/muster.jpg" width="600" height="400" alt="Goldenes Lochblech hinter dem Grillgestell" loading="lazy"></picture></figure>
+    <p class="hand sk-note">„Das Garnelenpfännchen ist ein absolutes Muss.“<br><span>– Gast, April 2025</span></p>
+  </section>
+
+  <!-- 6 · Speisekarte -->
+  <section class="menu grid-box" id="karte" aria-labelledby="karte-title">
+    <div class="menu__head"><h2 id="karte-title">Speisekarte</h2><p class="mono">Fünf Kapitel, alle Preise in Euro inkl. MwSt. und Bedienung. Stand Dezember 2026.</p></div>
+    <div class="menu__layout">
+      <aside class="menu__side">
+        <div class="tabs" role="tablist" aria-label="Speisekarte nach Kapiteln" data-tabs></div>
+        <div class="chips" data-filters>
+          <button class="chip" type="button" data-filter="veg" aria-pressed="false">vegetarisch</button>
+          <button class="chip" type="button" data-filter="vegan" aria-pressed="false">vegan</button>
+          <button class="chip" type="button" data-filter="scharf" aria-pressed="false">scharf</button>
+        </div>
+      </aside>
+      <div class="menu__main">
+        <div class="menu__panel" data-panel role="tabpanel"></div>
+        <div class="menu__end"><p class="mono">Allergene und Zutaten erklärt Ihnen das Team am Tisch.</p><a class="btn btn--red" href="#reservieren">Reservieren</a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 · Mittagskarte -->
+  <section class="lunch" id="mittag" aria-labelledby="mittag-title">
+    <div class="lunch__head">
+      <h2 id="mittag-title">Mittagskarte</h2>
+      <p class="mono">Montag bis Freitag, 11:30–14:30 Uhr · gültig ab <span data-lunch-from></span> · Tagessuppe gratis an der Suppenstation</p>
+      <ul class="mono lunch__prices" data-lunch-prices></ul>
+    </div>
+    <ol class="lunch__days" data-lunch></ol>
+  </section>
+
+  <!-- 8 · Bewertungen -->
+  <section class="reviews grid-box" id="bewertungen" aria-labelledby="rev-title">
+    <h2 id="rev-title">Was Gäste <em>sagen</em></h2>
+    <div class="scores">
+      <a class="score" href="https://www.tripadvisor.de/Restaurant_Review-g187314-d16856456-Reviews-Spiesswerk-Augsburg_Swabia_Bavaria.html" target="_blank" rel="noopener noreferrer"><b>4,8</b><span class="mono">Tripadvisor · 102 Bewertungen</span></a>
+      <a class="score" href="https://www.google.com/maps/search/Spiesswerk+Augsburg" target="_blank" rel="noopener noreferrer"><b>4,6</b><span class="mono">Google · über 500 Bewertungen</span></a>
+      <a class="score" href="https://coolibri.de/restaurant/spiesswerk-augsburg/bewertungen/" target="_blank" rel="noopener noreferrer"><b>8,3<small>/10</small></b><span class="mono">coolibri · 300 Bewertungen ausgewertet</span></a>
+    </div>
+    <div class="stars">
+      <p class="stars__lead">Alle 300 ausgewerteten Gäste gingen <em>zufrieden</em> raus.</p>
+      <ul class="bars mono" aria-label="Sterneverteilung von 300 Bewertungen (coolibri)">
+        <li><span>5</span><i style="--w: 84%"></i><span>84 %</span></li>
+        <li><span>4</span><i style="--w: 16%"></i><span>16 %</span></li>
+        <li><span>3</span><i style="--w: 1%"></i><span>&lt; 1 %</span></li>
+        <li><span>2</span><i style="--w: 0%"></i><span>0 %</span></li>
+        <li><span>1</span><i style="--w: 0%"></i><span>0 %</span></li>
+      </ul>
+    </div>
+    <h3 class="praise__h">Das loben Gäste</h3>
+    <ul class="praise">
+      <li><picture><source type="image/webp" srcset="assets/img/spiess.webp"><img src="assets/img/spiess.jpg" width="600" height="400" alt="Spieß vom Grill" loading="lazy"></picture><b>Essen · 8,5</b><span class="mono">Geschmack, Präsentation, Auswahl – am meisten geschrieben wird über die Spieße.</span></li>
+      <li><picture><source type="image/webp" srcset="assets/img/bar-theke.webp"><img src="assets/img/bar-theke.jpg" width="600" height="400" alt="Bar mit gelben Barhockern" loading="lazy"></picture><b>Service · 8,3</b><span class="mono">„Bedienungen immer sehr freundlich und das Essen kommt sehr zeitig.“</span></li>
+      <li><picture><source type="image/webp" srcset="assets/img/gewoelbe.webp"><img src="assets/img/gewoelbe.jpg" width="600" height="400" alt="Gewölbe mit goldenen Wänden" loading="lazy"></picture><b>Ambiente · 7,8</b><span class="mono">„Modern und stilvoll im Gewölbe.“</span></li>
+      <li><picture><source type="image/webp" srcset="assets/img/tische-gold.webp"><img src="assets/img/tische-gold.jpg" width="600" height="400" alt="Gedeckte Tische an der Samtbank" loading="lazy"></picture><b>Stammgäste</b><span class="mono">54 von 300 Gästen schreiben, dass sie wiederkommen.</span></li>
+    </ul>
+    <ul class="quotes">
+      <li><blockquote>„Auch das Anzünden des Spießes direkt am Tisch war ein tolles Erlebnis.“</blockquote><p class="mono">Gast · Oktober 2025 · Google</p></li>
+      <li><blockquote>„Angenehmes Ambiente: modern und stilvoll im Gewölbe. Leckeres Essen.“</blockquote><p class="mono">Gast · Juli 2024 · Google</p></li>
+      <li><blockquote>„Die Süßkartoffel-Pommes waren knusprig und innen weich – genau richtig.“</blockquote><p class="mono">Gast · Juli 2025 · Google</p></li>
+    </ul>
+    <p class="mono reviews__src">Werte und Zitate: coolibri.de (Auswertung von 300 Google-Bewertungen), Tripadvisor, Dezember 2026. An vollen Abenden: lieber reservieren.</p>
+  </section>
+
+  <!-- 9 · Bar -->
+  <section class="bar" id="bar" aria-labelledby="bar-title">
+    <div class="bar__pics">
+      <figure class="b-a"><picture><source type="image/webp" srcset="assets/img/bar-regal.webp"><img src="assets/img/bar-regal.jpg" width="600" height="400" alt="Beleuchtetes Barregal mit Flaschen" loading="lazy"></picture></figure>
+      <figure class="b-b"><picture><source type="image/webp" srcset="assets/img/flaschen.webp"><img src="assets/img/flaschen.jpg" width="600" height="400" alt="Karaffen mit Ausgießern" loading="lazy"></picture></figure>
+    </div>
+    <div class="bar__text stick">
+      <h2 id="bar-title">Drinks an <em>der Bar</em></h2>
+      <p class="mono">After-Work, ein Cocktail nach dem Dinner oder einfach, weil es Spaß macht: Unsere Barkeeper mixen mit Leidenschaft, was Ihnen schmeckt. Dazu über ein Dutzend Whiskeys – von Laphroaig bis Lagavulin 16 – und zwölf Gins mit ihrem Botanical.</p>
+      <p class="hand bar__hh">Happy Hour 17–18 Uhr: jeder Cocktail 1,– € günstiger</p>
+      <ul class="drinks" data-bar></ul>
+    </div>
+  </section>
+
+  <!-- 10 · Das Haus -->
+  <section class="house grid-box" id="haus" aria-labelledby="haus-title">
+    <div class="house__text stick">
+      <h2 id="haus-title">Gold, Gewölbe <em>&amp; Spiegel</em></h2>
+      <p class="mono">Nicht nur für den Gaumen, auch für das Auge haben wir etwas Besonderes kreiert: Wie die Gewürze in unserer Küche sind die Farben und Materialien in unseren Räumen fein aufeinander abgestimmt – Blattgold an den Wänden, Spiegelmosaik, senfgelber Samt, Muschelleuchten unter weißen Gewölben.</p>
+      <ul class="facts mono">
+        <li><b>Lage</b><span>Ludwigstraße 21, Innenstadt Augsburg – direkt neben dem Azsteakas</span></li>
+        <li><b>Küche</b><span>Spieße vom Lavastein, Steaks, Burger, eigene vegane Karte, Kinderkarte</span></li>
+        <li><b>Bar</b><span>Cocktails, Whiskey, Gin – Happy Hour 17–18 Uhr</span></li>
+        <li><b>Gruppe</b><span>eines von vier Restaurants der Azsteakas-Gruppe – Gutscheine gelten in allen</span></li>
+      </ul>
+    </div>
+    <div class="house__pics">
+      <figure class="h-a"><picture><source type="image/webp" srcset="assets/img/goldwand.webp"><img src="assets/img/goldwand.jpg" width="600" height="400" alt="Gastraum mit Blattgold- und Spiegelwand" loading="lazy"></picture><figcaption class="mono">Blattgold &amp; Spiegelmosaik</figcaption></figure>
+      <figure class="h-b"><picture><source type="image/webp" srcset="assets/img/leuchte-nah.webp"><img src="assets/img/leuchte-nah.jpg" width="600" height="400" alt="Muschelleuchte" loading="lazy"></picture><figcaption class="mono">Muschelleuchten</figcaption></figure>
+      <figure class="h-c"><picture><source type="image/webp" srcset="assets/img/nische.webp"><img src="assets/img/nische.jpg" width="600" height="400" alt="Nische mit senfgelben Bänken" loading="lazy"></picture><figcaption class="mono">Senfgelber Samt</figcaption></figure>
+      <figure class="h-d"><picture><source type="image/webp" srcset="assets/img/raum-tief.webp"><img src="assets/img/raum-tief.jpg" width="600" height="400" alt="Hinterer Raum unter weißen Gewölben" loading="lazy"></picture><figcaption class="mono">Der hintere Raum</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- 11 · Karriere -->
+  <section class="jobs grid-box" id="karriere" aria-labelledby="jobs-title">
+    <figure class="jobs__pic"><picture><source type="image/webp" srcset="assets/img/bar-lang.webp"><img src="assets/img/bar-lang.jpg" width="600" height="400" alt="Lange Bar mit Zapfanlage und Limetten" loading="lazy"></picture></figure>
+    <div class="jobs__text stick">
+      <h2 id="jobs-title">Karriere</h2>
+      <p class="mono">Mit vier Restaurants gehören wir zu den größeren Anbietern der gehobenen Gastronomie in Augsburg. Das Team arbeitet seit Jahren zusammen – das gibt Sicherheit in einem wertebasierten Umfeld. Wir suchen Menschen, die ihr Handwerk mit Leidenschaft machen.</p>
+      <ul class="facts mono">
+        <li><b>Service</b><span>Voll- oder Teilzeit, sofort oder später</span></li>
+        <li><b>Küche</b><span>Koch, Jungkoch, Vorbereitung – Voll- oder Teilzeit</span></li>
+        <li><b>Quereinstieg</b><span>mit Ehrgeiz und Begeisterung willkommen</span></li>
+      </ul>
+      <p class="mono">Grit Matanda freut sich auf Ihren Anruf oder Ihre Mail – auch bei Fragen zur Vergütung.</p>
+      <div class="menu-btns"><a class="btn btn--red" href="mailto:info@azsteakas.de?subject=Bewerbung%20SPIESSWERK">Bewerben</a><a class="btn btn--line" href="tel:+4982142070936">0821 420 70 936</a></div>
+    </div>
+  </section>
+
+  <!-- 12 · Unsere vier Häuser -->
+  <section class="houses" id="haeuser" aria-labelledby="haeuser-title">
+    <h2 id="haeuser-title">Unsere vier Häuser</h2>
+    <ul class="houses__list">
+      <li class="is-here"><b>Spiesswerk</b><span class="mono">Bar &amp; Grill · Ludwigstraße 21, Augsburg</span><em class="mono">Sie sind hier</em></li>
+      <li><a href="https://www.azsteakas.de/" target="_blank" rel="noopener noreferrer"><b>Azsteakas</b><span class="mono">Steakhaus · Ludwigstraße 19, Augsburg</span><em class="mono">Website →</em></a></li>
+      <li><a href="https://buuq.de/steakmanufaktur/" target="_blank" rel="noopener noreferrer"><b>SteakManufaktur</b><span class="mono">im Prinz-Karl-Palais · Schertlinstraße 23, Augsburg</span><em class="mono">Website →</em></a></li>
+      <li><a href="https://buuq.de/lounge-mediterranee/" target="_blank" rel="noopener noreferrer"><b>Lounge Méditerranée</b><span class="mono">Steak &amp; Seafood · Rathausstraße 2, Königsbrunn</span><em class="mono">Website →</em></a></li>
+    </ul>
+  </section>
+
+  <!-- 13 · Kontakt & Anfahrt -->
+  <section class="contact grid-box" id="kontakt" aria-labelledby="kontakt-title">
+    <div class="contact__text stick">
+      <h2 id="kontakt-title">Kontakt &amp; Anfahrt</h2>
+      <p class="contact__addr">Ludwigstraße 21<br>86152 Augsburg</p>
+      <p class="mono">T. <a href="tel:+4982178088802">0821 780 88 802</a><br>E. <a href="mailto:food@spiesswerk.de">food@spiesswerk.de</a></p>
+      <p class="mono">In der Innenstadt, direkt neben dem Azsteakas – wenige Gehminuten vom Rathausplatz.</p>
+    </div>
+    <div class="map" id="map">
+      <div class="map__consent">
+        <p class="mono">Die Karte lädt Kartenkacheln von OpenStreetMap. Dabei wird Ihre IP-Adresse an die OpenStreetMap Foundation übertragen.</p>
+        <button class="btn btn--red" type="button" id="mapLoad">Karte laden</button>
+        <a class="mono map__ext" href="https://www.openstreetmap.org/?mlat=48.3707&amp;mlon=10.8931#map=17/48.3707/10.8931" target="_blank" rel="noopener noreferrer">In OpenStreetMap öffnen</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="footer__grid">
+    <span class="footer__mark" aria-hidden="true">S</span>
+    <div><p class="mono footer__h">Restaurants</p><p class="mono">Spiesswerk<br>Azsteakas<br>SteakManufaktur<br>Lounge Méditerranée</p></div>
+    <div><p class="mono footer__h">Spiesswerk</p><p class="mono">Ludwigstraße 21<br>86152 Augsburg<br><a href="tel:+4982178088802">0821 780 88 802</a></p></div>
+    <div><p class="mono footer__h">Rechtliches</p><p class="mono"><a href="impressum.html">Impressum</a><br><a href="datenschutz.html">Datenschutz</a></p></div>
+  </div>
+  <div class="footer__bottom">
+    <p class="mono">© 2026 Azsteakas Restaurant GmbH &amp; Co. KG · Fotos: spiesswerk.de</p>
+    <a class="studio" href="https://buuq.de/" target="_blank" rel="noopener">
+      <svg class="studio__mark" viewBox="0 0 28 29" width="28" height="29" aria-hidden="true"><path d="M2.7 16.3 A10.5 10.5 0 0 0 23.7 16.3" fill="none" stroke="#FFABF8" stroke-width="3.97" stroke-linecap="round"/><circle cx="12.28" cy="5.84" r="1.95" fill="#FFABF8"/><circle cx="17.64" cy="6.78" r="1.95" fill="#FFABF8"/><circle cx="21.47" cy="9.84" r="1.95" fill="#FFABF8"/><circle cx="23.34" cy="13.58" r="1.95" fill="#FFABF8"/></svg>
+      <span class="studio__tx"><span class="studio__by">Website gestaltet von</span><b>BUUQ</b><span class="studio__what">Webdesign &amp; Marketing für Restaurants und Hotels · buuq.de</span></span>
+    </a>
+    <p class="mono footer__draft">Entwurf – Nutzung erst nach Vertragsschluss.</p>
+  </div>
+</footer>
+
+<div class="nowbar" aria-label="Schnellzugriff">
+  <a href="#karte">Karte</a>
+  <span class="status status--bar" data-status="short"></span>
+  <a class="nowbar__cta" href="#reservieren">Reservieren</a>
+</div>
+
+<div class="modal modal--book" id="bookModal" role="dialog" aria-modal="true" aria-labelledby="bookTitle" hidden>
+  <div class="modal__dialog" tabindex="-1">
+    <button class="modal__close" type="button" data-close aria-label="Schließen"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></button>
+    <h2 class="modal__title" id="bookTitle">Tisch reservieren</h2>
+    <p class="mono modal__lead">Für denselben Abend online bis 17:00 Uhr, danach telefonisch: <a href="tel:+4982178088802">0821 780 88 802</a>.</p>
+    <form class="book__form" id="bookForm" novalidate>
+      <div class="book__grid">
+        <div class="field"><label for="b-date">Datum</label><input id="b-date" name="date" type="date" required><p class="field__err" id="e-date" hidden></p></div>
+        <div class="field"><label for="b-guests">Personen</label>
+          <select id="b-guests" name="guests" required>
+            <option value="1">1 Person</option><option value="2" selected>2 Personen</option><option value="3">3 Personen</option><option value="4">4 Personen</option>
+            <option value="5">5 Personen</option><option value="6">6 Personen</option><option value="7">7 Personen</option><option value="8">8 Personen</option>
+            <option value="9">mehr als 8 – bitte anrufen</option>
+          </select><p class="field__err" id="e-guests" hidden></p></div>
+      </div>
+      <fieldset class="field field--slots"><legend>Uhrzeit</legend><div class="slots" data-slots></div><p class="field__err" id="e-time" hidden></p></fieldset>
+      <div class="book__grid">
+        <div class="field"><label for="b-name">Name</label><input id="b-name" name="name" type="text" autocomplete="name" required><p class="field__err" id="e-name" hidden></p></div>
+        <div class="field"><label for="b-phone">Telefon</label><input id="b-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required><p class="field__err" id="e-phone" hidden></p></div>
+      </div>
+      <div class="field"><label for="b-mail">E-Mail</label><input id="b-mail" name="mail" type="email" autocomplete="email" required><p class="field__err" id="e-mail" hidden></p></div>
+      <div class="field"><label for="b-note">Anmerkung <span class="field__opt">(optional)</span></label><textarea id="b-note" name="note" rows="2" placeholder="Kinderstuhl, Geburtstag, Allergien …"></textarea></div>
+      <div class="field field--check"><input id="b-consent" name="consent" type="checkbox" required><label for="b-consent">Ich bin einverstanden, dass meine Angaben zur Bearbeitung der Reservierung verarbeitet werden (<a href="datenschutz.html">Datenschutz</a>).</label><p class="field__err" id="e-consent" hidden></p></div>
+      <div class="book__submit"><button class="btn btn--red btn--lg" type="submit">Verbindlich reservieren</button><p class="mono book__summary" data-summary aria-live="polite"></p></div>
+    </form>
+  </div>
+</div>
+
+<div class="modal" id="okModal" role="dialog" aria-modal="true" aria-labelledby="okTitle" hidden>
+  <div class="modal__dialog" tabindex="-1">
+    <button class="modal__close" type="button" data-close aria-label="Schließen"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></button>
+    <h2 class="modal__title" id="okTitle">Reservierung angefragt</h2>
+    <div class="modal__body" id="okBody"></div>
+  </div>
+</div>
+
+<script src="assets/js/data.js?v=1"></script>
+<script src="assets/js/app.js?v=1"></script>
+</body>
+</html>
