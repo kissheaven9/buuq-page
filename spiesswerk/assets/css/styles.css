@@ -468,3 +468,72 @@ main > section:not(.hero):not(.cols):not(.hours-box) { padding: clamp(56px, 7vw,
 }
 
 @media (min-width: 1001px) { .jobs { align-items: start; } }
+
+/* ==========================================================================
+   v2: Ladebild (wie die Hand bei Fabbrica), Bild-Enthüllung, Zeichnungen, gedruckte Karte
+   ========================================================================== */
+.loader { display: none; }
+.js .loader { position: fixed; inset: 0; z-index: 200; display: grid; place-content: center; justify-items: center; gap: 4px; background: var(--black); color: #fff; transition: opacity 0.6s var(--ease), visibility 0.6s; }
+.js.is-loaded .loader { opacity: 0; visibility: hidden; }
+.loader__swing { width: 100px; transform-origin: 50% 8%; animation: swing 2s infinite cubic-bezier(0.455, 0.03, 0.515, 0.955); }
+.loader__swing svg { width: 100%; height: auto; display: block; }
+.loader__flame { width: 58px; margin-top: -6px; color: var(--yellow); animation: flick 0.9s infinite alternate ease-in-out; transform-origin: 50% 100%; }
+.loader__flame svg { width: 100%; height: auto; display: block; }
+.loader__name { margin: 14px 0 0; font: italic 400 1rem/1 var(--serif); color: rgba(255, 255, 255, 0.7); }
+@keyframes swing { 0% { transform: rotate(0deg); } 25% { transform: rotate(-6deg); } 50% { transform: rotate(6deg); } 75% { transform: rotate(-12deg); } 100% { transform: rotate(0deg); } }
+@keyframes flick { from { transform: scale(0.88, 0.8); opacity: 0.75; } to { transform: scale(1, 1.08); opacity: 1; } }
+
+/* Bild-Enthüllung: von unten aufziehen + Zoom 1,2 → 1 (wie u-anim-image bei Fabbrica) */
+.js .u-img { clip-path: polygon(0 100%, 100% 100%, 100% 100%, 0 100%); transition: clip-path 1s cubic-bezier(0.645, 0.045, 0.355, 1); }
+.js .u-img img { transform: scale(1.2); transition: transform 1s cubic-bezier(0.645, 0.045, 0.355, 1); }
+.js .u-img.is-in, .js.is-loaded .hero__photo.u-img { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+.js .u-img.is-in img, .js.is-loaded .hero__photo.u-img img { transform: none; }
+.js .hero__photo.u-img { transition-delay: 0.25s; } .js .hero__photo.u-img img { transition-delay: 0.25s; }
+.js .header, .js .hero__panel > * { opacity: 0; transform: translateY(-14px); transition: opacity 0.7s var(--ease), transform 0.7s var(--ease); }
+.js.is-loaded .header, .js.is-loaded .hero__panel > * { opacity: 1; transform: none; }
+.js.is-loaded .hero__panel h1 { transition-delay: 0.15s; }
+.rv { transform: translateY(-22px); }
+
+/* Zeichnungen */
+.dd { display: inline-block; color: var(--ink); }
+.dd svg { width: 100%; height: auto; display: block; }
+.doodles { grid-column: 7 / span 6; grid-row: 3; display: flex; gap: 28px; justify-content: flex-end; align-items: end; }
+.doodles .dd { width: 74px; }
+.dd--chili { color: var(--red); transform: rotate(-12deg); }
+.dd--cocktail { width: 58px; color: var(--red); margin: 4px 0 -6px; }
+
+/* Gedruckte Karte */
+.carte__bar { position: sticky; top: var(--header-h); z-index: 6; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px 24px; padding: 12px 0; margin-bottom: 36px; background: #fff; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--line); }
+.carte__jump { display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: 0.875rem; }
+.carte__jump a { text-decoration: none; }
+.carte__jump a:hover { color: var(--red); text-decoration: underline; }
+.ch { padding: 26px 0 40px; border-bottom: 1px solid var(--line); scroll-margin-top: 140px; }
+.ch__head { display: grid; justify-items: center; text-align: center; margin-bottom: 26px; }
+.ch__head .dd { width: 54px; margin-bottom: 6px; }
+.ch__head h3 { font-size: clamp(2rem, 1.6rem + 1.4vw, 2.75rem); margin-bottom: 8px; }
+.ch__head p { max-width: 70ch; color: var(--ink-2); font-size: 0.8125rem; margin: 0; }
+.ch__cols { columns: 2; column-gap: 64px; column-rule: 1px solid var(--line); }
+.cg { break-inside: avoid; margin-bottom: 26px; }
+.cg h4 { font: 700 0.8125rem/1.2 var(--mono); text-transform: uppercase; letter-spacing: 0.04em; margin: 0 0 4px; color: var(--red); }
+.cg__note { font: italic 400 0.8125rem/1.5 var(--mono); color: var(--ink-2); margin: 0 0 8px; }
+.cg ul { list-style: none; margin: 0; padding: 0; }
+.cr { padding: 7px 0; break-inside: avoid; }
+.cr__line { display: flex; align-items: baseline; gap: 8px; }
+.cr__name { font-size: 1.125rem; font-weight: 500; }
+.cr__dots { flex: 1; min-width: 20px; border-bottom: 1.5px dotted #bdbdbd; transform: translateY(-4px); }
+.cr__price { font: 400 1rem/1.3 var(--mono); white-space: nowrap; text-align: right; }
+.cw { display: block; }
+.cw small { color: var(--ink-3); }
+.cr__desc { margin: 2px 0 0; font: 400 0.8125rem/1.5 var(--mono); color: var(--ink-2); max-width: 46ch; }
+.carte + .menu__end { margin-top: 30px; }
+@media (max-width: 1000px) { .doodles { grid-column: 1 / -1; grid-row: 4; justify-content: center; } }
+@media (max-width: 760px) {
+  .ch__cols { columns: 1; }
+  .carte__bar { top: var(--header-h); margin-left: calc(var(--gutter) * -1); margin-right: calc(var(--gutter) * -1); padding: 10px var(--gutter); }
+  .carte__jump { flex-wrap: nowrap; overflow-x: auto; width: 100%; scrollbar-width: none; }
+  .carte__jump::-webkit-scrollbar { display: none; }
+  .carte__jump a { white-space: nowrap; }
+  .ch { scroll-margin-top: 170px; }
+}
+@media (prefers-reduced-motion: reduce) { .js .u-img { clip-path: none; } .js .u-img img { transform: none; } }
+.u-img { overflow: hidden; }

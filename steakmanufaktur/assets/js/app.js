@@ -118,7 +118,7 @@
       var sel = c.id === menuState.tab;
       var n = c.groups.reduce(function (k, g) { return k + g.items.length; }, 0);
       return '<button type="button" role="tab" id="tab-' + c.id + '" aria-selected="' + sel + '" aria-controls="panel-karte" data-tab="' + c.id + '"' +
-        (sel ? '' : ' tabindex="-1"') + '><span>' + esc(c.tab) + '</span><small>' + n + '</small></button>';
+        (sel ? '' : ' tabindex="-1"') + '><i>' + ['I','II','III','IV','V','VI','VII'][D.MENU.indexOf(c)] + '</i><span>' + esc(c.tab) + '</span><small>' + n + '</small></button>';
     }).join('');
   }
 
@@ -142,6 +142,7 @@
       (any ? groups : '<p class="menu__empty">In dieser Kategorie gibt es nichts, das „' + esc(active.join(', ')) + '“ ist. Schauen Sie unter „Fisch &amp; Veggie“ oder „Dessert“.</p>') +
       (cat.foot ? '<p class="menu__foot">' + esc(cat.foot) + '</p>' : '');
     typo(panel);
+    panel.classList.remove('is-turn'); void panel.offsetWidth; panel.classList.add('is-turn');
   }
 
   function initMenu() {
@@ -481,9 +482,19 @@
     $$('.stick img').forEach(function (i) { if (!i.complete) i.addEventListener('load', fit); });
   }
 
+  /* ---------- Ladebild: Gewölbebogen zeichnet sich, Logo erscheint ---------- */
+  function initLoader() {
+    var L = document.getElementById('loader'), root = document.documentElement, t0 = Date.now(), done = false;
+    function finish() { if (done) return; done = true; root.classList.add('is-loaded'); if (L) setTimeout(function () { L.hidden = true; }, 900); }
+    if (!L || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) { finish(); return; }
+    function later() { setTimeout(finish, Math.max(0, 2100 - (Date.now() - t0))); }
+    if (document.readyState === 'complete') later(); else window.addEventListener('load', later);
+    setTimeout(finish, 4500); L.addEventListener('click', finish);
+  }
+
   /* ---------- Start ---------- */
 
-  renderStatus(); renderHours(); setInterval(renderStatus, 60000);
+  initLoader(); renderStatus(); renderHours(); setInterval(renderStatus, 60000);
   initMenu(); renderFavs(); renderOrigins(); renderBar(); initBook(); initNav(); initHeader(); initCredo(); initReveal(); initStick();
   var ml = $('#mapLoad'); if (ml) ml.addEventListener('click', loadMap);
   typo(document.body);

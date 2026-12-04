@@ -180,8 +180,67 @@
       '<figcaption>' + esc(caption) + (src ? '<span class="pic__src">' + esc(src) + '</span>' : '') + '</figcaption></figure>';
   }
   function gotoTab(id) {
-    menuState.tab = id; renderTabs(); renderMenu();
-    var sec = $('#karte'); if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    accOpen = id; renderAcc();
+    var el = document.getElementById('a-' + id) || $('#karte');
+    if (el) setTimeout(function () { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60);
+  }
+
+  /* ---------- Speisekarte als Kapitel zum Aufklappen (Kartenraster) ---------- */
+  var accOpen = D.MENU[0].id;
+  function accCard(it) {
+    var price = it.w ? it.w.map(function (w) { return '<span><small>' + esc(w[0]) + '</small>' + money(w[1]) + '</span>'; }).join('')
+      : (it.p !== undefined ? '<span>' + money(it.p) + '</span>' : '');
+    return '<li class="ac"><div class="ac__top"><b>' + esc(it.n) + '</b><span class="ac__price">' + price + '</span></div>' +
+      (it.d ? '<p>' + esc(it.d) + '</p>' : '') + (it.t && it.t.length ? '<p class="ac__tags">' + tagsHtml(it.t) + '</p>' : '') + '</li>';
+  }
+  function renderAcc() {
+    var box = $('[data-acc]'); if (!box) return;
+    box.innerHTML = D.MENU.map(function (cat, idx) {
+      var count = 0;
+      var groups = cat.groups.map(function (g) {
+        var items = g.items.filter(itemMatches); count += items.length;
+        if (!items.length) {
+          var noF = !Object.keys(menuState.filters).some(function (k) { return menuState.filters[k]; });
+          return (!g.items.length && g.note && noF) ? '<div class="ag"><h4>' + esc(g.h) + '</h4><p class="ag__note">' + esc(g.note) + '</p></div>' : '';
+        }
+        return '<div class="ag"><h4>' + esc(g.h) + '</h4>' + (g.note ? '<p class="ag__note">' + esc(g.note) + '</p>' : '') + '<ul class="ag__grid">' + items.map(accCard).join('') + '</ul></div>';
+      }).join('');
+      var open = accOpen === cat.id;
+      return '<section class="acc__ch' + (open ? ' is-open' : '') + (count ? '' : ' is-empty') + '" id="a-' + cat.id + '">' +
+        '<button class="acc__head" type="button" aria-expanded="' + open + '" aria-controls="ap-' + cat.id + '" data-acc-id="' + cat.id + '"' + (count ? '' : ' disabled') + '>' +
+        '<span class="acc__no">' + ('0' + (idx + 1)).slice(-2) + '</span><span class="acc__title">' + esc(cat.tab) + '</span><span class="acc__count">' + count + ' Gerichte</span><span class="acc__plus" aria-hidden="true"></span></button>' +
+        '<div class="acc__panel" id="ap-' + cat.id + '"' + (open ? '' : ' hidden') + '>' + (cat.intro ? '<p class="acc__intro">' + esc(cat.intro) + '</p>' : '') + groups +
+        (cat.foot ? '<p class="acc__foot">' + esc(cat.foot) + '</p>' : '') + '</div></section>';
+    }).join('');
+    typo(box);
+  }
+  function initAcc() {
+    renderAcc();
+    $('[data-acc]').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-acc-id]'); if (!b) return;
+      var id = b.getAttribute('data-acc-id');
+      accOpen = accOpen === id ? null : id; renderAcc();
+      if (accOpen) { var el = document.getElementById('a-' + id); var r = el.getBoundingClientRect(); if (r.top < 70 || r.top > innerHeight * 0.6) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    });
+    $('[data-filters]').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-filter]'); if (!b) return;
+      var k = b.getAttribute('data-filter');
+      menuState.filters[k] = !menuState.filters[k];
+      if (k === 'vegan' && menuState.filters.vegan) menuState.filters.veg = false;
+      if (k === 'veg' && menuState.filters.veg) menuState.filters.vegan = false;
+      $$('[data-filter]').forEach(function (c) { c.setAttribute('aria-pressed', String(!!menuState.filters[c.getAttribute('data-filter')])); });
+      renderAcc();
+    });
+  }
+
+  /* ---------- Ladebild: Sonne über dem Meer ---------- */
+  function initLoader() {
+    var L = document.getElementById('loader'), root = document.documentElement, t0 = Date.now(), done = false;
+    function finish() { if (done) return; done = true; root.classList.add('is-loaded'); if (L) setTimeout(function () { L.hidden = true; }, 1000); }
+    if (!L || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) { finish(); return; }
+    function later() { setTimeout(finish, Math.max(0, 1900 - (Date.now() - t0))); }
+    if (document.readyState === 'complete') later(); else window.addEventListener('load', later);
+    setTimeout(finish, 4500); L.addEventListener('click', finish);
   }
   function renderFavs() {
     var box = $('[data-favs]'); if (!box) return;
@@ -509,7 +568,7 @@
   /* ---------- Start ---------- */
 
   renderStatus(); renderHours(); setInterval(renderStatus, 60000);
-  initMenu(); renderFavs(); renderOrigins(); renderBar(); initBook(); initNav(); initHeader(); initCredo(); initReveal(); initStick(); initSliders();
+  initLoader(); initAcc(); renderFavs(); renderOrigins(); renderBar(); initBook(); initNav(); initHeader(); initCredo(); initReveal(); initStick(); initSliders();
   var ml = $('#mapLoad'); if (ml) ml.addEventListener('click', loadMap);
   typo(document.body);
 })();

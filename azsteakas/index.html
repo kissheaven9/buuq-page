@@ -28,7 +28,8 @@
   <link rel="preload" href="assets/fonts/BarlowCondensed-600-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/Barlow-400-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" as="image" type="image/webp" imagesrcset="assets/img/steak-800.webp 800w, assets/img/steak-1180.webp 1180w" imagesizes="(max-width: 760px) 100vw, 50vw">
-  <link rel="stylesheet" href="assets/css/styles.css?v=7">
+  <script>document.documentElement.classList.add("js")</script>
+  <link rel="stylesheet" href="assets/css/styles.css?v=8">
 
   <script type="application/ld+json">
   {
@@ -61,6 +62,12 @@
   </script>
 </head>
 <body>
+
+<div class="loader" id="loader" aria-hidden="true">
+  <img class="loader__mark" src="assets/img/mark.png" width="40" height="47" alt="">
+  <svg class="loader__grill" viewBox="0 0 160 60" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"><path class="g1" d="M20 50L60 10"/><path class="g2" d="M60 50L100 10"/><path class="g3" d="M100 50L140 10"/></g></svg>
+  <p class="loader__name">Azsteakas</p>
+</div>
 
 <p class="beta">Beta-Vorschau — kein fertiges Design</p>
 
@@ -477,6 +484,6 @@
 </div>
 
 <script src="assets/js/menu.js?v=6"></script>
-<script src="assets/js/app.js?v=6"></script>
+<script src="assets/js/app.js?v=7"></script>
 </body>
 </html>

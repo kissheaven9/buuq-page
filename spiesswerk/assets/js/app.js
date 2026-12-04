@@ -179,8 +179,74 @@
       '<figcaption>' + esc(caption) + (src ? '<span class="pic__src">' + esc(src) + '</span>' : '') + '</figcaption></figure>';
   }
   function gotoTab(id) {
-    menuState.tab = id; renderTabs(); renderMenu();
-    var sec = $('#karte'); if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    var ch = document.getElementById('k-' + id) || $('#karte');
+    if (ch) ch.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  /* ---------- Gedruckte Karte: alle Kapitel auf einen Blick (Schreibmaschine, Punktlinien) ---------- */
+  var DOODLES = {"burger": "<svg viewBox=\"0 0 100 100\" aria-hidden=\"true\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M17 47c2-20 64-20 66 0z\"/><path d=\"M36 34l3-1M50 30h3M62 34l3 1M44 40l2-1M58 40l2 1\"/><path d=\"M14 54c5-5 9 5 14 0s9 5 14 0s9 5 14 0s9 5 14 0s9 5 14 0\"/><rect x=\"16\" y=\"58\" width=\"68\" height=\"11\" rx=\"5.5\"/><path d=\"M20 69l8 7l8-7\"/><path d=\"M18 74h64c0 9-5 13-12 13H30c-7 0-12-4-12-13z\"/></g></svg>", "chili": "<svg viewBox=\"0 0 100 100\" aria-hidden=\"true\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M24 74c10-30 38-44 56-40c-4 20-26 44-56 40z\"/><path d=\"M78 34c3-9 0-15-6-19\"/><path d=\"M70 30c4 2 8 2 12 0\"/><path d=\"M38 64c8-10 18-16 28-19\"/></g></svg>", "cocktail": "<svg viewBox=\"0 0 100 100\" aria-hidden=\"true\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M22 24h56L50 54z\"/><path d=\"M30 32h40\"/><path d=\"M50 54v28\"/><path d=\"M36 84h28\"/><path d=\"M62 12L46 38\"/><circle cx=\"48\" cy=\"34\" r=\"4\"/></g></svg>", "fries": "<svg viewBox=\"0 0 100 100\" aria-hidden=\"true\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M28 48h44l-7 38H35z\"/><path d=\"M34 48l-4-30M42 48l-1-34M50 48V16M58 48l1-32M66 48l4-28\"/><path d=\"M33 60c10 6 24 6 34 0\"/></g></svg>", "flame": "<svg viewBox=\"0 0 100 100\" aria-hidden=\"true\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M50 88C30 78 28 58 41 45c2 11 8 14 11 7c4-12-2-22 6-34c12 18 19 34 13 50c-4 12-10 18-21 20z\"/><path d=\"M50 82c-8-4-9-14-3-20c1 5 5 7 7 3c2-5 0-9 3-14c6 9 8 17 5 23c-2 5-6 8-12 8z\"/></g></svg>", "skewer": "<svg viewBox=\"0 0 120 170\" aria-hidden=\"true\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M14 14h92\"/><path d=\"M60 14v12\"/><circle cx=\"60\" cy=\"31\" r=\"5\"/><path d=\"M60 36v122\"/><path d=\"M60 158l-3 6M60 158l3 6\"/><rect x=\"47\" y=\"46\" width=\"26\" height=\"18\" rx=\"5\"/><circle cx=\"60\" cy=\"74\" r=\"8\"/><path d=\"M44 88c6-5 26-5 32 0c-6 5-26 5-32 0z\"/><rect x=\"46\" y=\"98\" width=\"28\" height=\"20\" rx=\"6\"/><path d=\"M48 128c4-6 20-6 24 0c-4 6-20 6-24 0z\"/><circle cx=\"60\" cy=\"143\" r=\"7\"/></g></svg>"};
+  var CH_DOODLE = {"vorspeisen": "chili", "spiesse": "skewer", "steaks": "burger", "vegan": "fries", "dessert": "cocktail"};
+  function carteRow(it) {
+    var price = it.w ? it.w.map(function (w) { return '<span class="cw"><small>' + esc(w[0]) + '</small> ' + money(w[1]) + '</span>'; }).join('')
+      : (it.p !== undefined ? money(it.p) : '');
+    return '<li class="cr"><div class="cr__line"><span class="cr__name">' + esc(it.n) + tagsHtml(it.t) + '</span><i class="cr__dots"></i><span class="cr__price">' + price + '</span></div>' +
+      (it.d ? '<p class="cr__desc">' + esc(it.d) + '</p>' : '') + '</li>';
+  }
+  function renderCarte() {
+    var box = $('[data-carte]'); if (!box) return;
+    var any = false;
+    box.innerHTML = D.MENU.map(function (cat) {
+      var groups = cat.groups.map(function (g) {
+        var items = g.items.filter(itemMatches);
+        if (!items.length) return '';
+        any = true;
+        return '<div class="cg"><h4>' + esc(g.h) + '</h4>' + (g.note ? '<p class="cg__note">' + esc(g.note) + '</p>' : '') + '<ul>' + items.map(carteRow).join('') + '</ul></div>';
+      }).join('');
+      if (!groups) return '';
+      return '<section class="ch" id="k-' + cat.id + '"><header class="ch__head"><span class="dd">' + (DOODLES[CH_DOODLE[cat.id]] || '') + '</span><h3>' + esc(cat.title) + '</h3>' +
+        (cat.intro ? '<p class="mono">' + esc(cat.intro) + '</p>' : '') + '</header><div class="ch__cols">' + groups + '</div></section>';
+    }).join('') || '<p class="menu__empty">Keine Gerichte mit diesem Filter.</p>';
+    $('[data-jump]').innerHTML = D.MENU.map(function (c) { return '<a href="#k-' + c.id + '">' + esc(c.tab) + '</a>'; }).join('');
+    typo(box);
+  }
+  function initCarte() {
+    renderCarte();
+    $('[data-filters]').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-filter]'); if (!b) return;
+      var k = b.getAttribute('data-filter');
+      menuState.filters[k] = !menuState.filters[k];
+      if (k === 'vegan' && menuState.filters.vegan) menuState.filters.veg = false;
+      if (k === 'veg' && menuState.filters.veg) menuState.filters.vegan = false;
+      $$('[data-filter]').forEach(function (c) { c.setAttribute('aria-pressed', String(!!menuState.filters[c.getAttribute('data-filter')])); });
+      renderCarte();
+    });
+    $('[data-jump]').addEventListener('click', function (e) {
+      var a = e.target.closest('a'); if (!a) return; e.preventDefault();
+      var el = document.querySelector(a.getAttribute('href')); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  }
+
+  /* ---------- Ladebild + Bild-Enthüllung wie Fabbrica ---------- */
+  function initLoader() {
+    var L = document.getElementById('loader'), root = document.documentElement, t0 = Date.now(), done = false;
+    function finish() {
+      if (done) return; done = true;
+      root.classList.add('is-loaded');
+      if (L) setTimeout(function () { L.hidden = true; }, 700);
+    }
+    if (!L || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) { finish(); return; }
+    function later() { setTimeout(finish, Math.max(0, 1600 - (Date.now() - t0))); }
+    if (document.readyState === 'complete') later(); else window.addEventListener('load', later);
+    setTimeout(finish, 4000);
+    L.addEventListener('click', finish);
+  }
+  function initImgReveal() {
+    var els = $$('.u-img');
+    if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('is-in'); }); return; }
+    var io = new IntersectionObserver(function (en) {
+      en.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -10% 0px' });
+    els.forEach(function (e) { if (!e.classList.contains('hero__photo')) io.observe(e); });
   }
   function renderFavs() {
     var box = $('[data-favs]'); if (!box) return;
@@ -498,7 +564,7 @@
   /* ---------- Start ---------- */
 
   renderStatus(); renderHours(); setInterval(renderStatus, 60000);
-  initMenu(); renderFavs(); renderLunch(); renderOrigins(); renderBar(); initBook(); initNav(); initHeader(); initCredo(); initReveal(); initStick();
+  initLoader(); initImgReveal(); initCarte(); renderFavs(); renderLunch(); renderOrigins(); renderBar(); initBook(); initNav(); initHeader(); initCredo(); initReveal(); initStick();
   var ml = $('#mapLoad'); if (ml) ml.addEventListener('click', loadMap);
   typo(document.body);
 })();

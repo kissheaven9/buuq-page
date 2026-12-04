@@ -18,7 +18,8 @@
   <meta name="theme-color" content="#1b1410">
   <link rel="preload" href="assets/fonts/CormorantGaramond-300-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/Jost-400-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/styles.css?v=7">
+  <link rel="stylesheet" href="assets/css/styles.css?v=8">
+  <script>document.documentElement.classList.add("js")</script>
   <script src="assets/js/guard.js?v=1"></script>
 
   <script type="application/ld+json">
@@ -43,6 +44,17 @@
   </script>
 </head>
 <body>
+
+<div class="loader" id="loader" aria-hidden="true">
+  <svg class="loader__arch" viewBox="0 0 240 200" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
+<path class="ln l1" d="M20 196V96C20 40 70 8 120 8s100 32 100 88v100"/>
+<path class="ln l2" d="M52 196V102C52 62 84 38 120 38s68 24 68 64v94"/>
+<path class="ln l3" d="M20 196h200"/>
+<path class="ln l4" d="M120 38v-30"/>
+</g></svg>
+  <img class="loader__logo" src="assets/img/logo.png" width="480" height="298" alt="">
+  <p class="loader__line">Im Prinz-Karl-Palais · Augsburg</p>
+</div>
 
 <a class="skip" href="#karte">Zur Speisekarte springen</a>
 
@@ -139,21 +151,17 @@
       <div><p class="eyebrow">Food</p><h2 id="karte-title">Speise<em>karte</em></h2></div>
       <p>Sechs Kapitel, Preise in Euro inkl. Mehrwertsteuer und Bedienung. Stand Dezember 2026.</p>
     </div>
-    <div class="menu__layout">
-      <aside class="menu__side">
-        <div class="tabs" role="tablist" aria-label="Speisekarte nach Kapiteln" data-tabs></div>
-        <div class="chips" data-filters>
-          <button class="chip" type="button" data-filter="veg" aria-pressed="false">vegetarisch</button>
-          <button class="chip" type="button" data-filter="vegan" aria-pressed="false">vegan</button>
-        </div>
-      </aside>
-      <div class="menu__main">
-        <div class="menu__panel" data-panel role="tabpanel"></div>
-        <div class="menu__end">
-          <p>Zutaten und Allergene erklärt Ihnen das Team am Tisch.</p>
-          <a class="btn btn--gold" href="#reservieren">Tisch reservieren</a>
-        </div>
-      </div>
+    <div class="carte-idx" role="tablist" aria-label="Kapitel der Speisekarte" data-tabs></div>
+    <div class="carte-filters" data-filters>
+      <button class="chip" type="button" data-filter="veg" aria-pressed="false">vegetarisch</button>
+      <button class="chip" type="button" data-filter="vegan" aria-pressed="false">vegan</button>
+    </div>
+    <div class="carte-page">
+      <div class="menu__panel" data-panel role="tabpanel"></div>
+    </div>
+    <div class="menu__end">
+      <p>Zutaten und Allergene erklärt Ihnen das Team am Tisch.</p>
+      <a class="btn btn--gold" href="#reservieren">Tisch reservieren</a>
     </div>
   </section>
 
@@ -477,6 +485,6 @@
 </div>
 
 <script src="assets/js/data.js?v=1"></script>
-<script src="assets/js/app.js?v=3"></script>
+<script src="assets/js/app.js?v=4"></script>
 </body>
 </html>

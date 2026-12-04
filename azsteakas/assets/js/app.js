@@ -404,8 +404,18 @@
     document.body.appendChild(js);
   }
 
+  /* ---------- Ladebild: Grillstreifen brennen sich ein ---------- */
+  function initLoader() {
+    var L = document.getElementById('loader'), root = document.documentElement, t0 = Date.now(), done = false;
+    function finish() { if (done) return; done = true; root.classList.add('is-loaded'); if (L) setTimeout(function () { L.hidden = true; }, 700); }
+    if (!L || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) { finish(); return; }
+    function later() { setTimeout(finish, Math.max(0, 1500 - (Date.now() - t0))); }
+    if (document.readyState === 'complete') later(); else window.addEventListener('load', later);
+    setTimeout(finish, 4000); L.addEventListener('click', finish);
+  }
+
   /* ---------- Start ---------- */
-  renderStatus(); renderHours(); setInterval(renderStatus, 60000);
+  initLoader(); renderStatus(); renderHours(); setInterval(renderStatus, 60000);
   initMenu(); renderFavs(); renderLunch(); initBook(); initNav();
   var ml = $('#mapLoad'); if (ml) ml.addEventListener('click', loadMap);
   typo(document.body);

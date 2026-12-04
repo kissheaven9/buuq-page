@@ -16,7 +16,8 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <meta name="theme-color" content="#ffffff">
   <link rel="preload" href="assets/fonts/Newsreader-400_500-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/styles.css?v=3">
+  <script>document.documentElement.classList.add("js")</script>
+  <link rel="stylesheet" href="assets/css/styles.css?v=4">
   <script src="assets/js/guard.js?v=1"></script>
   <script type="application/ld+json">
   {
@@ -42,6 +43,12 @@
   </script>
 </head>
 <body>
+
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="loader__swing"><svg viewBox="0 0 120 170" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 14h92"/><path d="M60 14v12"/><circle cx="60" cy="31" r="5"/><path d="M60 36v122"/><path d="M60 158l-3 6M60 158l3 6"/><rect x="47" y="46" width="26" height="18" rx="5"/><circle cx="60" cy="74" r="8"/><path d="M44 88c6-5 26-5 32 0c-6 5-26 5-32 0z"/><rect x="46" y="98" width="28" height="20" rx="6"/><path d="M48 128c4-6 20-6 24 0c-4 6-20 6-24 0z"/><circle cx="60" cy="143" r="7"/></g></svg></div>
+  <div class="loader__flame"><svg viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M50 88C30 78 28 58 41 45c2 11 8 14 11 7c4-12-2-22 6-34c12 18 19 34 13 50c-4 12-10 18-21 20z"/><path d="M50 82c-8-4-9-14-3-20c1 5 5 7 7 3c2-5 0-9 3-14c6 9 8 17 5 23c-2 5-6 8-12 8z"/></g></svg></div>
+  <p class="loader__name">Spiesswerk</p>
+</div>
 
 <a class="skip" href="#karte">Zur Speisekarte springen</a>
 
@@ -90,7 +97,7 @@
       </svg>
       <h1 id="hero-title"><span>Spiesswerk</span><em>Bar &amp; Grill · Ludwigstraße 21</em></h1>
     </div>
-    <figure class="hero__photo">
+    <figure class="hero__photo u-img">
       <picture><source type="image/webp" srcset="assets/img/hero.webp"><img src="assets/img/hero.jpg" width="720" height="800" alt="Hängender Spieß mit Garnele, Kirschtomaten und Peperoni am Grillgestell" fetchpriority="high"></picture>
     </figure>
   </section>
@@ -113,7 +120,7 @@
 
   <!-- 3 · Öffnungszeiten & Kontakt (Foto + Schreibmaschinentabelle) -->
   <section class="hours-box grid-box" id="zeiten" aria-labelledby="zeiten-title">
-    <figure class="hours-box__pic"><picture><source type="image/webp" srcset="assets/img/fassade.webp"><img src="assets/img/fassade.jpg" width="600" height="400" alt="Eingang des SPIESSWERK mit Leuchtschrift an der Ludwigstraße" loading="lazy"></picture></figure>
+    <figure class="hours-box__pic u-img"><picture><source type="image/webp" srcset="assets/img/fassade.webp"><img src="assets/img/fassade.jpg" width="600" height="400" alt="Eingang des SPIESSWERK mit Leuchtschrift an der Ludwigstraße" loading="lazy"></picture></figure>
     <div class="hours-box__text">
       <h2 id="zeiten-title">Öffnungszeiten &amp; Kontakt</h2>
       <dl class="mono times" data-hours></dl>
@@ -153,34 +160,31 @@
 
   <!-- 5 · Hängende Spiesse (Collage, Bestseller) -->
   <section class="skewers" id="spiesse" aria-labelledby="spiesse-title">
-    <figure class="sk-a"><picture><source type="image/webp" srcset="assets/img/spiess.webp"><img src="assets/img/spiess.jpg" width="600" height="400" alt="Spieß mit Fleisch und Gemüse auf einer schwarzen Grillschale" loading="lazy"></picture></figure>
+    <figure class="sk-a u-img"><picture><source type="image/webp" srcset="assets/img/spiess.webp"><img src="assets/img/spiess.jpg" width="600" height="400" alt="Spieß mit Fleisch und Gemüse auf einer schwarzen Grillschale" loading="lazy"></picture></figure>
     <div class="sk-text">
       <h2 id="spiesse-title">Am hängenden<br><em>Spieß</em></h2>
       <p class="mono">Über Lavastein gegrillt, in der Garstufe Ihrer Wahl, mit Kräuterbutter und Knoblauchbrot. Täglich ab 17:00 Uhr, samstags, sonn- und feiertags ganztags.</p>
       <ol class="sk-list" data-favs></ol>
       <button class="btn btn--line" type="button" data-goto-tab="spiesse">Alle Spieße &amp; Beilagen</button>
     </div>
-    <figure class="sk-b"><picture><source type="image/webp" srcset="assets/img/muster.webp"><img src="assets/img/muster.jpg" width="600" height="400" alt="Goldenes Lochblech hinter dem Grillgestell" loading="lazy"></picture></figure>
+    <figure class="sk-b u-img"><picture><source type="image/webp" srcset="assets/img/muster.webp"><img src="assets/img/muster.jpg" width="600" height="400" alt="Goldenes Lochblech hinter dem Grillgestell" loading="lazy"></picture></figure>
+    <div class="doodles" aria-hidden="true"><span class="dd dd--burger"><svg viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17 47c2-20 64-20 66 0z"/><path d="M36 34l3-1M50 30h3M62 34l3 1M44 40l2-1M58 40l2 1"/><path d="M14 54c5-5 9 5 14 0s9 5 14 0s9 5 14 0s9 5 14 0s9 5 14 0"/><rect x="16" y="58" width="68" height="11" rx="5.5"/><path d="M20 69l8 7l8-7"/><path d="M18 74h64c0 9-5 13-12 13H30c-7 0-12-4-12-13z"/></g></svg></span><span class="dd dd--chili"><svg viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 74c10-30 38-44 56-40c-4 20-26 44-56 40z"/><path d="M78 34c3-9 0-15-6-19"/><path d="M70 30c4 2 8 2 12 0"/><path d="M38 64c8-10 18-16 28-19"/></g></svg></span><span class="dd dd--fries"><svg viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M28 48h44l-7 38H35z"/><path d="M34 48l-4-30M42 48l-1-34M50 48V16M58 48l1-32M66 48l4-28"/><path d="M33 60c10 6 24 6 34 0"/></g></svg></span></div>
     <p class="hand sk-note">„Das Garnelenpfännchen ist ein absolutes Muss.“<br><span>– Gast, April 2025</span></p>
   </section>
 
   <!-- 6 · Speisekarte -->
   <section class="menu grid-box" id="karte" aria-labelledby="karte-title">
-    <div class="menu__head"><h2 id="karte-title">Speisekarte</h2><p class="mono">Fünf Kapitel, alle Preise in Euro inkl. MwSt. und Bedienung. Stand Dezember 2026.</p></div>
-    <div class="menu__layout">
-      <aside class="menu__side">
-        <div class="tabs" role="tablist" aria-label="Speisekarte nach Kapiteln" data-tabs></div>
-        <div class="chips" data-filters>
-          <button class="chip" type="button" data-filter="veg" aria-pressed="false">vegetarisch</button>
-          <button class="chip" type="button" data-filter="vegan" aria-pressed="false">vegan</button>
-          <button class="chip" type="button" data-filter="scharf" aria-pressed="false">scharf</button>
-        </div>
-      </aside>
-      <div class="menu__main">
-        <div class="menu__panel" data-panel role="tabpanel"></div>
-        <div class="menu__end"><p class="mono">Allergene und Zutaten erklärt Ihnen das Team am Tisch.</p><a class="btn btn--red" href="#reservieren">Reservieren</a></div>
+    <div class="menu__head"><h2 id="karte-title">Speisekarte</h2><p class="mono">Fünf Kapitel auf einen Blick · alle Preise in Euro inkl. MwSt. und Bedienung · Stand Dezember 2026</p></div>
+    <div class="carte__bar">
+      <nav class="carte__jump mono" aria-label="Kapitel der Speisekarte" data-jump></nav>
+      <div class="chips" data-filters>
+        <button class="chip" type="button" data-filter="veg" aria-pressed="false">vegetarisch</button>
+        <button class="chip" type="button" data-filter="vegan" aria-pressed="false">vegan</button>
+        <button class="chip" type="button" data-filter="scharf" aria-pressed="false">scharf</button>
       </div>
     </div>
+    <div class="carte" data-carte></div>
+    <div class="menu__end"><p class="mono">Allergene und Zutaten erklärt Ihnen das Team am Tisch.</p><a class="btn btn--red" href="#reservieren">Reservieren</a></div>
   </section>
 
   <!-- 7 · Mittagskarte -->
@@ -229,12 +233,13 @@
   <!-- 9 · Bar -->
   <section class="bar" id="bar" aria-labelledby="bar-title">
     <div class="bar__pics">
-      <figure class="b-a"><picture><source type="image/webp" srcset="assets/img/bar-regal.webp"><img src="assets/img/bar-regal.jpg" width="600" height="400" alt="Beleuchtetes Barregal mit Flaschen" loading="lazy"></picture></figure>
-      <figure class="b-b"><picture><source type="image/webp" srcset="assets/img/flaschen.webp"><img src="assets/img/flaschen.jpg" width="600" height="400" alt="Karaffen mit Ausgießern" loading="lazy"></picture></figure>
+      <figure class="b-a u-img"><picture><source type="image/webp" srcset="assets/img/bar-regal.webp"><img src="assets/img/bar-regal.jpg" width="600" height="400" alt="Beleuchtetes Barregal mit Flaschen" loading="lazy"></picture></figure>
+      <figure class="b-b u-img"><picture><source type="image/webp" srcset="assets/img/flaschen.webp"><img src="assets/img/flaschen.jpg" width="600" height="400" alt="Karaffen mit Ausgießern" loading="lazy"></picture></figure>
     </div>
     <div class="bar__text stick">
       <h2 id="bar-title">Drinks an <em>der Bar</em></h2>
       <p class="mono">After-Work, ein Cocktail nach dem Dinner oder einfach, weil es Spaß macht: Unsere Barkeeper mixen mit Leidenschaft, was Ihnen schmeckt. Dazu über ein Dutzend Whiskeys – von Laphroaig bis Lagavulin 16 – und zwölf Gins mit ihrem Botanical.</p>
+      <span class="dd dd--cocktail" aria-hidden="true"><svg viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 24h56L50 54z"/><path d="M30 32h40"/><path d="M50 54v28"/><path d="M36 84h28"/><path d="M62 12L46 38"/><circle cx="48" cy="34" r="4"/></g></svg></span>
       <p class="hand bar__hh">Happy Hour 17–18 Uhr: jeder Cocktail 1,– € günstiger</p>
       <ul class="drinks" data-bar></ul>
     </div>
@@ -253,16 +258,16 @@
       </ul>
     </div>
     <div class="house__pics">
-      <figure class="h-a"><picture><source type="image/webp" srcset="assets/img/goldwand.webp"><img src="assets/img/goldwand.jpg" width="600" height="400" alt="Gastraum mit Blattgold- und Spiegelwand" loading="lazy"></picture><figcaption class="mono">Blattgold &amp; Spiegelmosaik</figcaption></figure>
-      <figure class="h-b"><picture><source type="image/webp" srcset="assets/img/leuchte-nah.webp"><img src="assets/img/leuchte-nah.jpg" width="600" height="400" alt="Muschelleuchte" loading="lazy"></picture><figcaption class="mono">Muschelleuchten</figcaption></figure>
-      <figure class="h-c"><picture><source type="image/webp" srcset="assets/img/nische.webp"><img src="assets/img/nische.jpg" width="600" height="400" alt="Nische mit senfgelben Bänken" loading="lazy"></picture><figcaption class="mono">Senfgelber Samt</figcaption></figure>
-      <figure class="h-d"><picture><source type="image/webp" srcset="assets/img/raum-tief.webp"><img src="assets/img/raum-tief.jpg" width="600" height="400" alt="Hinterer Raum unter weißen Gewölben" loading="lazy"></picture><figcaption class="mono">Der hintere Raum</figcaption></figure>
+      <figure class="h-a u-img"><picture><source type="image/webp" srcset="assets/img/goldwand.webp"><img src="assets/img/goldwand.jpg" width="600" height="400" alt="Gastraum mit Blattgold- und Spiegelwand" loading="lazy"></picture><figcaption class="mono">Blattgold &amp; Spiegelmosaik</figcaption></figure>
+      <figure class="h-b u-img"><picture><source type="image/webp" srcset="assets/img/leuchte-nah.webp"><img src="assets/img/leuchte-nah.jpg" width="600" height="400" alt="Muschelleuchte" loading="lazy"></picture><figcaption class="mono">Muschelleuchten</figcaption></figure>
+      <figure class="h-c u-img"><picture><source type="image/webp" srcset="assets/img/nische.webp"><img src="assets/img/nische.jpg" width="600" height="400" alt="Nische mit senfgelben Bänken" loading="lazy"></picture><figcaption class="mono">Senfgelber Samt</figcaption></figure>
+      <figure class="h-d u-img"><picture><source type="image/webp" srcset="assets/img/raum-tief.webp"><img src="assets/img/raum-tief.jpg" width="600" height="400" alt="Hinterer Raum unter weißen Gewölben" loading="lazy"></picture><figcaption class="mono">Der hintere Raum</figcaption></figure>
     </div>
   </section>
 
   <!-- 11 · Karriere -->
   <section class="jobs grid-box" id="karriere" aria-labelledby="jobs-title">
-    <figure class="jobs__pic"><picture><source type="image/webp" srcset="assets/img/bar-lang.webp"><img src="assets/img/bar-lang.jpg" width="600" height="400" alt="Lange Bar mit Zapfanlage und Limetten" loading="lazy"></picture></figure>
+    <figure class="jobs__pic u-img"><picture><source type="image/webp" srcset="assets/img/bar-lang.webp"><img src="assets/img/bar-lang.jpg" width="600" height="400" alt="Lange Bar mit Zapfanlage und Limetten" loading="lazy"></picture></figure>
     <div class="jobs__text stick">
       <h2 id="jobs-title">Karriere</h2>
       <p class="mono">Mit vier Restaurants gehören wir zu den größeren Anbietern der gehobenen Gastronomie in Augsburg. Das Team arbeitet seit Jahren zusammen – das gibt Sicherheit in einem wertebasierten Umfeld. Wir suchen Menschen, die ihr Handwerk mit Leidenschaft machen.</p>
@@ -365,7 +370,7 @@
   </div>
 </div>
 
-<script src="assets/js/data.js?v=1"></script>
-<script src="assets/js/app.js?v=1"></script>
+<script src="assets/js/data.js?v=2"></script>
+<script src="assets/js/app.js?v=2"></script>
 </body>
 </html>
