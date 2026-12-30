@@ -29,7 +29,8 @@
   var header = document.querySelector('.site-header');
   var target = document.querySelector('[data-cine-target]');
   var root = document.documentElement;
-  if (!plate || !target) return;
+  // Ohne Uebergabe an die Karte gibt es kein Ziel - der erste Bildschirm laeuft trotzdem.
+  if (!plate) return;
 
   if (/[?&]herotext=html/.test(location.search) && copy) {
     copy.classList.remove('screen-reader-text');
@@ -222,6 +223,9 @@
     if (visible === state) return;
     visible = state;
     frame.style.visibility = state ? 'visible' : 'hidden';
+    // Die Schrift liegt fest am Bildschirm. Springt die Seite in einem Satz an den
+    // Film vorbei, bleibt sie sonst stehen und liegt ueber dem naechsten Abschnitt.
+    if (copy) copy.style.visibility = state ? '' : 'hidden';
     if (!state) {
       root.style.setProperty('--cine-gate', '1');
       root.style.setProperty('--cine-photo', '1');
@@ -276,14 +280,17 @@
     var rx = rect[0] * box.w, ry = rect[1] * box.h;
     var rw = (rect[2] - rect[0]) * box.w, rh = (rect[3] - rect[1]) * box.h;
     // Ziel ist die Karte; vor dem Uebergang ist das Ziel der sichtbare Ausschnitt selbst.
-    var card = e > 0 ? target.getBoundingClientRect() : null;
-    var cardLeft = card ? card.left : view.x, cardTop = card ? card.top : view.y;
+    var card = (e > 0 && target) ? target.getBoundingClientRect() : null;
+    // Das Fenster faehrt mit der Platte hinaus - sonst bleibt oben ein leeres Feld
+    // stehen und der Film rutscht aus einem Rahmen heraus, der an Ort und Stelle klebt.
+    var viewY = view.y - over;
+    var cardLeft = card ? card.left : view.x, cardTop = card ? card.top : viewY;
     var cardW = card ? card.width : view.w, cardH = card ? card.height : view.h;
     var scale = lerp(1, Math.max(cardW / rw, cardH / rh), e);
     // Startpunkt ist der sichtbare Ausschnitt, Ziel die Mitte des Kartenbildes.
     var focusX = lerp(view.x - box.x + view.w / 2, rx + rw / 2, e);
-    var focusY = lerp(view.y - box.y + view.h / 2, ry + rh / 2, e);
-    var vx = lerp(view.x, cardLeft, e), vy = lerp(view.y, cardTop, e);
+    var focusY = lerp(viewY - box.y + view.h / 2, ry + rh / 2, e);
+    var vx = lerp(view.x, cardLeft, e), vy = lerp(viewY, cardTop, e);
     var vw = lerp(view.w, cardW, e), vh = lerp(view.h, cardH, e);
     var tx = (vx + vw / 2) - (box.x + focusX * scale);
     var ty = (vy + vh / 2) - (box.y + focusY * scale) - over;

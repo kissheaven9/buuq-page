@@ -74,6 +74,19 @@
     });
   }
 
+  // Zweiter Film: laeuft stumm in der Schleife, aber nur solange er im Bild steht.
+  // So laedt niemand 1,7 MB, der den Abschnitt nie zu sehen bekommt.
+  (() => {
+    const film = document.querySelector('[data-detail-video]');
+    if (!film) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const play = () => { const p = film.play(); if (p && p.catch) p.catch(() => {}); };
+    if (!('IntersectionObserver' in window)) { play(); return; }
+    new IntersectionObserver((entries) => {
+      entries.forEach((entry) => { if (entry.isIntersecting) play(); else film.pause(); });
+    }, {rootMargin: '150px 0px', threshold: 0.2}).observe(film);
+  })();
+
   // Markenleiste auf der Startseite: filtert das Raster an Ort und Stelle.
   // Kein Seitenwechsel - der erste Bildschirm soll stehen bleiben.
   (() => {

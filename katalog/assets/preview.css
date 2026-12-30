@@ -19,6 +19,21 @@ html{scroll-padding-top:86px}
 .collection-gates--single .collection-gate{min-height:380px}
 @media(max-width:680px){.collection-gates--single .collection-gate{min-height:268px}}
 [hidden]{display:none!important}
+/* Gleiche Karte, gleiche Zeilen: Preis und Link stehen in jeder Karte unten.
+   Sonst springt der Preis je nach Laenge des Modellnamens eine Zeile hoch. */
+.listing-grid>.listing-card{display:flex;flex-direction:column}
+.listing-grid>.listing-card .listing-card__body{display:flex;flex-direction:column;flex:1 1 auto}
+.listing-grid>.listing-card .listing-card__bottom{margin-top:auto}
+.listing-card__facts:empty{display:none}
+/* Die Startseite traegt jetzt den ganzen Bestand. Die Vorlage war auf drei
+   Anreisser gebaut und versteckte auf dem Telefon alles ab der dritten Karte -
+   nach einem Klick auf eine Marke blieb das Raster leer. Kein !important:
+   [hidden] muss weiter gewinnen. */
+@media(max-width:680px){
+.listing-grid--home.listing-grid--vehicle{grid-template-columns:repeat(2,minmax(0,1fr))}
+.listing-grid--home.listing-grid--vehicle>.listing-card:nth-child(n+3):not([hidden]){display:block}
+.listing-grid--home.listing-grid--vehicle>.listing-card:last-child:nth-child(odd):not(:first-child):not([hidden]){display:block}
+}
 /* Wrapper des Sprachwechsels bleibt unsichtbar fuer das Theme-CSS. */
 span.lc-i18n{all:unset!important;display:inline!important}
 h1,h2,h3{overflow-wrap:anywhere;hyphens:auto}

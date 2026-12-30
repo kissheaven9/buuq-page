@@ -1,0 +1,40 @@
+/* Zweiter Film: ein ruhiges Band aus Nahaufnahmen, hochkant. Links laeuft der Film,
+   rechts steht der Text. Weil die Textspalte kuerzer ist als der Film, faehrt sie am
+   Bildschirmrand mit - am Telefon stehen beide untereinander. */
+.detail { background: var(--paper); padding: 96px 0 104px; }
+.detail__grid {
+  display: grid; grid-template-columns: minmax(0, 46fr) minmax(0, 54fr);
+  gap: 64px; align-items: start;
+}
+.detail__film { position: relative; background: #15181b; overflow: hidden; }
+.detail__film video, .detail__film img {
+  display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; object-fit: cover;
+}
+.detail__copy { position: sticky; top: calc(var(--cine-hdr, 72px) + 46px); }
+.detail__head { display: grid; grid-template-columns: 45px 1fr; align-items: start; gap: 26px; }
+.detail__bar { height: 2px; background: var(--line); margin-top: 7px; }
+.detail .eyebrow { margin: 0; color: var(--muted); font-size: 10px; letter-spacing: .26em; }
+.detail h2 {
+  font-family: var(--serif); font-weight: 400; letter-spacing: -.03em;
+  font-size: clamp(30px, 3.5vw, 50px); line-height: 1.08; margin: 26px 0 0;
+}
+.detail__rule { display: block; width: 25px; height: 2px; background: var(--ink); margin: 26px 0 24px; }
+.detail__lead { margin: 0; max-width: 46ch; color: var(--muted); font-size: 15px; line-height: 1.75; }
+.detail__facts { margin: 38px 0 0; display: grid; gap: 0; }
+.detail__fact { display: grid; grid-template-columns: 170px 1fr; gap: 26px; padding: 20px 0; border-top: 1px solid var(--line); }
+.detail__fact:last-child { border-bottom: 1px solid var(--line); }
+.detail__fact dt { font-family: var(--serif); font-size: 19px; letter-spacing: -.02em; }
+.detail__fact dd { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.7; }
+
+@media (max-width: 980px) {
+  .detail { padding: 64px 0 68px; }
+  /* Untereinander: dann gibt es keine kuerzere Spalte mehr, die mitfahren koennte. */
+  .detail__grid { grid-template-columns: 1fr; gap: 34px; }
+  .detail__copy { position: static; }
+  .detail__film video, .detail__film img { aspect-ratio: 4 / 5; }
+  .detail__head { grid-template-columns: 30px 1fr; gap: 16px; }
+  .detail__bar { width: 30px; }
+  .detail h2 { margin-top: 18px; }
+  .detail__rule { margin: 20px 0 18px; }
+  .detail__fact { grid-template-columns: 1fr; gap: 6px; padding: 16px 0; }
+}

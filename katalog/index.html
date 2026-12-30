@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>VEKTOR — VEKTOR</title>
-<link rel="stylesheet" href="assets/catalog.css"><link rel="stylesheet" href="assets/contact-actions.css"><link rel="stylesheet" href="assets/collection-art.css"><link rel="stylesheet" href="assets/company-pages.css"><link rel="stylesheet" href="assets/cine.css"><link rel="stylesheet" href="assets/brands.css"><link rel="stylesheet" href="assets/intro.css"><link rel="stylesheet" href="assets/preview.css">
+<link rel="stylesheet" href="assets/catalog.css?v=3"><link rel="stylesheet" href="assets/contact-actions.css?v=3"><link rel="stylesheet" href="assets/collection-art.css?v=3"><link rel="stylesheet" href="assets/company-pages.css?v=3"><link rel="stylesheet" href="assets/cine.css?v=3"><link rel="stylesheet" href="assets/brands.css?v=3"><link rel="stylesheet" href="assets/intro.css?v=3"><link rel="stylesheet" href="assets/detail.css?v=3"><link rel="stylesheet" href="assets/preview.css?v=3">
 <script>try{if(!sessionStorage.getItem('vektor-intro')&&!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){document.documentElement.className+=' intro-on';sessionStorage.setItem('vektor-intro','1');}}catch(e){}</script>
 </head>
 <body class="">
@@ -43,12 +43,8 @@
     </div>
     <div class="cine__cue" data-cine-cue><div class="container"><a href="#collections" class="cine__ring"><span class="cine__ring-word" data-i18n="t.scroll_label">ВНИЗ</span><span class="cine__ring-dial" aria-hidden="true"><svg viewBox="0 0 100 100"><circle class="cine__ring-base" cx="50" cy="50" r="46"></circle><circle class="cine__ring-live" cx="50" cy="50" r="46"></circle></svg><span class="cine__ring-arrow">↓</span></span></a></div></div>
 </section>
-    <section class="collection-gates collection-gates--single container" id="collections" aria-label="ТЕКУЩАЯ ПОДБОРКА" data-i18n-attr="aria-label=t.selection#a"><a class="collection-gate collection-gate--vehicle" href="cars.html" data-cine-target>
-    <div class="gate-art gate-art--vehicle" aria-hidden="true"><span class="gate-photo"><picture><source media="(max-aspect-ratio: 85/100)" srcset="assets/media/gate-car-mobile.jpg" width="900" height="800"><img src="assets/media/gate-car-desktop.jpg" width="1400" height="685" alt="" decoding="async" loading="lazy" fetchpriority="low"></picture></span><span class="gate-orbit"></span><span class="gate-grid"></span></div>
-    <div class="gate-top"><span class="eyebrow" data-i18n="t.cars">Автомобили</span><span class="gate-plus" aria-hidden="true">↗︎</span></div>
-    <div class="gate-copy"><h2 data-i18n="t.cars">Автомобили</h2><p data-i18n="t.car_intro">Присутствие иного рода.</p><span class="gate-link"><span class="lc-i18n" data-i18n="t.discover_cars">Смотреть автомобили</span><span aria-hidden="true">→</span></span></div>
-</a></section>
-    <section class="brand-rail" data-brand-rail-home>
+    
+    <section class="brand-rail" data-brand-rail-home id="collections">
     <div class="container">
         <div class="brand-rail__head"><span class="brand-rail__bar" aria-hidden="true"></span><p class="eyebrow" data-i18n="ms.brands_eyebrow">С КАКИМИ МАРКАМИ РАБОТАЕМ</p></div>
         <nav class="brand-rail__list" aria-label="С КАКИМИ МАРКАМИ РАБОТАЕМ" data-i18n-attr="aria-label=ms.brands_eyebrow#a"><a href="cars.html" data-brand-pick="" aria-current="true"><span class="lc-i18n" data-i18n="fx.all_brands.vehicle">Все марки</span><span class="brand-rail__count">62</span></a><a href="cars.html?brand=Ferrari" data-brand-pick="Ferrari">Ferrari<span class="brand-rail__count">32</span></a><a href="cars.html?brand=Rolls-Royce" data-brand-pick="Rolls-Royce">Rolls-Royce<span class="brand-rail__count">8</span></a><a href="cars.html?brand=Lamborghini" data-brand-pick="Lamborghini">Lamborghini<span class="brand-rail__count">6</span></a><a href="cars.html?brand=Porsche" data-brand-pick="Porsche">Porsche<span class="brand-rail__count">6</span></a><a href="cars.html?brand=Ford" data-brand-pick="Ford">Ford<span class="brand-rail__count">3</span></a><a href="cars.html?brand=Mercedes-Benz" data-brand-pick="Mercedes-Benz">Mercedes-Benz<span class="brand-rail__count">2</span></a><a href="cars.html?brand=Aston%20Martin" data-brand-pick="Aston Martin">Aston Martin<span class="brand-rail__count">1</span></a><a href="cars.html?brand=Bugatti" data-brand-pick="Bugatti">Bugatti<span class="brand-rail__count">1</span></a><a href="cars.html?brand=Land%20Rover" data-brand-pick="Land Rover">Land Rover<span class="brand-rail__count">1</span></a><a href="cars.html?brand=Maybach" data-brand-pick="Maybach">Maybach<span class="brand-rail__count">1</span></a><a href="cars.html?brand=McLaren" data-brand-pick="McLaren">McLaren<span class="brand-rail__count">1</span></a></nav>
@@ -617,6 +613,23 @@
 </article></div>
     <p class="empty-state empty-state--inline" data-brand-empty hidden data-i18n="t.no_results">На этот раз совпадений нет.</p>
 </section>
+    <section class="detail" aria-labelledby="detail-title">
+    <div class="container detail__grid">
+        <div class="detail__film">
+            <video class="detail__video" data-detail-video poster="assets/media/detail-poster.jpg" width="720" height="1280"
+                   muted loop playsinline preload="metadata" tabindex="-1" aria-hidden="true">
+                <source src="assets/media/detail.mp4" type="video/mp4">
+            </video>
+        </div>
+        <div class="detail__copy">
+            <div class="detail__head"><span class="detail__bar" aria-hidden="true"></span><p class="eyebrow" data-i18n="ms.detail_eyebrow">В ДЕТАЛЯХ</p></div>
+            <h2 id="detail-title" data-i18n="ms.detail_heading">То, что теряется на фотографиях.</h2>
+            <span class="detail__rule" aria-hidden="true"></span>
+            <p class="detail__lead" data-i18n="ms.detail_lead">Лак, шов, кромка, звук. Перед каждой передачей мы смотрим на автомобиль так же, как потом посмотрите вы, — вблизи.</p>
+            <dl class="detail__facts"><div class="detail__fact"><dt data-i18n="ms.detail_a">Состояние</dt><dd data-i18n="ms.detail_a_text">Каждый автомобиль проверяют и документируют до того, как он попадёт в наличие.</dd></div><div class="detail__fact"><dt data-i18n="ms.detail_b">Съёмка</dt><dd data-i18n="ms.detail_b_text">Студия, один и тот же свет, одни и те же ракурсы. Сравнение без сюрпризов.</dd></div><div class="detail__fact"><dt data-i18n="ms.detail_c">Передача</dt><dd data-i18n="ms.detail_c_text">Лично у нас или, по желанию, по вашему адресу в Европе.</dd></div></dl>
+        </div>
+    </div>
+</section>
     <section class="conversation-band"><div class="container conversation-inner">
 <div><p class="eyebrow" data-i18n="t.contact">Контакты</p><h2 data-i18n="t.conversation">Хорошее начало разговора.</h2></div>
 <div><p data-i18n="t.conversation_text">Что-то привлекло внимание? Отправьте запрос — расскажем о деталях, наличии и дальнейших шагах.</p><div class="button-row"><a class="button" href="request.html"><span class="lc-i18n" data-i18n="t.request">Отправить запрос</span><span aria-hidden="true">↗︎</span></a><a class="button button--outline" href="#" data-whatsapp="Здравствуйте, у меня вопрос." aria-label="WhatsApp" data-i18n-attr="data-whatsapp=wa.general.all#a"><span class="lc-whatsapp-icon" aria-hidden="true"></span><span class="lc-whatsapp-label">WhatsApp</span><span class="lc-external-arrow" aria-hidden="true">↗︎</span></a></div></div>
@@ -631,11 +644,11 @@
     <div class="container lc-company-footer"><p><a href="contact.html#company-details" data-i18n="c.company">Данные компании</a></p><a class="lc-footer-whatsapp" href="#" data-whatsapp="Здравствуйте, у меня вопрос." aria-label="WhatsApp" data-i18n-attr="data-whatsapp=wa.general.all#a"><span class="lc-whatsapp-icon" aria-hidden="true"></span><span class="lc-whatsapp-label">WhatsApp</span><span class="lc-external-arrow" aria-hidden="true">↗︎</span></a></div>
     <div class="container footer-bottom"><span>© 2026 VEKTOR</span><div><a href="privacy.html" data-i18n="t.privacy">Защита данных</a><a href="cookies.html" data-i18n="t.cookies">Cookies</a><a href="legal.html" data-i18n="t.legal">Правовая информация</a><a href="info.html" data-i18n="ms.info_link">Об этой версии</a></div></div>
 </footer>
-<script src="assets/catalog.js"></script>
-<script src="assets/catalog-filters.js"></script>
-<script src="assets/i18n-dict.js"></script>
-<script src="assets/i18n.js"></script>
-<script src="assets/preview.js"></script>
-<script src="assets/cine.js"></script>
+<script src="assets/catalog.js?v=3"></script>
+<script src="assets/catalog-filters.js?v=3"></script>
+<script src="assets/i18n-dict.js?v=3"></script>
+<script src="assets/i18n.js?v=3"></script>
+<script src="assets/preview.js?v=3"></script>
+<script src="assets/cine.js?v=3"></script>
 </body>
 </html>
