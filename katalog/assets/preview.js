@@ -74,6 +74,38 @@
     });
   }
 
+  // Markenleiste auf der Startseite: filtert das Raster an Ort und Stelle.
+  // Kein Seitenwechsel - der erste Bildschirm soll stehen bleiben.
+  (() => {
+    const rail = document.querySelector('[data-brand-rail-home]');
+    const grid = document.querySelector('[data-brand-grid]');
+    if (!rail || !grid) return;
+    const cards = Array.from(grid.querySelectorAll('.listing-card'));
+    const counter = document.querySelector('[data-brand-count]');
+    const empty = document.querySelector('[data-brand-empty]');
+    const show = (brand) => {
+      let shown = 0;
+      cards.forEach((cardEl) => {
+        const ok = !brand || cardEl.dataset.brand === brand;
+        cardEl.hidden = !ok;
+        if (ok) shown += 1;
+      });
+      rail.querySelectorAll('[data-brand-pick]').forEach((link) => {
+        if (link.dataset.brandPick === brand) link.setAttribute('aria-current', 'true');
+        else link.removeAttribute('aria-current');
+      });
+      if (counter) counter.textContent = String(shown).padStart(2, '0');
+      if (empty) empty.hidden = shown !== 0;
+      grid.hidden = shown === 0;
+    };
+    rail.addEventListener('click', (event) => {
+      const link = event.target.closest('[data-brand-pick]');
+      if (!link) return;
+      event.preventDefault();
+      show(link.dataset.brandPick);
+    });
+  })();
+
   document.querySelectorAll('[data-preview-filters]').forEach((form) => {
     const grid = document.querySelector('[data-grid]');
     const empty = document.querySelector('[data-empty]');

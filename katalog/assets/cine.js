@@ -42,6 +42,9 @@
   var thrifty = connection.saveData === true || /(^|-)2g$/.test(connection.effectiveType || '');
   if (reduced.matches || thrifty || !('IntersectionObserver' in window)) return;
 
+  // Uebergabe an die Karte: 0 = das Video laeuft nur am Scroll und zieht dann
+  // mit der Seite weiter, ohne in die Kachel zu fahren.
+  var handover = section.getAttribute('data-handover') !== '0';
   var portraitQuery = window.matchMedia(section.getAttribute('data-portrait-query') || '(max-aspect-ratio: 85/100)');
   // fill: 0 = Bild ganz zu sehen (Raender bleiben), 1 = Bildschirm gefuellt (seitlich beschnitten)
   var sources = {
@@ -49,7 +52,7 @@
                fill: Number(section.getAttribute('data-fill-portrait')) || 0, ar: 9 / 16,
                panel: Number(section.getAttribute('data-panel-portrait')) || 0},
     landscape: {src: section.getAttribute('data-video-landscape'), rect: numbers(section.getAttribute('data-rect-landscape')),
-                fill: Number(section.getAttribute('data-fill-landscape')) || 0, ar: 2200 / 940,
+                fill: Number(section.getAttribute('data-fill-landscape')) || 0, ar: 1440 / 615,
                 panel: Number(section.getAttribute('data-panel-landscape')) || 0}
   };
 
@@ -157,7 +160,7 @@
     geometry.stage = Math.max(320, height - geometry.header);
     var portrait = portraitQuery.matches;
     geometry.scrub = Math.round(geometry.stage * (portrait ? TUNING.scrubPortrait : TUNING.scrubLandscape));
-    geometry.hand = Math.max(260, Math.round(geometry.stage - TUNING.landingGap));
+    geometry.hand = handover ? Math.max(260, Math.round(geometry.stage - TUNING.landingGap)) : 0;
     root.style.setProperty('--cine-hdr', geometry.header + 'px');
     root.style.setProperty('--cine-stage', geometry.stage + 'px');
     root.style.setProperty('--cine-scrub', geometry.scrub + 'px');
@@ -229,19 +232,24 @@
   function render() {
     if (dead) return false;
     var y = -section.getBoundingClientRect().top;
-    var reach = geometry.scrub + geometry.hand + geometry.header;
+    // Ohne Uebergabe bleibt das Bild so lange stehen, bis die Buehne oben raus ist.
+    var reach = geometry.scrub + geometry.hand + geometry.header + (handover ? 0 : geometry.stage);
     if (y < -geometry.stage || y > reach + 40) { show(false); return false; }
     show(true);
 
     var p = clamp(y / geometry.scrub, 0, 1);
-    var q = clamp((y - geometry.scrub) / geometry.hand, 0, 1);
+    var q = geometry.hand ? clamp((y - geometry.scrub) / geometry.hand, 0, 1) : 0;
+    // Ist der Film durch, faehrt er mit der Seite weiter nach oben.
+    var over = handover ? 0 : Math.max(0, y - geometry.scrub);
+    root.style.setProperty('--cine-lift', Math.round(over) + 'px');
     if (cue) {
       var cueOpacity = 1 - span(p, 0, TUNING.cueOut);
       cue.style.opacity = String(round(cueOpacity));
       cue.style.visibility = cueOpacity < 0.02 ? 'hidden' : 'visible';
     }
     if (copy) {
-      var fade = sources[mode].panel ? 1 - span(q, 0, 0.3) : 1 - span(p, 0, 0.3);
+      var fade = handover ? (sources[mode].panel ? 1 - span(q, 0, 0.3) : 1 - span(p, 0, 0.3))
+                          : 1;   // ohne Uebergabe faehrt die Schrift einfach mit hinaus
       root.style.setProperty('--cine-copy', String(round(fade)));
     }
 
@@ -254,9 +262,14 @@
       }
     }
 
-    var gate = span(q, TUNING.gateIn[0], TUNING.gateIn[1]);
-    root.style.setProperty('--cine-gate', String(round(gate * gate * (3 - 2 * gate))));
-    root.style.setProperty('--cine-photo', String(round(span(q, TUNING.photoIn[0], TUNING.photoIn[1]))));
+    if (handover) {
+      var gate = span(q, TUNING.gateIn[0], TUNING.gateIn[1]);
+      root.style.setProperty('--cine-gate', String(round(gate * gate * (3 - 2 * gate))));
+      root.style.setProperty('--cine-photo', String(round(span(q, TUNING.photoIn[0], TUNING.photoIn[1]))));
+    } else {
+      root.style.setProperty('--cine-gate', '1');
+      root.style.setProperty('--cine-photo', '1');
+    }
 
     var e = q <= 0 ? 0 : q * q * (3 - 2 * q);
     var rect = sources[mode].rect;
@@ -273,7 +286,7 @@
     var vx = lerp(view.x, cardLeft, e), vy = lerp(view.y, cardTop, e);
     var vw = lerp(view.w, cardW, e), vh = lerp(view.h, cardH, e);
     var tx = (vx + vw / 2) - (box.x + focusX * scale);
-    var ty = (vy + vh / 2) - (box.y + focusY * scale);
+    var ty = (vy + vh / 2) - (box.y + focusY * scale) - over;
     var left = (vx - box.x - tx) / scale, top = (vy - box.y - ty) / scale;
     var cw = vw / scale, ch = vh / scale;
     frame.style.transform = 'translate3d(' + tx.toFixed(2) + 'px,' + ty.toFixed(2) + 'px,0) scale(' + scale.toFixed(4) + ')';

@@ -12,6 +12,12 @@ html{scroll-padding-top:86px}
 .listing-page--vehicle .gallery-thumbs a{aspect-ratio:16/9;padding:0}
 .listing-page--vehicle .gallery-thumbs{grid-template-columns:repeat(5,minmax(0,1fr))}
 @media(max-width:680px){.listing-card--vehicle .listing-card__media{aspect-ratio:16/9}}
+/* Der Zaehler steht in der Ueberschrift, also braucht er links Luft. */
+.collection-section .section-heading h2 .count-label{margin-left:12px;display:inline-block;vertical-align:top;margin-top:4px}
+/* Steht nur eine Sparte, nimmt ihre Kachel die ganze Breite - sonst klaffte rechts eine Luecke. */
+.collection-gates--single{grid-template-columns:1fr}
+.collection-gates--single .collection-gate{min-height:380px}
+@media(max-width:680px){.collection-gates--single .collection-gate{min-height:268px}}
 [hidden]{display:none!important}
 /* Wrapper des Sprachwechsels bleibt unsichtbar fuer das Theme-CSS. */
 span.lc-i18n{all:unset!important;display:inline!important}

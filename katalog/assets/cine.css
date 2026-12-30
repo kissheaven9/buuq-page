@@ -70,6 +70,8 @@
    mit schmalem Rand darin, sonst stuende die Schrift ueber dem Rand. */
 .cine--on .cine__copy--shown {
   position: fixed; bottom: auto; right: auto;
+  /* Ist der Film durch, faehrt die Schrift mit der Seite nach oben hinaus. */
+  transform: translate3d(0, calc(-1 * var(--cine-lift, 0px)), 0);
   top: var(--cine-copy-top, var(--cine-hdr));
   height: var(--cine-copy-height, var(--cine-stage));
   left: var(--cine-copy-left, 0px);
@@ -88,7 +90,7 @@
 }
 .cine--video-ready .cine__still { visibility: hidden; }
 /* Der Hinweis muss ueber dem fliegenden Video liegen, aber unter dem Header. */
-.cine--on .cine__cue { position: fixed; bottom: 26px; z-index: 26; }
+.cine--on .cine__cue { position: fixed; bottom: 26px; z-index: 26; transform: translate3d(0, calc(-1 * var(--cine-lift, 0px)), 0); }
 .cine--on + .collection-gates { position: relative; z-index: 2; margin-top: calc(-1 * var(--cine-hand)); background: var(--paper); }
 
 /* Das fliegende Video haengt am Body, damit es ueber den Karten liegt (unter dem Header). */
