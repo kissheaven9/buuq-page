@@ -1,0 +1,31 @@
+/* Markenleiste: ein Griff statt eines Aufklappmenues. Dunkles Band, die Namen stehen
+   gedimmt nebeneinander und kommen beim Zeigen heraus. Auf der Katalogseite filtert
+   ein Klick sofort, ohne die Seite neu zu laden; ohne JavaScript bleibt es ein Link. */
+.brand-rail { background: #15181b; color: #fff; padding: 36px 0 40px; }
+.brand-rail__head { display: grid; grid-template-columns: 45px 1fr; align-items: start; gap: 26px; }
+.brand-rail__bar { height: 2px; background: #474747; margin-top: 7px; }
+.brand-rail .eyebrow { margin: 0; color: #fff; font-size: 10px; letter-spacing: .26em; }
+.brand-rail__list {
+  display: flex; flex-wrap: wrap; column-gap: 14px;
+  margin-top: 16px; margin-inline: -16px;
+}
+.brand-rail__list a {
+  display: inline-flex; align-items: baseline; gap: 9px;
+  padding: 15px 16px; font-family: var(--serif); letter-spacing: -.03em;
+  font-size: clamp(17px, 1.9vw, 25px); line-height: 1.1; color: #fff;
+  opacity: .3; transition: opacity .3s;
+}
+.brand-rail__list a:hover, .brand-rail__list a:focus-visible, .brand-rail__list a[aria-current] { opacity: 1; }
+.brand-rail__count { font-family: var(--sans); font-size: 10px; letter-spacing: .08em; opacity: .6; }
+
+@media (max-width: 860px) {
+  .brand-rail { padding: 28px 0 30px; }
+  .brand-rail__head { grid-template-columns: 30px 1fr; gap: 16px; }
+  .brand-rail__bar { width: 30px; }
+  .brand-rail__list { column-gap: 6px; margin-top: 8px; margin-inline: -12px; }
+  .brand-rail__list a { padding: 12px; gap: 7px; }
+}
+@media (prefers-reduced-motion: reduce) { .brand-rail__list a { transition: none; } }
+
+/* Die Leiste steht als eigenes Band zwischen Kopf und Filter. */
+.catalog-page .brand-rail { margin-bottom: 26px; }

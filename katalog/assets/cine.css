@@ -49,7 +49,7 @@
 .cine__copy--shown .cine__line { display: flex; align-items: center; gap: 26px; color: #d7d8d0; }
 .cine__copy--shown .cine__line .fine-line { background: rgba(255,255,255,.26); }
 .cine__copy--shown .eyebrow { margin: 0; }
-.cine__copy--shown .edition { color: #c9cbc2; }
+.cine__copy--shown .edition { color: #c9cbc2; text-transform: uppercase; }
 .cine__copy--shown h1 {
   color: #f5f5ef; font-size: clamp(46px, 5.4vw, 86px); max-width: 17ch; text-wrap: balance;
   margin: clamp(26px, 11vh, 120px) 0 24px; text-shadow: 0 2px 34px rgba(0,0,0,.5);
@@ -63,10 +63,10 @@
    mit schmalem Rand darin, sonst stuende die Schrift ueber dem Rand. */
 .cine--on .cine__copy--shown {
   position: fixed; bottom: auto; right: auto;
-  top: var(--cine-view-top, var(--cine-hdr));
-  height: var(--cine-view-height, var(--cine-stage));
-  left: var(--cine-view-left, 0px);
-  width: var(--cine-view-width, 100%);
+  top: var(--cine-copy-top, var(--cine-hdr));
+  height: var(--cine-copy-height, var(--cine-stage));
+  left: var(--cine-copy-left, 0px);
+  width: var(--cine-copy-width, 100%);
 }
 
 @keyframes cine-copy-in { from { opacity: 0; transform: translateY(18px); } to { opacity: var(--cine-copy, 1); transform: none; } }
@@ -151,17 +151,34 @@
 .gate-art--watch .gate-photo img { object-position: 100% 50%; }
 .gate-art--watch .gate-orbit { right: auto; left: -70px; }
 
-/* Hochkant steht der Text oben im freien Teil des Bildes, der Verlauf kommt von oben. */
+/* Hochkant steht der Text NICHT im Bild: der Film wechselt zwischen hellem Schauraum
+   und dunklem Innenraum, darauf braeuchte Schrift einen schweren Schleier - und im Bild
+   steht schon der Schriftzug VEKTOR. Also: Schrift oben auf Papier, Video darunter.
+   Die Hoehe des Textfeldes misst cine.js und reicht sie als --cine-panel-space durch;
+   ohne JavaScript greift der Ersatzwert. */
 @media (max-aspect-ratio: 85/100) {
-  .cine__copy--shown::before {
-    background: linear-gradient(to bottom, rgba(8,9,11,.66) 0, rgba(8,9,11,.3) 26%, rgba(8,9,11,0) 46%);
+  .cine__plate { padding-top: var(--cine-panel-space, clamp(240px, 34vh, 310px)); }
+  .cine__still img { object-fit: cover; }
+  /* Ohne JavaScript ist der Kasten ein Papierblock oben: dann deckt er auch,
+     wenn der Text hoeher baut als der Ersatzwert. */
+  .cine:not(.cine--on) .cine__copy--shown {
+    inset: 0 0 auto 0; height: auto; background: var(--paper);
   }
+  .cine__copy--shown::before { content: none; }
+  .cine__copy--shown { align-items: flex-start; }
   .cine__copy--shown > .container {
-    width: calc(100% - 40px); padding-top: 24px; justify-content: flex-start; text-align: center;
+    width: calc(100% - 40px); padding-top: 26px; padding-bottom: 26px;
+    justify-content: flex-start; text-align: center;
   }
-  .cine__copy--shown .cine__line { gap: 12px; }
+  .cine__copy--shown .cine__line { gap: 12px; color: var(--muted); }
+  .cine__copy--shown .cine__line .fine-line { background: var(--line); }
+  .cine__copy--shown .edition { color: var(--muted); }
   .cine__copy--shown h1 {
+    color: var(--ink); text-shadow: none;
     font-size: clamp(32px, 8.6vw, 48px); margin: 14px auto 12px; max-width: 14ch;
   }
-  .cine__copy--shown .cine__intro { font-size: 12.5px; line-height: 1.75; max-width: 30ch; margin-inline: auto; }
+  .cine__copy--shown .cine__intro {
+    color: var(--muted); text-shadow: none;
+    font-size: 12.5px; line-height: 1.75; max-width: 30ch; margin-inline: auto;
+  }
 }

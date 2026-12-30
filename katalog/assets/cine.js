@@ -46,9 +46,11 @@
   // fill: 0 = Bild ganz zu sehen (Raender bleiben), 1 = Bildschirm gefuellt (seitlich beschnitten)
   var sources = {
     portrait: {src: section.getAttribute('data-video-portrait'), rect: numbers(section.getAttribute('data-rect-portrait')),
-               fill: Number(section.getAttribute('data-fill-portrait')) || 0, ar: 9 / 16},
+               fill: Number(section.getAttribute('data-fill-portrait')) || 0, ar: 9 / 16,
+               panel: Number(section.getAttribute('data-panel-portrait')) || 0},
     landscape: {src: section.getAttribute('data-video-landscape'), rect: numbers(section.getAttribute('data-rect-landscape')),
-                fill: Number(section.getAttribute('data-fill-landscape')) || 0, ar: 2200 / 940}
+                fill: Number(section.getAttribute('data-fill-landscape')) || 0, ar: 2200 / 940,
+                panel: Number(section.getAttribute('data-panel-landscape')) || 0}
   };
 
   function numbers(value) {
@@ -90,7 +92,7 @@
   var scrubEnd = 0;
   var box = {x: 0, y: 0, w: 0, h: 0};   // das ganze Videobild (bei "cover" groesser als der Bildschirm)
   var view = {x: 0, y: 0, w: 0, h: 0};  // was davon am Anfang zu sehen ist
-  var geometry = {header: 0, stage: 0, scrub: 0, hand: 0, width: 0, height: 0};
+  var geometry = {header: 0, stage: 0, scrub: 0, hand: 0, width: 0, height: 0, space: 0};
   var smooth = 0;
   var running = false;
   var inView = false;
@@ -163,18 +165,36 @@
     load(portrait ? 'portrait' : 'landscape');
     var ratio = (video.videoWidth && video.videoHeight) ? video.videoWidth / video.videoHeight : sources[mode].ar;
     var fill = sources[mode].fill;
-    var inside = Math.min(width, geometry.stage * ratio);     // ganz im Bild
-    var filling = Math.max(width, geometry.stage * ratio);    // Bildschirm gefuellt
+    // Im Panel-Modus steht die Schrift ueber dem Video auf Papier. Wie hoch sie baut,
+    // weiss nur die Seite selbst: einmal frei messen, dann bekommt das Video den Rest.
+    var space = 0;
+    if (sources[mode].panel && copy) {
+      root.style.setProperty('--cine-copy-left', '0px');
+      root.style.setProperty('--cine-copy-width', width + 'px');
+      root.style.setProperty('--cine-copy-top', geometry.header + 'px');
+      copy.style.height = 'auto';
+      var inner = copy.firstElementChild;
+      space = inner ? Math.ceil(inner.getBoundingClientRect().height) : 0;
+      copy.style.height = '';
+      space = Math.min(space, Math.round(geometry.stage * 0.55));
+      root.style.setProperty('--cine-copy-height', space + 'px');
+    }
+    geometry.space = space;
+    root.style.setProperty('--cine-panel-space', space + 'px');
+    var fieldTop = geometry.header + space;
+    var fieldH = Math.max(200, geometry.stage - space);
+    var inside = Math.min(width, fieldH * ratio);     // ganz im Bild
+    var filling = Math.max(width, fieldH * ratio);    // Feld gefuellt
     var w = Math.min(inside + (filling - inside) * fill, width * TUNING.maxZoom);
     var h = w / ratio;
-    box = {x: (width - w) / 2, y: geometry.header + (geometry.stage - h) / 2, w: w, h: h};
+    box = {x: (width - w) / 2, y: fieldTop + (fieldH - h) / 2, w: w, h: h};
     // Sichtbar ist, was Videobild und Buehne gemeinsam haben: bei "cover" die ganze
     // Buehne, bei "contain" (und bei gedeckeltem Zoom) das Bild mit schmalem Rand.
     view = {
       x: Math.max(box.x, 0),
-      y: Math.max(box.y, geometry.header),
+      y: Math.max(box.y, fieldTop),
       w: Math.min(box.x + w, width) - Math.max(box.x, 0),
-      h: Math.min(box.y + h, geometry.header + geometry.stage) - Math.max(box.y, geometry.header)
+      h: Math.min(box.y + h, fieldTop + fieldH) - Math.max(box.y, fieldTop)
     };
     frame.style.left = box.x + 'px';
     frame.style.top = box.y + 'px';
@@ -184,6 +204,13 @@
     root.style.setProperty('--cine-view-height', Math.round(view.h) + 'px');
     root.style.setProperty('--cine-view-left', Math.round(view.x) + 'px');
     root.style.setProperty('--cine-view-width', Math.round(view.w) + 'px');
+    if (!sources[mode].panel) {
+      // Quer haengt der Textkasten am Videobild.
+      root.style.setProperty('--cine-copy-top', Math.round(view.y) + 'px');
+      root.style.setProperty('--cine-copy-height', Math.round(view.h) + 'px');
+      root.style.setProperty('--cine-copy-left', Math.round(view.x) + 'px');
+      root.style.setProperty('--cine-copy-width', Math.round(view.w) + 'px');
+    }
     if (cue) cue.style.bottom = Math.max(14, Math.round(height - (view.y + view.h) + 24)) + 'px';
     return true;
   }
@@ -213,7 +240,10 @@
       cue.style.opacity = String(round(cueOpacity));
       cue.style.visibility = cueOpacity < 0.02 ? 'hidden' : 'visible';
     }
-    if (copy) root.style.setProperty('--cine-copy', String(round(1 - span(p, 0, 0.3))));
+    if (copy) {
+      var fade = sources[mode].panel ? 1 - span(q, 0, 0.3) : 1 - span(p, 0, 0.3);
+      root.style.setProperty('--cine-copy', String(round(fade)));
+    }
 
     if (ready) {
       var wanted = p * scrubEnd;

@@ -188,7 +188,34 @@
           });
         chips.hidden = chips.children.length === 0;
       }
+      markRail();
     };
+
+    // Markenleiste: ein Klick setzt den Markenfilter, ohne die Seite neu zu laden.
+    const rail = document.querySelector('[data-brand-rail]');
+    const brandField = form.elements.namedItem('brand');
+    const markRail = () => {
+      if (!rail || !brandField) return;
+      rail.querySelectorAll('[data-brand-pick]').forEach((link) => {
+        if (link.dataset.brandPick === brandField.value) link.setAttribute('aria-current', 'true');
+        else link.removeAttribute('aria-current');
+      });
+    };
+    if (rail && brandField) {
+      rail.addEventListener('click', (event) => {
+        const link = event.target.closest('[data-brand-pick]');
+        if (!link) return;
+        event.preventDefault();
+        brandField.value = link.dataset.brandPick;
+        const modelField = form.elements.namedItem('model');
+        if (modelField) modelField.value = '';
+        brandField.dispatchEvent(new Event('change'));
+        apply();
+        history.replaceState(null, '', link.getAttribute('href'));
+        const results = document.querySelector('[data-grid]');
+        if (results) results.scrollIntoView({behavior: 'smooth', block: 'start'});
+      });
+    }
 
     form.addEventListener('submit', (event) => { event.preventDefault(); apply(); });
     form.addEventListener('change', apply);
@@ -202,6 +229,12 @@
         apply();
       });
     });
+    // Eine Adresse mit ?brand=... oeffnet den Katalog gleich bei dieser Marke.
+    const wantedBrand = new URLSearchParams(location.search).get('brand');
+    if (wantedBrand && brandField && Array.from(brandField.options).some((o) => o.value === wantedBrand)) {
+      brandField.value = wantedBrand;
+      brandField.dispatchEvent(new Event('change'));
+    }
     apply();
 
     document.addEventListener('lc:lang', () => {
