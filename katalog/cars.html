@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Автомобили — Vertor</title>
+<title>Автомобили — VEKTOR</title>
 <link rel="stylesheet" href="assets/catalog.css"><link rel="stylesheet" href="assets/contact-actions.css"><link rel="stylesheet" href="assets/catalog-filters.css"><link rel="stylesheet" href="assets/preview.css">
 </head>
 <body class="">
 <a class="skip-link" href="#main" data-i18n="t.skip">К содержанию</a>
 <header class="site-header">
     <div class="container header-row">
-        <a class="wordmark" href="index.html">Vertor<span class="wordmark__dot" aria-hidden="true"></span></a>
+        <a class="wordmark" href="index.html">VEKTOR<span class="wordmark__dot" aria-hidden="true"></span></a>
         <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-navigation" data-menu-toggle><span class="lc-i18n" data-i18n="t.menu">Меню</span><span aria-hidden="true">☰︎</span></button>
         <nav id="main-navigation" class="main-navigation" aria-label="Меню" data-i18n-attr="aria-label=t.menu#a"><a href="watches.html" data-i18n="t.watches">Часы</a><a href="cars.html" aria-current="true" data-i18n="t.cars">Автомобили</a><a href="about.html" data-i18n="t.about">О нас</a><a href="contact.html" data-i18n="t.contact">Контакты</a></nav>
         <div class="header-tools">
@@ -22,71 +22,584 @@
     </div>
 </header>
 <main id="main" class="catalog-page">
-    <section class="page-hero container"><p class="eyebrow" data-i18n="t.selection">ТЕКУЩАЯ ПОДБОРКА</p><div class="page-hero__row"><h1><span class="lc-i18n" data-i18n="t.cars">Автомобили</span><span class="count-label" data-count>05</span></h1><p data-i18n="t.car_intro">Присутствие иного рода.</p></div></section>
+    <section class="page-hero container"><p class="eyebrow" data-i18n="t.selection">ТЕКУЩАЯ ПОДБОРКА</p><div class="page-hero__row"><h1><span class="lc-i18n" data-i18n="t.cars">Автомобили</span><span class="count-label" data-count>62</span></h1><p data-i18n="t.car_intro">Присутствие иного рода.</p></div></section>
     <div class="container catalog-layout">
         <form class="catalog-filters" data-catalog-filters data-preview-filters data-type="vehicle" data-range-error="Нижняя граница диапазона не может быть больше верхней." method="get" action="cars.html" data-i18n-attr="data-range-error=f.range_error#a">
             <details open data-filters><summary><span class="lc-i18n" data-i18n="t.filters">Уточнить подборку</span><span aria-hidden="true">+</span></summary><div class="filter-fields">
                 <label class="filter-wide"><span class="lc-i18n" data-i18n="t.search">Поиск</span><input type="search" name="q" placeholder="Марка, модель или версия" data-i18n-attr="placeholder=fx.search_placeholder.vehicle#a"></label>
-                <label><span class="lc-i18n" data-i18n="fx.brand.vehicle">Марка</span><select name="brand"><option value="" data-i18n="fx.all_brands.vehicle">Все марки</option><option value="BMW">BMW</option><option value="Jaguar">Jaguar</option><option value="Mercedes-Benz">Mercedes-Benz</option><option value="Porsche">Porsche</option></select></label>
+                <label><span class="lc-i18n" data-i18n="fx.brand.vehicle">Марка</span><select name="brand"><option value="" data-i18n="fx.all_brands.vehicle">Все марки</option><option value="Aston Martin">Aston Martin</option><option value="Bugatti">Bugatti</option><option value="Ferrari">Ferrari</option><option value="Ford">Ford</option><option value="Lamborghini">Lamborghini</option><option value="Maybach">Maybach</option><option value="McLaren">McLaren</option><option value="Mercedes Benz">Mercedes Benz</option><option value="Porsche">Porsche</option><option value="Range">Range</option><option value="Rolls Royce">Rolls Royce</option></select></label>
                 <label><span class="lc-i18n" data-i18n="t.model">Модель</span><select name="model" data-all="Все модели" data-choose="Сначала выберите марку" data-i18n-attr="data-all=t.all_models#a|data-choose=fx.choose_brand.vehicle#a"><option value="" data-i18n="fx.choose_brand.vehicle">Сначала выберите марку</option></select></label>
-                <script type="application/json" data-model-options>{&quot;Porsche&quot;: [{&quot;value&quot;: &quot;911 (993)&quot;, &quot;label&quot;: &quot;911 (993)&quot;}, {&quot;value&quot;: &quot;Taycan&quot;, &quot;label&quot;: &quot;Taycan&quot;}], &quot;Mercedes-Benz&quot;: [{&quot;value&quot;: &quot;280 SL&quot;, &quot;label&quot;: &quot;280 SL&quot;}], &quot;Jaguar&quot;: [{&quot;value&quot;: &quot;E-Type&quot;, &quot;label&quot;: &quot;E-Type&quot;}], &quot;BMW&quot;: [{&quot;value&quot;: &quot;M5 (E39)&quot;, &quot;label&quot;: &quot;M5 (E39)&quot;}]}</script>
+                <script type="application/json" data-model-options>{&quot;Aston Martin&quot;: [{&quot;value&quot;: &quot;DB11 V12&quot;, &quot;label&quot;: &quot;DB11 V12&quot;}], &quot;Bugatti&quot;: [{&quot;value&quot;: &quot;Chiron Super Sport 300+&quot;, &quot;label&quot;: &quot;Chiron Super Sport 300+&quot;}], &quot;Ferrari&quot;: [{&quot;value&quot;: &quot;296 GTB&quot;, &quot;label&quot;: &quot;296 GTB&quot;}, {&quot;value&quot;: &quot;430 Scuderia&quot;, &quot;label&quot;: &quot;430 Scuderia&quot;}, {&quot;value&quot;: &quot;458 Italia&quot;, &quot;label&quot;: &quot;458 Italia&quot;}, {&quot;value&quot;: &quot;458 Speciale A Spider&quot;, &quot;label&quot;: &quot;458 Speciale A Spider&quot;}, {&quot;value&quot;: &quot;458 Spider&quot;, &quot;label&quot;: &quot;458 Spider&quot;}, {&quot;value&quot;: &quot;488 Pista&quot;, &quot;label&quot;: &quot;488 Pista&quot;}, {&quot;value&quot;: &quot;488 Pista Tailor Made&quot;, &quot;label&quot;: &quot;488 Pista Tailor Made&quot;}, {&quot;value&quot;: &quot;488 Spider&quot;, &quot;label&quot;: &quot;488 Spider&quot;}, {&quot;value&quot;: &quot;599 GTB Fiorano&quot;, &quot;label&quot;: &quot;599 GTB Fiorano&quot;}, {&quot;value&quot;: &quot;599 GTO&quot;, &quot;label&quot;: &quot;599 GTO&quot;}, {&quot;value&quot;: &quot;812 Competizione A&quot;, &quot;label&quot;: &quot;812 Competizione A&quot;}, {&quot;value&quot;: &quot;812 GTS&quot;, &quot;label&quot;: &quot;812 GTS&quot;}, {&quot;value&quot;: &quot;812 Superfast&quot;, &quot;label&quot;: &quot;812 Superfast&quot;}, {&quot;value&quot;: &quot;812 Superfast Atelier New York&quot;, &quot;label&quot;: &quot;812 Superfast Atelier New York&quot;}, {&quot;value&quot;: &quot;F12berlinetta&quot;, &quot;label&quot;: &quot;F12berlinetta&quot;}, {&quot;value&quot;: &quot;F430 F1 Spider&quot;, &quot;label&quot;: &quot;F430 F1 Spider&quot;}, {&quot;value&quot;: &quot;F8 Spider&quot;, &quot;label&quot;: &quot;F8 Spider&quot;}, {&quot;value&quot;: &quot;F8 Spider Tailor Made&quot;, &quot;label&quot;: &quot;F8 Spider Tailor Made&quot;}, {&quot;value&quot;: &quot;F8 Tributo&quot;, &quot;label&quot;: &quot;F8 Tributo&quot;}, {&quot;value&quot;: &quot;Purosangue&quot;, &quot;label&quot;: &quot;Purosangue&quot;}, {&quot;value&quot;: &quot;SF90 Spider&quot;, &quot;label&quot;: &quot;SF90 Spider&quot;}], &quot;Ford&quot;: [{&quot;value&quot;: &quot;GT&quot;, &quot;label&quot;: &quot;GT&quot;}, {&quot;value&quot;: &quot;Mustang GTD&quot;, &quot;label&quot;: &quot;Mustang GTD&quot;}], &quot;Lamborghini&quot;: [{&quot;value&quot;: &quot;Aventador LP 750 4 SV&quot;, &quot;label&quot;: &quot;Aventador LP 750 4 SV&quot;}, {&quot;value&quot;: &quot;Aventador LP 770 4 SVJ&quot;, &quot;label&quot;: &quot;Aventador LP 770 4 SVJ&quot;}, {&quot;value&quot;: &quot;Urus Graphite Capsule&quot;, &quot;label&quot;: &quot;Urus Graphite Capsule&quot;}, {&quot;value&quot;: &quot;Urus Performante&quot;, &quot;label&quot;: &quot;Urus Performante&quot;}, {&quot;value&quot;: &quot;Urus SE&quot;, &quot;label&quot;: &quot;Urus SE&quot;}], &quot;Maybach&quot;: [{&quot;value&quot;: &quot;S 680 Nordic Glow Edition&quot;, &quot;label&quot;: &quot;S 680 Nordic Glow Edition&quot;}], &quot;McLaren&quot;: [{&quot;value&quot;: &quot;Senna&quot;, &quot;label&quot;: &quot;Senna&quot;}], &quot;Mercedes Benz&quot;: [{&quot;value&quot;: &quot;G Class AMG G 63&quot;, &quot;label&quot;: &quot;G Class AMG G 63&quot;}, {&quot;value&quot;: &quot;G Class AMG G 63 Mansory&quot;, &quot;label&quot;: &quot;G Class AMG G 63 Mansory&quot;}], &quot;Porsche&quot;: [{&quot;value&quot;: &quot;911 GT3 RS 053&quot;, &quot;label&quot;: &quot;911 GT3 RS 053&quot;}, {&quot;value&quot;: &quot;911 GT3 RS 054&quot;, &quot;label&quot;: &quot;911 GT3 RS 054&quot;}, {&quot;value&quot;: &quot;911 GT3 RS 055&quot;, &quot;label&quot;: &quot;911 GT3 RS 055&quot;}, {&quot;value&quot;: &quot;911 GT3 RS 056&quot;, &quot;label&quot;: &quot;911 GT3 RS 056&quot;}, {&quot;value&quot;: &quot;911 Turbo S 057&quot;, &quot;label&quot;: &quot;911 Turbo S 057&quot;}, {&quot;value&quot;: &quot;911 Turbo S 058&quot;, &quot;label&quot;: &quot;911 Turbo S 058&quot;}], &quot;Range&quot;: [{&quot;value&quot;: &quot;Rover P615 SV LWB Brabus 700 B6 Armored&quot;, &quot;label&quot;: &quot;Rover P615 SV LWB Brabus 700 B6 Armored&quot;}], &quot;Rolls Royce&quot;: [{&quot;value&quot;: &quot;Black Badge Cullinan 059&quot;, &quot;label&quot;: &quot;Black Badge Cullinan 059&quot;}, {&quot;value&quot;: &quot;Black Badge Cullinan 060&quot;, &quot;label&quot;: &quot;Black Badge Cullinan 060&quot;}, {&quot;value&quot;: &quot;Black Badge Cullinan 061&quot;, &quot;label&quot;: &quot;Black Badge Cullinan 061&quot;}, {&quot;value&quot;: &quot;Cullinan Mansory 063&quot;, &quot;label&quot;: &quot;Cullinan Mansory 063&quot;}, {&quot;value&quot;: &quot;Dawn 064&quot;, &quot;label&quot;: &quot;Dawn 064&quot;}, {&quot;value&quot;: &quot;Dawn 065&quot;, &quot;label&quot;: &quot;Dawn 065&quot;}, {&quot;value&quot;: &quot;Dawn Mansory 066&quot;, &quot;label&quot;: &quot;Dawn Mansory 066&quot;}, {&quot;value&quot;: &quot;Phantom 067&quot;, &quot;label&quot;: &quot;Phantom 067&quot;}]}</script>
                 <div class="filter-pair"><label><span class="lc-i18n" data-i18n="t.min_price">Цена от (€)</span><input type="number" min="0" step="0.01" name="min_price" inputmode="decimal"></label><label><span class="lc-i18n" data-i18n="t.max_price">Цена до (€)</span><input type="number" min="0" step="0.01" name="max_price" inputmode="decimal"></label></div>
                 <p class="filter-help" data-i18n="f.price_help">В диапазон по цене попадают только позиции с опубликованной ценой.</p>
                 <div class="filter-pair"><label><span class="lc-i18n" data-i18n="fx.min_year.vehicle">Первая регистрация от</span><input type="number" name="min_year" step="1" inputmode="numeric"></label><label><span class="lc-i18n" data-i18n="fx.max_year.vehicle">Первая регистрация до</span><input type="number" name="max_year" step="1" inputmode="numeric"></label></div>
                 <p class="filter-help" data-i18n="f.registration_help">Первая регистрация — когда автомобиль впервые поставили на учёт. Если задан диапазон по году регистрации, автомобили без даты и никогда не регистрировавшиеся не показываются.</p><label><span class="lc-i18n" data-i18n="t.max_mileage">Пробег до (км)</span><input type="number" min="0" step="1" name="max_mileage" inputmode="numeric"></label>
-                <details class="filter-advanced"><summary><span class="lc-i18n" data-i18n="f.advanced">Больше фильтров</span><span aria-hidden="true">+</span></summary><div class="filter-fields"><label><span class="lc-i18n" data-i18n="f.registration_status">Статус первой регистрации</span><select name="registration_status"><option value="" data-i18n="f.any">Любой</option><option value="unregistered" data-i18n="v.never_registered">Никогда не регистрировался</option><option value="known" data-i18n="v.year_known">Год известен</option></select></label><label><span class="lc-i18n" data-i18n="f.powertrain">Тип двигателя</span><select name="powertrain"><option value="" data-i18n="f.any">Любой</option><option value="BEV" data-i18n="v.battery_electric">Электромобиль</option><option value="ICE" data-i18n="v.combustion">Двигатель внутреннего сгорания</option></select></label><label><span class="lc-i18n" data-i18n="f.body_type">Тип кузова</span><select name="body_type"><option value="" data-i18n="f.any">Любой</option><option value="convertible" data-i18n="v.convertible">Кабриолет</option><option value="coupe" data-i18n="v.coupe">Купе</option><option value="sedan" data-i18n="v.sedan">Седан</option></select></label><label><span class="lc-i18n" data-i18n="f.fuel">Топливо</span><select name="fuel"><option value="" data-i18n="f.any">Любой</option><option value="petrol" data-i18n="v.petrol">Бензин</option></select></label><label><span class="lc-i18n" data-i18n="f.transmission">Коробка передач</span><select name="transmission"><option value="" data-i18n="f.any">Любой</option><option value="manual" data-i18n="v.manual">Механический</option><option value="single_speed" data-i18n="v.single_speed">Одноступенчатая</option></select></label><label><span class="lc-i18n" data-i18n="f.steering">Расположение руля</span><select name="steering"><option value="" data-i18n="f.any">Любой</option><option value="left" data-i18n="v.left">Слева</option></select></label><label><span class="lc-i18n" data-i18n="f.market_spec">Рынок поставки</span><select name="market_spec"><option value="" data-i18n="f.any">Любой</option><option value="EU" data-i18n="v.eu">ЕС</option></select></label></div></details>
+                <details class="filter-advanced"><summary><span class="lc-i18n" data-i18n="f.advanced">Больше фильтров</span><span aria-hidden="true">+</span></summary><div class="filter-fields"><label><span class="lc-i18n" data-i18n="f.registration_status">Статус первой регистрации</span><select name="registration_status"><option value="" data-i18n="f.any">Любой</option><option value="unknown" data-i18n="v.unknown">Неизвестно</option><option value="known" data-i18n="v.year_known">Год известен</option></select></label><label><span class="lc-i18n" data-i18n="f.body_type">Тип кузова</span><select name="body_type"><option value="" data-i18n="f.any">Любой</option><option value="convertible" data-i18n="v.convertible">Кабриолет</option><option value="coupe" data-i18n="v.coupe">Купе</option><option value="suv" data-i18n="v.suv">SUV</option></select></label></div></details>
                 <label><span class="lc-i18n" data-i18n="t.availability">Наличие</span><select name="availability"><option value="" data-i18n="f.current_stock">Текущее наличие</option><option value="available" data-i18n="t.available">В наличии</option><option value="reserved" data-i18n="t.reserved">Забронировано</option><option value="incoming" data-i18n="t.incoming">Ожидается</option><option value="sold" data-i18n="t.sold">Продано</option><option value="all" data-i18n="f.all_stock">Включая проданные</option></select></label>
                 <label><span class="lc-i18n" data-i18n="t.sort">Сортировка</span><select name="sort"><option value="newest" data-i18n="t.newest">Сначала новые поступления</option><option value="price_asc" data-i18n="t.price_asc">Цена: по возрастанию</option><option value="price_desc" data-i18n="t.price_desc">Цена: по убыванию</option><option value="year_desc" data-i18n="t.registration_desc">Первая регистрация: сначала новее</option><option value="mileage_asc" data-i18n="t.mileage_asc">Пробег: сначала меньше</option></select></label>
                 <button class="button" type="submit"><span class="lc-i18n" data-i18n="t.apply">Применить фильтры</span><span aria-hidden="true">→</span></button><a class="clear-filters" href="cars.html" data-clear data-i18n="t.clear">Сбросить всё</a>
             </div></details>
         </form>
         <section class="catalog-results" aria-label="ТЕКУЩАЯ ПОДБОРКА" data-i18n-attr="aria-label=t.selection#a">
-            <div class="results-toolbar"><p data-results-count data-one="позиция" data-many="позиций" data-i18n-attr="data-one=t.listing#a|data-many=t.listings#a">5 <span class="lc-i18n" data-i18n="t.listings">позиций</span></p><span class="eyebrow" data-i18n="t.cars">Автомобили</span></div>
+            <div class="results-toolbar"><p data-results-count data-one="позиция" data-many="позиций" data-i18n-attr="data-one=t.listing#a|data-many=t.listings#a">62 <span class="lc-i18n" data-i18n="t.listings">позиций</span></p><span class="eyebrow" data-i18n="t.cars">Автомобили</span></div>
             <div class="active-filters" data-active-filters hidden></div>
-            <div class="listing-grid listing-grid--vehicle" data-grid><article class="listing-card listing-card--vehicle" data-brand="Porsche" data-model="911 (993)" data-price="189000" data-year="1997" data-mileage="118400" data-availability="available" data-sortyear="1997" data-cond="used" data-powertrain="ICE" data-body="coupe" data-fuel="petrol" data-transmission="manual" data-steering="left" data-market="EU" data-reg_status="known" data-text="porsche 911 (993) 911 (993) carrera 4s  последний 911 с воздушным охлаждением в широком кузове 4s, цвет arena red metallic. der letzte luftgekühlte 911 in der breitbau-ausführung 4s, in arenarot metallic. the last air-cooled 911 in the wide-body 4s specification, in arena red metallic.">
-    <a class="listing-card__media" href="car-porsche-911-993-carrera-4s.html" aria-label="911 (993) Carrera 4S"><div class="art-placeholder art-placeholder--vehicle" aria-label="Фотографии будут позже" data-i18n-attr="aria-label=t.no_photo#a"><span class="art-placeholder__shape" aria-hidden="true"><i></i><b></b></span><span class="art-placeholder__caption" data-i18n="t.no_photo">Фотографии будут позже</span></div><span class="status status--available" data-i18n="t.available">В наличии</span><span class="media-arrow" aria-hidden="true">↗︎</span></a>
+            <div class="listing-grid listing-grid--vehicle" data-grid><article class="listing-card listing-card--vehicle" data-brand="Aston Martin" data-model="DB11 V12" data-availability="available" data-sortyear="0" data-body="coupe" data-reg_status="unknown" data-text="aston martin db11 v12 db11 v12  aston martin db11 v12. aston martin db11 v12. aston martin db11 v12.">
+    <a class="listing-card__media" href="car-aston-martin-db11-v12.html" aria-label="DB11 V12"><img src="assets/fotos/aston-martin-db11-v12-card.webp" width="760" height="428" alt="" decoding="async" loading="lazy"><span class="status status--available" data-i18n="t.available">В наличии</span><span class="media-arrow" aria-hidden="true">↗︎</span></a>
     <div class="listing-card__body">
-        <p class="eyebrow">Porsche</p>
-        <h3><a href="car-porsche-911-993-carrera-4s.html">911 (993) Carrera 4S</a></h3>
-        <p class="listing-card__facts"><span class="lc-i18n" data-i18n="t.first_registration_short">Первая рег.</span> 1997 · <span class="lc-i18n" data-i18n="km.118400">118 400 км</span></p>
-        <div class="listing-card__bottom"><span class="price" data-i18n="m.189000">189 000 €</span><a class="text-link" href="car-porsche-911-993-carrera-4s.html"><span class="lc-i18n" data-i18n="t.details">Подробнее</span><span aria-hidden="true">↗︎</span></a></div>
-        <p class="lc-price-note" data-i18n="x.0b77dc9b8f">Цена с НДС по § 25a UStG; НДС отдельно не выделяется.</p>
-    </div>
-</article><article class="listing-card listing-card--vehicle" data-brand="Mercedes-Benz" data-model="280 SL" data-price="149500" data-year="1970" data-mileage="86500" data-availability="available" data-sortyear="1970" data-cond="used" data-powertrain="ICE" data-body="convertible" data-fuel="petrol" data-transmission="manual" data-steering="left" data-market="EU" data-reg_status="known" data-text="mercedes-benz 280 sl 280 sl &quot;pagode&quot; w113  отреставрированная «пагода» с механической коробкой, жёстким и мягким верхом, сигнально-красная с чёрным салоном. restaurierte pagode mit schaltgetriebe, hardtop und verdeck, in signalrot über schwarz. restored pagode with manual gearbox, hardtop and soft top, in signal red over black.">
-    <a class="listing-card__media" href="car-mercedes-benz-280-sl-pagode.html" aria-label="280 SL &quot;Pagode&quot; W113"><div class="art-placeholder art-placeholder--vehicle" aria-label="Фотографии будут позже" data-i18n-attr="aria-label=t.no_photo#a"><span class="art-placeholder__shape" aria-hidden="true"><i></i><b></b></span><span class="art-placeholder__caption" data-i18n="t.no_photo">Фотографии будут позже</span></div><span class="status status--available" data-i18n="t.available">В наличии</span><span class="media-arrow" aria-hidden="true">↗︎</span></a>
-    <div class="listing-card__body">
-        <p class="eyebrow">Mercedes-Benz</p>
-        <h3><a href="car-mercedes-benz-280-sl-pagode.html">280 SL &quot;Pagode&quot; W113</a></h3>
-        <p class="listing-card__facts"><span class="lc-i18n" data-i18n="t.first_registration_short">Первая рег.</span> 1970 · <span class="lc-i18n" data-i18n="km.86500">86 500 км</span></p>
-        <div class="listing-card__bottom"><span class="price" data-i18n="m.149500">149 500 €</span><a class="text-link" href="car-mercedes-benz-280-sl-pagode.html"><span class="lc-i18n" data-i18n="t.details">Подробнее</span><span aria-hidden="true">↗︎</span></a></div>
-        <p class="lc-price-note" data-i18n="x.0b77dc9b8f">Цена с НДС по § 25a UStG; НДС отдельно не выделяется.</p>
-    </div>
-</article><article class="listing-card listing-card--vehicle" data-brand="Jaguar" data-model="E-Type" data-year="1966" data-mileage="64200" data-availability="reserved" data-sortyear="1966" data-cond="used" data-powertrain="ICE" data-body="convertible" data-fuel="petrol" data-transmission="manual" data-steering="left" data-market="EU" data-reg_status="known" data-text="jaguar e-type e-type series 1 4.2 roadster  roadster series 1, левый руль, отреставрирован в цвете opalescent silver blue. series-1-roadster, linkslenker, restauriert in opalescent silver blue. series 1 roadster, left-hand drive, restored in opalescent silver blue.">
-    <a class="listing-card__media" href="car-jaguar-e-type-series-1-roadster.html" aria-label="E-Type Series 1 4.2 Roadster"><div class="art-placeholder art-placeholder--vehicle" aria-label="Фотографии будут позже" data-i18n-attr="aria-label=t.no_photo#a"><span class="art-placeholder__shape" aria-hidden="true"><i></i><b></b></span><span class="art-placeholder__caption" data-i18n="t.no_photo">Фотографии будут позже</span></div><span class="status status--reserved" data-i18n="t.reserved">Забронировано</span><span class="media-arrow" aria-hidden="true">↗︎</span></a>
-    <div class="listing-card__body">
-        <p class="eyebrow">Jaguar</p>
-        <h3><a href="car-jaguar-e-type-series-1-roadster.html">E-Type Series 1 4.2 Roadster</a></h3>
-        <p class="listing-card__facts"><span class="lc-i18n" data-i18n="t.first_registration_short">Первая рег.</span> 1966 · <span class="lc-i18n" data-i18n="km.64200">64 200 км</span></p>
-        <div class="listing-card__bottom"><span class="price" data-i18n="t.price_request">Цена по запросу</span><a class="text-link" href="car-jaguar-e-type-series-1-roadster.html"><span class="lc-i18n" data-i18n="t.details">Подробнее</span><span aria-hidden="true">↗︎</span></a></div>
+        <p class="eyebrow">Aston Martin</p>
+        <h3><a href="car-aston-martin-db11-v12.html">DB11 V12</a></h3>
+        <p class="listing-card__facts"></p>
+        <div class="listing-card__bottom"><span class="price" data-i18n="t.price_request">Цена по запросу</span><a class="text-link" href="car-aston-martin-db11-v12.html"><span class="lc-i18n" data-i18n="t.details">Подробнее</span><span aria-hidden="true">↗︎</span></a></div>
         
     </div>
-</article><article class="listing-card listing-card--vehicle" data-brand="BMW" data-model="M5 (E39)" data-price="64900" data-year="2001" data-mileage="141000" data-availability="incoming" data-sortyear="2001" data-cond="used" data-powertrain="ICE" data-body="sedan" data-fuel="petrol" data-transmission="manual" data-steering="left" data-market="EU" data-reg_status="known" data-text="bmw m5 (e39) m5 (e39), le mans blue  m5 в кузове e39 с двигателем s62 v8 и механической коробкой, едет от владельца, у которого был много лет. e39 m5 mit s62-v8 und schaltgetriebe, zulauf aus langjährigem vorbesitz. e39 m5 with the s62 v8 and manual gearbox, arriving from a long-term owner.">
-    <a class="listing-card__media" href="car-bmw-m5-e39.html" aria-label="M5 (E39), Le Mans Blue"><div class="art-placeholder art-placeholder--vehicle" aria-label="Фотографии будут позже" data-i18n-attr="aria-label=t.no_photo#a"><span class="art-placeholder__shape" aria-hidden="true"><i></i><b></b></span><span class="art-placeholder__caption" data-i18n="t.no_photo">Фотографии будут позже</span></div><span class="status status--incoming" data-i18n="t.incoming">Ожидается</span><span class="media-arrow" aria-hidden="true">↗︎</span></a>
+</article><article class="listing-card listing-card--vehicle" data-brand="Bugatti" data-model="Chiron Super Sport 300+" data-year="2022" data-availability="available" data-sortyear="2022" data-body="coupe" data-reg_status="known" data-text="bugatti chiron super sport 300+ chiron super sport 300+  bugatti chiron super sport 300+, 2022 год. bugatti chiron super sport 300+, baujahr 2022. bugatti chiron super sport 300+, model year 2022.">
+    <a class="listing-card__media" href="car-bugatti-chiron-super-sport-300-plus.html" aria-label="Chiron Super Sport 300+"><img src="assets/fotos/bugatti-chiron-super-sport-300-plus-card.webp" width="760" height="428" alt="" decoding="async" loading="lazy"><span class="status status--available" data-i18n="t.available">В наличии</span><span class="media-arrow" aria-hidden="true">↗︎</span></a>
     <div class="listing-card__body">
-        <p class="eyebrow">BMW</p>
-        <h3><a href="car-bmw-m5-e39.html">M5 (E39), Le Mans Blue</a></h3>
-        <p class="listing-card__facts"><span class="lc-i18n" data-i18n="t.first_registration_short">Первая рег.</span> 2001 · <span class="lc-i18n" data-i18n="km.141000">141 000 км</span></p>
-        <div class="listing-card__bottom"><span class="price" data-i18n="m.64900">64 900 €</span><a class="text-link" href="car-bmw-m5-e39.html"><span class="lc-i18n" data-i18n="t.details">Подробнее</span><span aria-hidden="true">↗︎</span></a></div>
-        <p class="lc-price-note" data-i18n="x.0b77dc9b8f">Цена с НДС по § 25a UStG; НДС отдельно не выделяется.</p>
+        <p class="eyebrow">Bugatti</p>
+        <h3><a href="car-bugatti-chiron-super-sport-300-plus.html">Chiron Super Sport 300+</a></h3>
+        <p class="listing-card__facts"><span class="lc-i18n" data-i18n="t.first_registration_short">Первая рег.</span> 2022</p>
+        <div class="listing-card__bottom"><span class="price" data-i18n="t.price_request">Цена по запросу</span><a class="text-link" href="car-bugatti-chiron-super-sport-300-plus.html"><span class="lc-i18n" data-i18n="t.details">Подробнее</span><span aria-hidden="true">↗︎</span></a></div>
+        
     </div>
-</article><article class="listing-card listing-card--vehicle" data-brand="Porsche" data-model="Taycan" data-price="214800" data-mileage="18" data-availability="available" data-sortyear="2026" data-cond="new" data-powertrain="BEV" data-body="sedan" data-transmission="single_speed" data-steering="left" data-market="EU" data-reg_status="unregistered" data-text="porsche taycan taycan turbo s  новый автомобиль без регистрации, доступен сразу, с батареей performance battery plus. nicht zugelassenes neufahrzeug, sofort verfügbar, mit performance batterie plus. unregistered new vehicle, immediately available, with the performance battery plus.">
-    <a class="listing-card__media" href="car-porsche-taycan-turbo-s-neuwagen.html" aria-label="Taycan Turbo S"><div class="art-placeholder art-placeholder--vehicle" aria-label="Фотографии будут позже" data-i18n-attr="aria-label=t.no_photo#a"><span class="art-placeholder__shape" aria-hidden="true"><i></i><b></b></span><span class="art-placeholder__caption" data-i18n="t.no_photo">Фотографии будут позже</span></div><span class="status status--available" data-i18n="t.available">В наличии</span><span class="media-arrow" aria-hidden="true">↗︎</span></a>
+</article><article class="listing-card listing-card--vehicle" data-brand="Ferrari" data-model="296 GTB" data-year="2024" data-availability="available" data-sortyear="2024" data-body="coupe" data-reg_status="known" data-text="ferrari 296 gtb 296 gtb  ferrari 296 gtb, 2024 год. ferrari 296 gtb, baujahr 2024. ferrari 296 gtb, model year 2024.">
+    <a class="listing-card__media" href="car-ferrari-296-gtb.html" aria-label="296 GTB"><img src="assets/fotos/ferrari-296-gtb-card.webp" width="760" height="428" alt="" decoding="async" loading="lazy"><span class="status status--available" data-i18n="t.available">В наличии</span><span class="media-arrow" aria-hidden="true">↗︎</span></a>
+    <div class="listing-card__body">
+        <p class="eyebrow">Ferrari</p>
+        <h3><a href="car-ferrari-296-gtb.html">296 GTB</a></h3>
+        <p class="listing-card__facts"><span class="lc-i18n" data-i18n="t.first_registration_short">Первая рег.</span> 2024</p>
+        <div class="listing-card__bottom"><span class="price" data-i18n="t.price_request">Цена по запросу</span><a class="text-link" href="car-ferrari-296-gtb.html"><span class="lc-i18n" data-i18n="t.details">Подробнее</span><span aria-hidden="true">↗︎</span></a></div>
+        
+    </div>
+</article><article class="listing-card listing-card--vehicle" data-brand="Ferrari" data-model="430 Scuderia" data-year="2009" data-availability="available" data-sortyear="2009" data-body="coupe" data-reg_status="known" data-text="ferrari 430 scuderia 430 scuderia  ferrari 430 scuderia, 2009 год. ferrari 430 scuderia, baujahr 2009. ferrari 430 scuderia, model year 2009.">
+    <a class="listing-card__media" href="car-ferrari-430-scuderia.html" aria-label="430 Scuderia"><img src="assets/fotos/ferrari-430-scuderia-card.webp" width="760" height="428" alt="" decoding="async" loading="lazy"><span class="status status--available" data-i18n="t.available">В наличии</span><span class="media-arrow" aria-hidden="true">↗︎</span></a>
+    <div class="listing-card__body">
+        <p class="eyebrow">Ferrari</p>
+        <h3><a href="car-ferrari-430-scuderia.html">430 Scuderia</a></h3>
+        <p class="listing-card__facts"><span class="lc-i18n" data-i18n="t.first_registration_short">Первая рег.</span> 2009</p>
+        <div class="listing-card__bottom"><span class="price" data-i18n="t.price_request">Цена по запросу</span><a class="text-link" href="car-ferrari-430-scuderia.html"><span class="lc-i18n" data-i18n="t.details">Подробнее</span><span aria-hidden="true">↗︎</span></a></div>
+        
+    </div>
+</article><article class="listing-card listing-card--vehicle" data-brand="Ferrari" data-model="458 Italia" data-year="2010" data-availability="available" data-sortyear="2010" data-body="coupe" data-reg_status="known" data-text="ferrari 458 italia 458 italia  ferrari 458 italia, 2010 год. ferrari 458 italia, baujahr 2010. ferrari 458 italia, model year 2010.">
+    <a class="listing-card__media" href="car-ferrari-458-italia.html" aria-label="458 Italia"><img src="assets/fotos/ferrari-458-italia-card.webp" width="760" height="428" alt="" decoding="async" loading="lazy"><span class="status status--available" data-i18n="t.available">В наличии</span><span class="media-arrow" aria-hidden="true">↗︎</span></a>
+    <div class="listing-card__body">
+        <p class="eyebrow">Ferrari</p>
+        <h3><a href="car-ferrari-458-italia.html">458 Italia</a></h3>
+        <p class="listing-card__facts"><span class="lc-i18n" data-i18n="t.first_registration_short">Первая рег.</span> 2010</p>
+        <div class="listing-card__bottom"><span class="price" data-i18n="t.price_request">Цена по запросу</span><a class="text-link" href="car-ferrari-458-italia.html"><span class="lc-i18n" data-i18n="t.details">Подробнее</span><span aria-hidden="true">↗︎</span></a></div>
+        
+    </div>
+</article><article class="listing-card listing-card--vehicle" data-brand="Ferrari" data-model="458 Italia" data-year="2015" data-availability="available" data-sortyear="2015" data-body="coupe" data-reg_status="known" data-text="ferrari 458 italia 458 italia  ferrari 458 italia, 2015 год. ferrari 458 italia, baujahr 2015. ferrari 458 italia, model year 2015.">
+    <a class="listing-card__media" href="car-ferrari-458-italia-2015.html" aria-label="458 Italia"><img src="assets/fotos/ferrari-458-italia-2015-card.webp" width="760" height="428" alt="" decoding="async" loading="lazy"><span class="status status--available" data-i18n="t.available">В наличии</span><span class="media-arrow" aria-hidden="true">↗︎</span></a>
+    <div class="listing-card__body">
+        <p class="eyebrow">Ferrari</p>
+        <h3><a href="car-ferrari-458-italia-2015.html">458 Italia</a></h3>
+        <p class="listing-card__facts"><span class="lc-i18n" data-i18n="t.first_registration_short">Первая рег.</span> 2015</p>
+        <div class="listing-card__bottom"><span class="price" data-i18n="t.price_request">Цена по запросу</span><a class="text-link" href="car-ferrari-458-italia-2015.html"><span class="lc-i18n" data-i18n="t.details">Подробнее</span><span aria-hidden="true">↗︎</span></a></div>
+        
+    </div>
+</article><article class="listing-card listing-card--vehicle" data-brand="Ferrari" data-model="458 Speciale A Spider" data-year="2015" data-availability="available" data-sortyear="2015" data-body="convertible" data-reg_status="known" data-text="ferrari 458 speciale a spider 458 speciale a spider  ferrari 458 speciale a spider, 2015 год. ferrari 458 speciale a spider, baujahr 2015. ferrari 458 speciale a spider, model year 2015.">
+    <a class="listing-card__media" href="car-ferrari-458-speciale-a-spider.html" aria-label="458 Speciale A Spider"><img src="assets/fotos/ferrari-458-speciale-a-spider-card.webp" width="760" height="428" alt="" decoding="async" loading="lazy"><span class="status status--available" data-i18n="t.available">В наличии</span><span class="media-arrow" aria-hidden="true">↗︎</span></a>
+    <div class="listing-card__body">
+        <p class="eyebrow">Ferrari</p>
+        <h3><a href="car-ferrari-458-speciale-a-spider.html">458 Speciale A Spider</a></h3>
+        <p class="listing-card__facts"><span class="lc-i18n" data-i18n="t.first_registration_short">Первая рег.</span> 2015</p>
+        <div class="listing-card__bottom"><span class="price" data-i18n="t.price_request">Цена по запросу</span><a class="text-link" href="car-ferrari-458-speciale-a-spider.html"><span class="lc-i18n" data-i18n="t.details">Подробнее</span><span aria-hidden="true">↗︎</span></a></div>
+        
+    </div>
+</article><article class="listing-card listing-card--vehicle" data-brand="Ferrari" data-model="458 Spider" data-year="2015" data-availability="available" data-sortyear="2015" data-body="convertible" data-reg_status="known" data-text="ferrari 458 spider 458 spider  ferrari 458 spider, 2015 год. ferrari 458 spider, baujahr 2015. ferrari 458 spider, model year 2015.">
+    <a class="listing-card__media" href="car-ferrari-458-spider.html" aria-label="458 Spider"><img src="assets/fotos/ferrari-458-spider-card.webp" width="760" height="428" alt="" decoding="async" loading="lazy"><span class="status status--available" data-i18n="t.available">В наличии</span><span class="media-arrow" aria-hidden="true">↗︎</span></a>
+    <div class="listing-card__body">
+        <p class="eyebrow">Ferrari</p>
+        <h3><a href="car-ferrari-458-spider.html">458 Spider</a></h3>
+        <p class="listing-card__facts"><span class="lc-i18n" data-i18n="t.first_registration_short">Первая рег.</span> 2015</p>
+        <div class="listing-card__bottom"><span class="price" data-i18n="t.price_request">Цена по запросу</span><a class="text-link" href="car-ferrari-458-spider.html"><span class="lc-i18n" data-i18n="t.details">Подробнее</span><span aria-hidden="true">↗︎</span></a></div>
+        
+    </div>
+</article><article class="listing-card listing-card--vehicle" data-brand="Ferrari" data-model="488 Pista" data-year="2020" data-availability="available" data-sortyear="2020" data-body="coupe" data-reg_status="known" data-text="ferrari 488 pista 488 pista  ferrari 488 pista, 2020 год. ferrari 488 pista, baujahr 2020. ferrari 488 pista, model year 2020.">
+    <a class="listing-card__media" href="car-ferrari-488-pista.html" aria-label="488 Pista"><img src="assets/fotos/ferrari-488-pista-card.webp" width="760" height="428" alt="" decoding="async" loading="lazy"><span class="status status--available" data-i18n="t.available">В наличии</span><span class="media-arrow" aria-hidden="true">↗︎</span></a>
+    <div class="listing-card__body">
+        <p class="eyebrow">Ferrari</p>
+        <h3><a href="car-ferrari-488-pista.html">488 Pista</a></h3>
+        <p class="listing-card__facts"><span class="lc-i18n" data-i18n="t.first_registration_short">Первая рег.</span> 2020</p>
+        <div class="listing-card__bottom"><span class="price" data-i18n="t.price_request">Цена по запросу</span><a class="text-link" href="car-ferrari-488-pista.html"><span class="lc-i18n" data-i18n="t.details">Подробнее</span><span aria-hidden="true">↗︎</span></a></div>
+        
+    </div>
+</article><article class="listing-card listing-card--vehicle" data-brand="Ferrari" data-model="488 Pista" data-year="2019" data-availability="available" data-sortyear="2019" data-body="coupe" data-reg_status="known" data-text="ferrari 488 pista 488 pista  ferrari 488 pista, 2019 год. ferrari 488 pista, baujahr 2019. ferrari 488 pista, model year 2019.">
+    <a class="listing-card__media" href="car-ferrari-488-pista-2019.html" aria-label="488 Pista"><img src="assets/fotos/ferrari-488-pista-2019-card.webp" width="760" height="428" alt="" decoding="async" loading="lazy"><span class="status status--available" data-i18n="t.available">В наличии</span><span class="media-arrow" aria-hidden="true">↗︎</span></a>
+    <div class="listing-card__body">
+        <p class="eyebrow">Ferrari</p>
+        <h3><a href="car-ferrari-488-pista-2019.html">488 Pista</a></h3>
+        <p class="listing-card__facts"><span class="lc-i18n" data-i18n="t.first_registration_short">Первая рег.</span> 2019</p>
+        <div class="listing-card__bottom"><span class="price" data-i18n="t.price_request">Цена по запросу</span><a class="text-link" href="car-ferrari-488-pista-2019.html"><span class="lc-i18n" data-i18n="t.details">Подробнее</span><span aria-hidden="true">↗︎</span></a></div>
+        
+    </div>
+</article><article class="listing-card listing-card--vehicle" data-brand="Ferrari" data-model="488 Pista" data-year="2020" data-availability="available" data-sortyear="2020" data-body="coupe" data-reg_status="known" data-text="ferrari 488 pista 488 pista  ferrari 488 pista, 2020 год. ferrari 488 pista, baujahr 2020. ferrari 488 pista, model year 2020.">
+    <a class="listing-card__media" href="car-ferrari-488-pista-2020.html" aria-label="488 Pista"><img src="assets/fotos/ferrari-488-pista-2020-card.webp" width="760" height="428" alt="" decoding="async" loading="lazy"><span class="status status--available" data-i18n="t.available">В наличии</span><span class="media-arrow" aria-hidden="true">↗︎</span></a>
+    <div class="listing-card__body">
+        <p class="eyebrow">Ferrari</p>
+        <h3><a href="car-ferrari-488-pista-2020.html">488 Pista</a></h3>
+        <p class="listing-card__facts"><span class="lc-i18n" data-i18n="t.first_registration_short">Первая рег.</span> 2020</p>
+        <div class="listing-card__bottom"><span class="price" data-i18n="t.price_request">Цена по запросу</span><a class="text-link" href="car-ferrari-488-pista-2020.html"><span class="lc-i18n" data-i18n="t.details">Подробнее</span><span aria-hidden="true">↗︎</span></a></div>
+        
+    </div>
+</article><article class="listing-card listing-card--vehicle" data-brand="Ferrari" data-model="488 Pista" data-year="2020" data-availability="available" data-sortyear="2020" data-body="coupe" data-reg_status="known" data-text="ferrari 488 pista 488 pista  ferrari 488 pista, 2020 год. цвет кузова: красный. ferrari 488 pista, baujahr 2020. außenfarbe rot. ferrari 488 pista, model year 2020. exterior red.">
+    <a class="listing-card__media" href="car-ferrari-488-pista-2020-red.html" aria-label="488 Pista"><img src="assets/fotos/ferrari-488-pista-2020-red-card.webp" width="760" height="428" alt="" decoding="async" loading="lazy"><span class="status status--available" data-i18n="t.available">В наличии</span><span class="media-arrow" aria-hidden="true">↗︎</span></a>
+    <div class="listing-card__body">
+        <p class="eyebrow">Ferrari</p>
+        <h3><a href="car-ferrari-488-pista-2020-red.html">488 Pista</a></h3>
+        <p class="listing-card__facts"><span class="lc-i18n" data-i18n="t.first_registration_short">Первая рег.</span> 2020</p>
+        <div class="listing-card__bottom"><span class="price" data-i18n="t.price_request">Цена по запросу</span><a class="text-link" href="car-ferrari-488-pista-2020-red.html"><span class="lc-i18n" data-i18n="t.details">Подробнее</span><span aria-hidden="true">↗︎</span></a></div>
+        
+    </div>
+</article><article class="listing-card listing-card--vehicle" data-brand="Ferrari" data-model="488 Pista Tailor Made" data-year="2020" data-availability="available" data-sortyear="2020" data-body="coupe" data-reg_status="known" data-text="ferrari 488 pista tailor made 488 pista tailor made  ferrari 488 pista tailor made, 2020 год. ferrari 488 pista tailor made, baujahr 2020. ferrari 488 pista tailor made, model year 2020.">
+    <a class="listing-card__media" href="car-ferrari-488-pista-tailor-made-2020.html" aria-label="488 Pista Tailor Made"><img src="assets/fotos/ferrari-488-pista-tailor-made-2020-card.webp" width="760" height="428" alt="" decoding="async" loading="lazy"><span class="status status--available" data-i18n="t.available">В наличии</span><span class="media-arrow" aria-hidden="true">↗︎</span></a>
+    <div class="listing-card__body">
+        <p class="eyebrow">Ferrari</p>
+        <h3><a href="car-ferrari-488-pista-tailor-made-2020.html">488 Pista Tailor Made</a></h3>
+        <p class="listing-card__facts"><span class="lc-i18n" data-i18n="t.first_registration_short">Первая рег.</span> 2020</p>
+        <div class="listing-card__bottom"><span class="price" data-i18n="t.price_request">Цена по запросу</span><a class="text-link" href="car-ferrari-488-pista-tailor-made-2020.html"><span class="lc-i18n" data-i18n="t.details">Подробнее</span><span aria-hidden="true">↗︎</span></a></div>
+        
+    </div>
+</article><article class="listing-card listing-card--vehicle" data-brand="Ferrari" data-model="488 Spider" data-year="2017" data-availability="available" data-sortyear="2017" data-body="convertible" data-reg_status="known" data-text="ferrari 488 spider 488 spider  ferrari 488 spider, 2017 год. ferrari 488 spider, baujahr 2017. ferrari 488 spider, model year 2017.">
+    <a class="listing-card__media" href="car-ferrari-488-spider-2017.html" aria-label="488 Spider"><img src="assets/fotos/ferrari-488-spider-2017-card.webp" width="760" height="428" alt="" decoding="async" loading="lazy"><span class="status status--available" data-i18n="t.available">В наличии</span><span class="media-arrow" aria-hidden="true">↗︎</span></a>
+    <div class="listing-card__body">
+        <p class="eyebrow">Ferrari</p>
+        <h3><a href="car-ferrari-488-spider-2017.html">488 Spider</a></h3>
+        <p class="listing-card__facts"><span class="lc-i18n" data-i18n="t.first_registration_short">Первая рег.</span> 2017</p>
+        <div class="listing-card__bottom"><span class="price" data-i18n="t.price_request">Цена по запросу</span><a class="text-link" href="car-ferrari-488-spider-2017.html"><span class="lc-i18n" data-i18n="t.details">Подробнее</span><span aria-hidden="true">↗︎</span></a></div>
+        
+    </div>
+</article><article class="listing-card listing-card--vehicle" data-brand="Ferrari" data-model="599 GTB Fiorano" data-year="2007" data-availability="available" data-sortyear="2007" data-body="coupe" data-reg_status="known" data-text="ferrari 599 gtb fiorano 599 gtb fiorano  ferrari 599 gtb fiorano, 2007 год. ferrari 599 gtb fiorano, baujahr 2007. ferrari 599 gtb fiorano, model year 2007.">
+    <a class="listing-card__media" href="car-ferrari-599-gtb-fiorano-2007.html" aria-label="599 GTB Fiorano"><img src="assets/fotos/ferrari-599-gtb-fiorano-2007-card.webp" width="760" height="428" alt="" decoding="async" loading="lazy"><span class="status status--available" data-i18n="t.available">В наличии</span><span class="media-arrow" aria-hidden="true">↗︎</span></a>
+    <div class="listing-card__body">
+        <p class="eyebrow">Ferrari</p>
+        <h3><a href="car-ferrari-599-gtb-fiorano-2007.html">599 GTB Fiorano</a></h3>
+        <p class="listing-card__facts"><span class="lc-i18n" data-i18n="t.first_registration_short">Первая рег.</span> 2007</p>
+        <div class="listing-card__bottom"><span class="price" data-i18n="t.price_request">Цена по запросу</span><a class="text-link" href="car-ferrari-599-gtb-fiorano-2007.html"><span class="lc-i18n" data-i18n="t.details">Подробнее</span><span aria-hidden="true">↗︎</span></a></div>
+        
+    </div>
+</article><article class="listing-card listing-card--vehicle" data-brand="Ferrari" data-model="599 GTO" data-year="2011" data-availability="available" data-sortyear="2011" data-body="coupe" data-reg_status="known" data-text="ferrari 599 gto 599 gto  ferrari 599 gto, 2011 год. ferrari 599 gto, baujahr 2011. ferrari 599 gto, model year 2011.">
+    <a class="listing-card__media" href="car-ferrari-599-gto-2011.html" aria-label="599 GTO"><img src="assets/fotos/ferrari-599-gto-2011-card.webp" width="760" height="428" alt="" decoding="async" loading="lazy"><span class="status status--available" data-i18n="t.available">В наличии</span><span class="media-arrow" aria-hidden="true">↗︎</span></a>
+    <div class="listing-card__body">
+        <p class="eyebrow">Ferrari</p>
+        <h3><a href="car-ferrari-599-gto-2011.html">599 GTO</a></h3>
+        <p class="listing-card__facts"><span class="lc-i18n" data-i18n="t.first_registration_short">Первая рег.</span> 2011</p>
+        <div class="listing-card__bottom"><span class="price" data-i18n="t.price_request">Цена по запросу</span><a class="text-link" href="car-ferrari-599-gto-2011.html"><span class="lc-i18n" data-i18n="t.details">Подробнее</span><span aria-hidden="true">↗︎</span></a></div>
+        
+    </div>
+</article><article class="listing-card listing-card--vehicle" data-brand="Ferrari" data-model="812 Competizione A" data-year="2023" data-availability="available" data-sortyear="2023" data-body="coupe" data-reg_status="known" data-text="ferrari 812 competizione a 812 competizione a  ferrari 812 competizione a, 2023 год. ferrari 812 competizione a, baujahr 2023. ferrari 812 competizione a, model year 2023.">
+    <a class="listing-card__media" href="car-ferrari-812-competizione-a-2023.html" aria-label="812 Competizione A"><img src="assets/fotos/ferrari-812-competizione-a-2023-card.webp" width="760" height="428" alt="" decoding="async" loading="lazy"><span class="status status--available" data-i18n="t.available">В наличии</span><span class="media-arrow" aria-hidden="true">↗︎</span></a>
+    <div class="listing-card__body">
+        <p class="eyebrow">Ferrari</p>
+        <h3><a href="car-ferrari-812-competizione-a-2023.html">812 Competizione A</a></h3>
+        <p class="listing-card__facts"><span class="lc-i18n" data-i18n="t.first_registration_short">Первая рег.</span> 2023</p>
+        <div class="listing-card__bottom"><span class="price" data-i18n="t.price_request">Цена по запросу</span><a class="text-link" href="car-ferrari-812-competizione-a-2023.html"><span class="lc-i18n" data-i18n="t.details">Подробнее</span><span aria-hidden="true">↗︎</span></a></div>
+        
+    </div>
+</article><article class="listing-card listing-card--vehicle" data-brand="Ferrari" data-model="812 GTS" data-year="2022" data-availability="available" data-sortyear="2022" data-body="convertible" data-reg_status="known" data-text="ferrari 812 gts 812 gts  ferrari 812 gts, 2022 год. ferrari 812 gts, baujahr 2022. ferrari 812 gts, model year 2022.">
+    <a class="listing-card__media" href="car-ferrari-812-gts-2022.html" aria-label="812 GTS"><img src="assets/fotos/ferrari-812-gts-2022-card.webp" width="760" height="428" alt="" decoding="async" loading="lazy"><span class="status status--available" data-i18n="t.available">В наличии</span><span class="media-arrow" aria-hidden="true">↗︎</span></a>
+    <div class="listing-card__body">
+        <p class="eyebrow">Ferrari</p>
+        <h3><a href="car-ferrari-812-gts-2022.html">812 GTS</a></h3>
+        <p class="listing-card__facts"><span class="lc-i18n" data-i18n="t.first_registration_short">Первая рег.</span> 2022</p>
+        <div class="listing-card__bottom"><span class="price" data-i18n="t.price_request">Цена по запросу</span><a class="text-link" href="car-ferrari-812-gts-2022.html"><span class="lc-i18n" data-i18n="t.details">Подробнее</span><span aria-hidden="true">↗︎</span></a></div>
+        
+    </div>
+</article><article class="listing-card listing-card--vehicle" data-brand="Ferrari" data-model="812 GTS" data-year="2023" data-availability="available" data-sortyear="2023" data-body="convertible" data-reg_status="known" data-text="ferrari 812 gts 812 gts  ferrari 812 gts, 2023 год. ferrari 812 gts, baujahr 2023. ferrari 812 gts, model year 2023.">
+    <a class="listing-card__media" href="car-ferrari-812-gts-2023.html" aria-label="812 GTS"><img src="assets/fotos/ferrari-812-gts-2023-card.webp" width="760" height="428" alt="" decoding="async" loading="lazy"><span class="status status--available" data-i18n="t.available">В наличии</span><span class="media-arrow" aria-hidden="true">↗︎</span></a>
+    <div class="listing-card__body">
+        <p class="eyebrow">Ferrari</p>
+        <h3><a href="car-ferrari-812-gts-2023.html">812 GTS</a></h3>
+        <p class="listing-card__facts"><span class="lc-i18n" data-i18n="t.first_registration_short">Первая рег.</span> 2023</p>
+        <div class="listing-card__bottom"><span class="price" data-i18n="t.price_request">Цена по запросу</span><a class="text-link" href="car-ferrari-812-gts-2023.html"><span class="lc-i18n" data-i18n="t.details">Подробнее</span><span aria-hidden="true">↗︎</span></a></div>
+        
+    </div>
+</article><article class="listing-card listing-card--vehicle" data-brand="Ferrari" data-model="812 GTS" data-year="2023" data-availability="available" data-sortyear="2023" data-body="convertible" data-reg_status="known" data-text="ferrari 812 gts 812 gts  ferrari 812 gts, 2023 год. цвет кузова: зелёный. ferrari 812 gts, baujahr 2023. außenfarbe grün. ferrari 812 gts, model year 2023. exterior green.">
+    <a class="listing-card__media" href="car-ferrari-812-gts-2023-green.html" aria-label="812 GTS"><img src="assets/fotos/ferrari-812-gts-2023-green-card.webp" width="760" height="428" alt="" decoding="async" loading="lazy"><span class="status status--available" data-i18n="t.available">В наличии</span><span class="media-arrow" aria-hidden="true">↗︎</span></a>
+    <div class="listing-card__body">
+        <p class="eyebrow">Ferrari</p>
+        <h3><a href="car-ferrari-812-gts-2023-green.html">812 GTS</a></h3>
+        <p class="listing-card__facts"><span class="lc-i18n" data-i18n="t.first_registration_short">Первая рег.</span> 2023</p>
+        <div class="listing-card__bottom"><span class="price" data-i18n="t.price_request">Цена по запросу</span><a class="text-link" href="car-ferrari-812-gts-2023-green.html"><span class="lc-i18n" data-i18n="t.details">Подробнее</span><span aria-hidden="true">↗︎</span></a></div>
+        
+    </div>
+</article><article class="listing-card listing-card--vehicle" data-brand="Ferrari" data-model="812 Superfast" data-year="2019" data-availability="available" data-sortyear="2019" data-body="coupe" data-reg_status="known" data-text="ferrari 812 superfast 812 superfast  ferrari 812 superfast, 2019 год. ferrari 812 superfast, baujahr 2019. ferrari 812 superfast, model year 2019.">
+    <a class="listing-card__media" href="car-ferrari-812-superfast-2019.html" aria-label="812 Superfast"><img src="assets/fotos/ferrari-812-superfast-2019-card.webp" width="760" height="428" alt="" decoding="async" loading="lazy"><span class="status status--available" data-i18n="t.available">В наличии</span><span class="media-arrow" aria-hidden="true">↗︎</span></a>
+    <div class="listing-card__body">
+        <p class="eyebrow">Ferrari</p>
+        <h3><a href="car-ferrari-812-superfast-2019.html">812 Superfast</a></h3>
+        <p class="listing-card__facts"><span class="lc-i18n" data-i18n="t.first_registration_short">Первая рег.</span> 2019</p>
+        <div class="listing-card__bottom"><span class="price" data-i18n="t.price_request">Цена по запросу</span><a class="text-link" href="car-ferrari-812-superfast-2019.html"><span class="lc-i18n" data-i18n="t.details">Подробнее</span><span aria-hidden="true">↗︎</span></a></div>
+        
+    </div>
+</article><article class="listing-card listing-card--vehicle" data-brand="Ferrari" data-model="812 Superfast Atelier New York" data-year="2018" data-availability="available" data-sortyear="2018" data-body="coupe" data-reg_status="known" data-text="ferrari 812 superfast atelier new york 812 superfast atelier new york  ferrari 812 superfast atelier new york, 2018 год. ferrari 812 superfast atelier new york, baujahr 2018. ferrari 812 superfast atelier new york, model year 2018.">
+    <a class="listing-card__media" href="car-ferrari-812-superfast-atelier-new-york-2018.html" aria-label="812 Superfast Atelier New York"><img src="assets/fotos/ferrari-812-superfast-atelier-new-york-2018-card.webp" width="760" height="428" alt="" decoding="async" loading="lazy"><span class="status status--available" data-i18n="t.available">В наличии</span><span class="media-arrow" aria-hidden="true">↗︎</span></a>
+    <div class="listing-card__body">
+        <p class="eyebrow">Ferrari</p>
+        <h3><a href="car-ferrari-812-superfast-atelier-new-york-2018.html">812 Superfast Atelier New York</a></h3>
+        <p class="listing-card__facts"><span class="lc-i18n" data-i18n="t.first_registration_short">Первая рег.</span> 2018</p>
+        <div class="listing-card__bottom"><span class="price" data-i18n="t.price_request">Цена по запросу</span><a class="text-link" href="car-ferrari-812-superfast-atelier-new-york-2018.html"><span class="lc-i18n" data-i18n="t.details">Подробнее</span><span aria-hidden="true">↗︎</span></a></div>
+        
+    </div>
+</article><article class="listing-card listing-card--vehicle" data-brand="Ferrari" data-model="F12berlinetta" data-year="2014" data-availability="available" data-sortyear="2014" data-body="coupe" data-reg_status="known" data-text="ferrari f12berlinetta f12berlinetta  ferrari f12berlinetta, 2014 год. ferrari f12berlinetta, baujahr 2014. ferrari f12berlinetta, model year 2014.">
+    <a class="listing-card__media" href="car-ferrari-f12berlinetta-2014.html" aria-label="F12berlinetta"><img src="assets/fotos/ferrari-f12berlinetta-2014-card.webp" width="760" height="428" alt="" decoding="async" loading="lazy"><span class="status status--available" data-i18n="t.available">В наличии</span><span class="media-arrow" aria-hidden="true">↗︎</span></a>
+    <div class="listing-card__body">
+        <p class="eyebrow">Ferrari</p>
+        <h3><a href="car-ferrari-f12berlinetta-2014.html">F12berlinetta</a></h3>
+        <p class="listing-card__facts"><span class="lc-i18n" data-i18n="t.first_registration_short">Первая рег.</span> 2014</p>
+        <div class="listing-card__bottom"><span class="price" data-i18n="t.price_request">Цена по запросу</span><a class="text-link" href="car-ferrari-f12berlinetta-2014.html"><span class="lc-i18n" data-i18n="t.details">Подробнее</span><span aria-hidden="true">↗︎</span></a></div>
+        
+    </div>
+</article><article class="listing-card listing-card--vehicle" data-brand="Ferrari" data-model="F12berlinetta" data-year="2015" data-availability="available" data-sortyear="2015" data-body="coupe" data-reg_status="known" data-text="ferrari f12berlinetta f12berlinetta  ferrari f12berlinetta, 2015 год. ferrari f12berlinetta, baujahr 2015. ferrari f12berlinetta, model year 2015.">
+    <a class="listing-card__media" href="car-ferrari-f12berlinetta-2015.html" aria-label="F12berlinetta"><img src="assets/fotos/ferrari-f12berlinetta-2015-card.webp" width="760" height="428" alt="" decoding="async" loading="lazy"><span class="status status--available" data-i18n="t.available">В наличии</span><span class="media-arrow" aria-hidden="true">↗︎</span></a>
+    <div class="listing-card__body">
+        <p class="eyebrow">Ferrari</p>
+        <h3><a href="car-ferrari-f12berlinetta-2015.html">F12berlinetta</a></h3>
+        <p class="listing-card__facts"><span class="lc-i18n" data-i18n="t.first_registration_short">Первая рег.</span> 2015</p>
+        <div class="listing-card__bottom"><span class="price" data-i18n="t.price_request">Цена по запросу</span><a class="text-link" href="car-ferrari-f12berlinetta-2015.html"><span class="lc-i18n" data-i18n="t.details">Подробнее</span><span aria-hidden="true">↗︎</span></a></div>
+        
+    </div>
+</article><article class="listing-card listing-card--vehicle" data-brand="Ferrari" data-model="F12berlinetta" data-year="2015" data-availability="available" data-sortyear="2015" data-body="coupe" data-reg_status="known" data-text="ferrari f12berlinetta f12berlinetta  ferrari f12berlinetta, 2015 год. цвет кузова: чёрный. ferrari f12berlinetta, baujahr 2015. außenfarbe schwarz. ferrari f12berlinetta, model year 2015. exterior black.">
+    <a class="listing-card__media" href="car-ferrari-f12berlinetta-2015-black.html" aria-label="F12berlinetta"><img src="assets/fotos/ferrari-f12berlinetta-2015-black-card.webp" width="760" height="428" alt="" decoding="async" loading="lazy"><span class="status status--available" data-i18n="t.available">В наличии</span><span class="media-arrow" aria-hidden="true">↗︎</span></a>
+    <div class="listing-card__body">
+        <p class="eyebrow">Ferrari</p>
+        <h3><a href="car-ferrari-f12berlinetta-2015-black.html">F12berlinetta</a></h3>
+        <p class="listing-card__facts"><span class="lc-i18n" data-i18n="t.first_registration_short">Первая рег.</span> 2015</p>
+        <div class="listing-card__bottom"><span class="price" data-i18n="t.price_request">Цена по запросу</span><a class="text-link" href="car-ferrari-f12berlinetta-2015-black.html"><span class="lc-i18n" data-i18n="t.details">Подробнее</span><span aria-hidden="true">↗︎</span></a></div>
+        
+    </div>
+</article><article class="listing-card listing-card--vehicle" data-brand="Ferrari" data-model="F12berlinetta" data-year="2017" data-availability="available" data-sortyear="2017" data-body="coupe" data-reg_status="known" data-text="ferrari f12berlinetta f12berlinetta  ferrari f12berlinetta, 2017 год. цвет кузова: чёрный. ferrari f12berlinetta, baujahr 2017. außenfarbe schwarz. ferrari f12berlinetta, model year 2017. exterior black.">
+    <a class="listing-card__media" href="car-ferrari-f12berlinetta-2017-black.html" aria-label="F12berlinetta"><img src="assets/fotos/ferrari-f12berlinetta-2017-black-card.webp" width="760" height="428" alt="" decoding="async" loading="lazy"><span class="status status--available" data-i18n="t.available">В наличии</span><span class="media-arrow" aria-hidden="true">↗︎</span></a>
+    <div class="listing-card__body">
+        <p class="eyebrow">Ferrari</p>
+        <h3><a href="car-ferrari-f12berlinetta-2017-black.html">F12berlinetta</a></h3>
+        <p class="listing-card__facts"><span class="lc-i18n" data-i18n="t.first_registration_short">Первая рег.</span> 2017</p>
+        <div class="listing-card__bottom"><span class="price" data-i18n="t.price_request">Цена по запросу</span><a class="text-link" href="car-ferrari-f12berlinetta-2017-black.html"><span class="lc-i18n" data-i18n="t.details">Подробнее</span><span aria-hidden="true">↗︎</span></a></div>
+        
+    </div>
+</article><article class="listing-card listing-card--vehicle" data-brand="Ferrari" data-model="F12berlinetta" data-year="2017" data-availability="available" data-sortyear="2017" data-body="coupe" data-reg_status="known" data-text="ferrari f12berlinetta f12berlinetta  ferrari f12berlinetta, 2017 год. цвет кузова: фиолетовый. ferrari f12berlinetta, baujahr 2017. außenfarbe violett. ferrari f12berlinetta, model year 2017. exterior purple.">
+    <a class="listing-card__media" href="car-ferrari-f12berlinetta-2017-purple.html" aria-label="F12berlinetta"><img src="assets/fotos/ferrari-f12berlinetta-2017-purple-card.webp" width="760" height="428" alt="" decoding="async" loading="lazy"><span class="status status--available" data-i18n="t.available">В наличии</span><span class="media-arrow" aria-hidden="true">↗︎</span></a>
+    <div class="listing-card__body">
+        <p class="eyebrow">Ferrari</p>
+        <h3><a href="car-ferrari-f12berlinetta-2017-purple.html">F12berlinetta</a></h3>
+        <p class="listing-card__facts"><span class="lc-i18n" data-i18n="t.first_registration_short">Первая рег.</span> 2017</p>
+        <div class="listing-card__bottom"><span class="price" data-i18n="t.price_request">Цена по запросу</span><a class="text-link" href="car-ferrari-f12berlinetta-2017-purple.html"><span class="lc-i18n" data-i18n="t.details">Подробнее</span><span aria-hidden="true">↗︎</span></a></div>
+        
+    </div>
+</article><article class="listing-card listing-card--vehicle" data-brand="Ferrari" data-model="F430 F1 Spider" data-year="2006" data-availability="available" data-sortyear="2006" data-body="convertible" data-reg_status="known" data-text="ferrari f430 f1 spider f430 f1 spider  ferrari f430 f1 spider, 2006 год. цвет кузова: чёрный. ferrari f430 f1 spider, baujahr 2006. außenfarbe schwarz. ferrari f430 f1 spider, model year 2006. exterior black.">
+    <a class="listing-card__media" href="car-ferrari-f430-f1-spider-2006-black.html" aria-label="F430 F1 Spider"><img src="assets/fotos/ferrari-f430-f1-spider-2006-black-card.webp" width="760" height="428" alt="" decoding="async" loading="lazy"><span class="status status--available" data-i18n="t.available">В наличии</span><span class="media-arrow" aria-hidden="true">↗︎</span></a>
+    <div class="listing-card__body">
+        <p class="eyebrow">Ferrari</p>
+        <h3><a href="car-ferrari-f430-f1-spider-2006-black.html">F430 F1 Spider</a></h3>
+        <p class="listing-card__facts"><span class="lc-i18n" data-i18n="t.first_registration_short">Первая рег.</span> 2006</p>
+        <div class="listing-card__bottom"><span class="price" data-i18n="t.price_request">Цена по запросу</span><a class="text-link" href="car-ferrari-f430-f1-spider-2006-black.html"><span class="lc-i18n" data-i18n="t.details">Подробнее</span><span aria-hidden="true">↗︎</span></a></div>
+        
+    </div>
+</article><article class="listing-card listing-card--vehicle" data-brand="Ferrari" data-model="F8 Spider" data-year="2021" data-availability="available" data-sortyear="2021" data-body="convertible" data-reg_status="known" data-text="ferrari f8 spider f8 spider  ferrari f8 spider, 2021 год. цвет кузова: белый. ferrari f8 spider, baujahr 2021. außenfarbe weiß. ferrari f8 spider, model year 2021. exterior white.">
+    <a class="listing-card__media" href="car-ferrari-f8-spider-2021-white.html" aria-label="F8 Spider"><img src="assets/fotos/ferrari-f8-spider-2021-white-card.webp" width="760" height="428" alt="" decoding="async" loading="lazy"><span class="status status--available" data-i18n="t.available">В наличии</span><span class="media-arrow" aria-hidden="true">↗︎</span></a>
+    <div class="listing-card__body">
+        <p class="eyebrow">Ferrari</p>
+        <h3><a href="car-ferrari-f8-spider-2021-white.html">F8 Spider</a></h3>
+        <p class="listing-card__facts"><span class="lc-i18n" data-i18n="t.first_registration_short">Первая рег.</span> 2021</p>
+        <div class="listing-card__bottom"><span class="price" data-i18n="t.price_request">Цена по запросу</span><a class="text-link" href="car-ferrari-f8-spider-2021-white.html"><span class="lc-i18n" data-i18n="t.details">Подробнее</span><span aria-hidden="true">↗︎</span></a></div>
+        
+    </div>
+</article><article class="listing-card listing-card--vehicle" data-brand="Ferrari" data-model="F8 Spider Tailor Made" data-year="2022" data-availability="available" data-sortyear="2022" data-body="convertible" data-reg_status="known" data-text="ferrari f8 spider tailor made f8 spider tailor made  ferrari f8 spider tailor made, 2022 год. цвет кузова: тёмно-синий. ferrari f8 spider tailor made, baujahr 2022. außenfarbe dunkelblau. ferrari f8 spider tailor made, model year 2022. exterior navy.">
+    <a class="listing-card__media" href="car-ferrari-f8-spider-tailor-made-2022-navy.html" aria-label="F8 Spider Tailor Made"><img src="assets/fotos/ferrari-f8-spider-tailor-made-2022-navy-card.webp" width="760" height="428" alt="" decoding="async" loading="lazy"><span class="status status--available" data-i18n="t.available">В наличии</span><span class="media-arrow" aria-hidden="true">↗︎</span></a>
+    <div class="listing-card__body">
+        <p class="eyebrow">Ferrari</p>
+        <h3><a href="car-ferrari-f8-spider-tailor-made-2022-navy.html">F8 Spider Tailor Made</a></h3>
+        <p class="listing-card__facts"><span class="lc-i18n" data-i18n="t.first_registration_short">Первая рег.</span> 2022</p>
+        <div class="listing-card__bottom"><span class="price" data-i18n="t.price_request">Цена по запросу</span><a class="text-link" href="car-ferrari-f8-spider-tailor-made-2022-navy.html"><span class="lc-i18n" data-i18n="t.details">Подробнее</span><span aria-hidden="true">↗︎</span></a></div>
+        
+    </div>
+</article><article class="listing-card listing-card--vehicle" data-brand="Ferrari" data-model="F8 Tributo" data-year="2021" data-availability="available" data-sortyear="2021" data-body="coupe" data-reg_status="known" data-text="ferrari f8 tributo f8 tributo  ferrari f8 tributo, 2021 год. цвет кузова: красный. ferrari f8 tributo, baujahr 2021. außenfarbe rot. ferrari f8 tributo, model year 2021. exterior red.">
+    <a class="listing-card__media" href="car-ferrari-f8-tributo-2021-red.html" aria-label="F8 Tributo"><img src="assets/fotos/ferrari-f8-tributo-2021-red-card.webp" width="760" height="428" alt="" decoding="async" loading="lazy"><span class="status status--available" data-i18n="t.available">В наличии</span><span class="media-arrow" aria-hidden="true">↗︎</span></a>
+    <div class="listing-card__body">
+        <p class="eyebrow">Ferrari</p>
+        <h3><a href="car-ferrari-f8-tributo-2021-red.html">F8 Tributo</a></h3>
+        <p class="listing-card__facts"><span class="lc-i18n" data-i18n="t.first_registration_short">Первая рег.</span> 2021</p>
+        <div class="listing-card__bottom"><span class="price" data-i18n="t.price_request">Цена по запросу</span><a class="text-link" href="car-ferrari-f8-tributo-2021-red.html"><span class="lc-i18n" data-i18n="t.details">Подробнее</span><span aria-hidden="true">↗︎</span></a></div>
+        
+    </div>
+</article><article class="listing-card listing-card--vehicle" data-brand="Ferrari" data-model="F8 Tributo" data-year="2022" data-availability="available" data-sortyear="2022" data-body="coupe" data-reg_status="known" data-text="ferrari f8 tributo f8 tributo  ferrari f8 tributo, 2022 год. цвет кузова: тёмный зелёный. ferrari f8 tributo, baujahr 2022. außenfarbe dunkel grün. ferrari f8 tributo, model year 2022. exterior dark green.">
+    <a class="listing-card__media" href="car-ferrari-f8-tributo-2022-dark-green.html" aria-label="F8 Tributo"><img src="assets/fotos/ferrari-f8-tributo-2022-dark-green-card.webp" width="760" height="428" alt="" decoding="async" loading="lazy"><span class="status status--available" data-i18n="t.available">В наличии</span><span class="media-arrow" aria-hidden="true">↗︎</span></a>
+    <div class="listing-card__body">
+        <p class="eyebrow">Ferrari</p>
+        <h3><a href="car-ferrari-f8-tributo-2022-dark-green.html">F8 Tributo</a></h3>
+        <p class="listing-card__facts"><span class="lc-i18n" data-i18n="t.first_registration_short">Первая рег.</span> 2022</p>
+        <div class="listing-card__bottom"><span class="price" data-i18n="t.price_request">Цена по запросу</span><a class="text-link" href="car-ferrari-f8-tributo-2022-dark-green.html"><span class="lc-i18n" data-i18n="t.details">Подробнее</span><span aria-hidden="true">↗︎</span></a></div>
+        
+    </div>
+</article><article class="listing-card listing-card--vehicle" data-brand="Ferrari" data-model="Purosangue" data-year="2025" data-availability="available" data-sortyear="2025" data-body="suv" data-reg_status="known" data-text="ferrari purosangue purosangue  ferrari purosangue, 2025 год. цвет кузова: тёмный тёмно-синий. ferrari purosangue, baujahr 2025. außenfarbe dunkel dunkelblau. ferrari purosangue, model year 2025. exterior dark navy.">
+    <a class="listing-card__media" href="car-ferrari-purosangue-2025-dark-navy.html" aria-label="Purosangue"><img src="assets/fotos/ferrari-purosangue-2025-dark-navy-card.webp" width="760" height="428" alt="" decoding="async" loading="lazy"><span class="status status--available" data-i18n="t.available">В наличии</span><span class="media-arrow" aria-hidden="true">↗︎</span></a>
+    <div class="listing-card__body">
+        <p class="eyebrow">Ferrari</p>
+        <h3><a href="car-ferrari-purosangue-2025-dark-navy.html">Purosangue</a></h3>
+        <p class="listing-card__facts"><span class="lc-i18n" data-i18n="t.first_registration_short">Первая рег.</span> 2025</p>
+        <div class="listing-card__bottom"><span class="price" data-i18n="t.price_request">Цена по запросу</span><a class="text-link" href="car-ferrari-purosangue-2025-dark-navy.html"><span class="lc-i18n" data-i18n="t.details">Подробнее</span><span aria-hidden="true">↗︎</span></a></div>
+        
+    </div>
+</article><article class="listing-card listing-card--vehicle" data-brand="Ferrari" data-model="SF90 Spider" data-year="2024" data-availability="available" data-sortyear="2024" data-body="convertible" data-reg_status="known" data-text="ferrari sf90 spider sf90 spider  ferrari sf90 spider, 2024 год. цвет кузова: графитовый серый. ferrari sf90 spider, baujahr 2024. außenfarbe graphit grau. ferrari sf90 spider, model year 2024. exterior graphite grey.">
+    <a class="listing-card__media" href="car-ferrari-sf90-spider-2024-graphite-gray.html" aria-label="SF90 Spider"><img src="assets/fotos/ferrari-sf90-spider-2024-graphite-gray-card.webp" width="760" height="428" alt="" decoding="async" loading="lazy"><span class="status status--available" data-i18n="t.available">В наличии</span><span class="media-arrow" aria-hidden="true">↗︎</span></a>
+    <div class="listing-card__body">
+        <p class="eyebrow">Ferrari</p>
+        <h3><a href="car-ferrari-sf90-spider-2024-graphite-gray.html">SF90 Spider</a></h3>
+        <p class="listing-card__facts"><span class="lc-i18n" data-i18n="t.first_registration_short">Первая рег.</span> 2024</p>
+        <div class="listing-card__bottom"><span class="price" data-i18n="t.price_request">Цена по запросу</span><a class="text-link" href="car-ferrari-sf90-spider-2024-graphite-gray.html"><span class="lc-i18n" data-i18n="t.details">Подробнее</span><span aria-hidden="true">↗︎</span></a></div>
+        
+    </div>
+</article><article class="listing-card listing-card--vehicle" data-brand="Ford" data-model="GT" data-year="2005" data-availability="available" data-sortyear="2005" data-body="coupe" data-reg_status="known" data-text="ford gt gt  ford gt, 2005 год. цвет кузова: красный белый. ford gt, baujahr 2005. außenfarbe rot weiß. ford gt, model year 2005. exterior red white.">
+    <a class="listing-card__media" href="car-ford-gt-2005-red-white.html" aria-label="GT"><img src="assets/fotos/ford-gt-2005-red-white-card.webp" width="760" height="428" alt="" decoding="async" loading="lazy"><span class="status status--available" data-i18n="t.available">В наличии</span><span class="media-arrow" aria-hidden="true">↗︎</span></a>
+    <div class="listing-card__body">
+        <p class="eyebrow">Ford</p>
+        <h3><a href="car-ford-gt-2005-red-white.html">GT</a></h3>
+        <p class="listing-card__facts"><span class="lc-i18n" data-i18n="t.first_registration_short">Первая рег.</span> 2005</p>
+        <div class="listing-card__bottom"><span class="price" data-i18n="t.price_request">Цена по запросу</span><a class="text-link" href="car-ford-gt-2005-red-white.html"><span class="lc-i18n" data-i18n="t.details">Подробнее</span><span aria-hidden="true">↗︎</span></a></div>
+        
+    </div>
+</article><article class="listing-card listing-card--vehicle" data-brand="Ford" data-model="GT" data-year="2022" data-availability="available" data-sortyear="2022" data-body="coupe" data-reg_status="known" data-text="ford gt gt  ford gt, 2022 год. цвет кузова: белый зелёный. ford gt, baujahr 2022. außenfarbe weiß grün. ford gt, model year 2022. exterior white green.">
+    <a class="listing-card__media" href="car-ford-gt-2022-white-green.html" aria-label="GT"><img src="assets/fotos/ford-gt-2022-white-green-card.webp" width="760" height="428" alt="" decoding="async" loading="lazy"><span class="status status--available" data-i18n="t.available">В наличии</span><span class="media-arrow" aria-hidden="true">↗︎</span></a>
+    <div class="listing-card__body">
+        <p class="eyebrow">Ford</p>
+        <h3><a href="car-ford-gt-2022-white-green.html">GT</a></h3>
+        <p class="listing-card__facts"><span class="lc-i18n" data-i18n="t.first_registration_short">Первая рег.</span> 2022</p>
+        <div class="listing-card__bottom"><span class="price" data-i18n="t.price_request">Цена по запросу</span><a class="text-link" href="car-ford-gt-2022-white-green.html"><span class="lc-i18n" data-i18n="t.details">Подробнее</span><span aria-hidden="true">↗︎</span></a></div>
+        
+    </div>
+</article><article class="listing-card listing-card--vehicle" data-brand="Ford" data-model="Mustang GTD" data-year="2026" data-availability="available" data-sortyear="2026" data-body="coupe" data-reg_status="known" data-text="ford mustang gtd mustang gtd  ford mustang gtd, 2026 год. цвет кузова: металлик зелёный. ford mustang gtd, baujahr 2026. außenfarbe metallic grün. ford mustang gtd, model year 2026. exterior metallic green.">
+    <a class="listing-card__media" href="car-ford-mustang-gtd-2026-metallic-green.html" aria-label="Mustang GTD"><img src="assets/fotos/ford-mustang-gtd-2026-metallic-green-card.webp" width="760" height="428" alt="" decoding="async" loading="lazy"><span class="status status--available" data-i18n="t.available">В наличии</span><span class="media-arrow" aria-hidden="true">↗︎</span></a>
+    <div class="listing-card__body">
+        <p class="eyebrow">Ford</p>
+        <h3><a href="car-ford-mustang-gtd-2026-metallic-green.html">Mustang GTD</a></h3>
+        <p class="listing-card__facts"><span class="lc-i18n" data-i18n="t.first_registration_short">Первая рег.</span> 2026</p>
+        <div class="listing-card__bottom"><span class="price" data-i18n="t.price_request">Цена по запросу</span><a class="text-link" href="car-ford-mustang-gtd-2026-metallic-green.html"><span class="lc-i18n" data-i18n="t.details">Подробнее</span><span aria-hidden="true">↗︎</span></a></div>
+        
+    </div>
+</article><article class="listing-card listing-card--vehicle" data-brand="Lamborghini" data-model="Aventador LP 750 4 SV" data-year="2016" data-availability="available" data-sortyear="2016" data-body="coupe" data-reg_status="known" data-text="lamborghini aventador lp 750 4 sv aventador lp 750 4 sv  lamborghini aventador lp 750 4 sv, 2016 год. цвет кузова: лаймовый зелёный. lamborghini aventador lp 750 4 sv, baujahr 2016. außenfarbe limette grün. lamborghini aventador lp 750 4 sv, model year 2016. exterior lime green.">
+    <a class="listing-card__media" href="car-lamborghini-aventador-lp-750-4-sv-2016-lime-green.html" aria-label="Aventador LP 750 4 SV"><img src="assets/fotos/lamborghini-aventador-lp-750-4-sv-2016-lime-green-card.webp" width="760" height="428" alt="" decoding="async" loading="lazy"><span class="status status--available" data-i18n="t.available">В наличии</span><span class="media-arrow" aria-hidden="true">↗︎</span></a>
+    <div class="listing-card__body">
+        <p class="eyebrow">Lamborghini</p>
+        <h3><a href="car-lamborghini-aventador-lp-750-4-sv-2016-lime-green.html">Aventador LP 750 4 SV</a></h3>
+        <p class="listing-card__facts"><span class="lc-i18n" data-i18n="t.first_registration_short">Первая рег.</span> 2016</p>
+        <div class="listing-card__bottom"><span class="price" data-i18n="t.price_request">Цена по запросу</span><a class="text-link" href="car-lamborghini-aventador-lp-750-4-sv-2016-lime-green.html"><span class="lc-i18n" data-i18n="t.details">Подробнее</span><span aria-hidden="true">↗︎</span></a></div>
+        
+    </div>
+</article><article class="listing-card listing-card--vehicle" data-brand="Lamborghini" data-model="Aventador LP 770 4 SVJ" data-year="2020" data-availability="available" data-sortyear="2020" data-body="coupe" data-reg_status="known" data-text="lamborghini aventador lp 770 4 svj aventador lp 770 4 svj  lamborghini aventador lp 770 4 svj, 2020 год. цвет кузова: графитовый серый. lamborghini aventador lp 770 4 svj, baujahr 2020. außenfarbe graphit grau. lamborghini aventador lp 770 4 svj, model year 2020. exterior graphite grey.">
+    <a class="listing-card__media" href="car-lamborghini-aventador-lp-770-4-svj-2020-graphite-gray.html" aria-label="Aventador LP 770 4 SVJ"><img src="assets/fotos/lamborghini-aventador-lp-770-4-svj-2020-graphite-gray-card.webp" width="760" height="428" alt="" decoding="async" loading="lazy"><span class="status status--available" data-i18n="t.available">В наличии</span><span class="media-arrow" aria-hidden="true">↗︎</span></a>
+    <div class="listing-card__body">
+        <p class="eyebrow">Lamborghini</p>
+        <h3><a href="car-lamborghini-aventador-lp-770-4-svj-2020-graphite-gray.html">Aventador LP 770 4 SVJ</a></h3>
+        <p class="listing-card__facts"><span class="lc-i18n" data-i18n="t.first_registration_short">Первая рег.</span> 2020</p>
+        <div class="listing-card__bottom"><span class="price" data-i18n="t.price_request">Цена по запросу</span><a class="text-link" href="car-lamborghini-aventador-lp-770-4-svj-2020-graphite-gray.html"><span class="lc-i18n" data-i18n="t.details">Подробнее</span><span aria-hidden="true">↗︎</span></a></div>
+        
+    </div>
+</article><article class="listing-card listing-card--vehicle" data-brand="Lamborghini" data-model="Urus Graphite Capsule" data-year="2022" data-availability="available" data-sortyear="2022" data-body="suv" data-reg_status="known" data-text="lamborghini urus graphite capsule urus graphite capsule  lamborghini urus graphite capsule, 2022 год. цвет кузова: графитовый серый. lamborghini urus graphite capsule, baujahr 2022. außenfarbe graphit grau. lamborghini urus graphite capsule, model year 2022. exterior graphite grey.">
+    <a class="listing-card__media" href="car-lamborghini-urus-graphite-capsule-2022-graphite-gray.html" aria-label="Urus Graphite Capsule"><img src="assets/fotos/lamborghini-urus-graphite-capsule-2022-graphite-gray-card.webp" width="760" height="428" alt="" decoding="async" loading="lazy"><span class="status status--available" data-i18n="t.available">В наличии</span><span class="media-arrow" aria-hidden="true">↗︎</span></a>
+    <div class="listing-card__body">
+        <p class="eyebrow">Lamborghini</p>
+        <h3><a href="car-lamborghini-urus-graphite-capsule-2022-graphite-gray.html">Urus Graphite Capsule</a></h3>
+        <p class="listing-card__facts"><span class="lc-i18n" data-i18n="t.first_registration_short">Первая рег.</span> 2022</p>
+        <div class="listing-card__bottom"><span class="price" data-i18n="t.price_request">Цена по запросу</span><a class="text-link" href="car-lamborghini-urus-graphite-capsule-2022-graphite-gray.html"><span class="lc-i18n" data-i18n="t.details">Подробнее</span><span aria-hidden="true">↗︎</span></a></div>
+        
+    </div>
+</article><article class="listing-card listing-card--vehicle" data-brand="Lamborghini" data-model="Urus Performante" data-year="2024" data-availability="available" data-sortyear="2024" data-body="suv" data-reg_status="known" data-text="lamborghini urus performante urus performante  lamborghini urus performante, 2024 год. цвет кузова: синий. lamborghini urus performante, baujahr 2024. außenfarbe blau. lamborghini urus performante, model year 2024. exterior blue.">
+    <a class="listing-card__media" href="car-lamborghini-urus-performante-2024-blue.html" aria-label="Urus Performante"><img src="assets/fotos/lamborghini-urus-performante-2024-blue-card.webp" width="760" height="428" alt="" decoding="async" loading="lazy"><span class="status status--available" data-i18n="t.available">В наличии</span><span class="media-arrow" aria-hidden="true">↗︎</span></a>
+    <div class="listing-card__body">
+        <p class="eyebrow">Lamborghini</p>
+        <h3><a href="car-lamborghini-urus-performante-2024-blue.html">Urus Performante</a></h3>
+        <p class="listing-card__facts"><span class="lc-i18n" data-i18n="t.first_registration_short">Первая рег.</span> 2024</p>
+        <div class="listing-card__bottom"><span class="price" data-i18n="t.price_request">Цена по запросу</span><a class="text-link" href="car-lamborghini-urus-performante-2024-blue.html"><span class="lc-i18n" data-i18n="t.details">Подробнее</span><span aria-hidden="true">↗︎</span></a></div>
+        
+    </div>
+</article><article class="listing-card listing-card--vehicle" data-brand="Lamborghini" data-model="Urus Performante" data-year="2024" data-availability="available" data-sortyear="2024" data-body="suv" data-reg_status="known" data-text="lamborghini urus performante urus performante  lamborghini urus performante, 2024 год. цвет кузова: серый. lamborghini urus performante, baujahr 2024. außenfarbe grau. lamborghini urus performante, model year 2024. exterior grey.">
+    <a class="listing-card__media" href="car-lamborghini-urus-performante-2024-gray.html" aria-label="Urus Performante"><img src="assets/fotos/lamborghini-urus-performante-2024-gray-card.webp" width="760" height="428" alt="" decoding="async" loading="lazy"><span class="status status--available" data-i18n="t.available">В наличии</span><span class="media-arrow" aria-hidden="true">↗︎</span></a>
+    <div class="listing-card__body">
+        <p class="eyebrow">Lamborghini</p>
+        <h3><a href="car-lamborghini-urus-performante-2024-gray.html">Urus Performante</a></h3>
+        <p class="listing-card__facts"><span class="lc-i18n" data-i18n="t.first_registration_short">Первая рег.</span> 2024</p>
+        <div class="listing-card__bottom"><span class="price" data-i18n="t.price_request">Цена по запросу</span><a class="text-link" href="car-lamborghini-urus-performante-2024-gray.html"><span class="lc-i18n" data-i18n="t.details">Подробнее</span><span aria-hidden="true">↗︎</span></a></div>
+        
+    </div>
+</article><article class="listing-card listing-card--vehicle" data-brand="Lamborghini" data-model="Urus SE" data-year="2025" data-availability="available" data-sortyear="2025" data-body="suv" data-reg_status="known" data-text="lamborghini urus se urus se  lamborghini urus se, 2025 год. цвет кузова: чёрный. lamborghini urus se, baujahr 2025. außenfarbe schwarz. lamborghini urus se, model year 2025. exterior black.">
+    <a class="listing-card__media" href="car-lamborghini-urus-se-2025-black.html" aria-label="Urus SE"><img src="assets/fotos/lamborghini-urus-se-2025-black-card.webp" width="760" height="428" alt="" decoding="async" loading="lazy"><span class="status status--available" data-i18n="t.available">В наличии</span><span class="media-arrow" aria-hidden="true">↗︎</span></a>
+    <div class="listing-card__body">
+        <p class="eyebrow">Lamborghini</p>
+        <h3><a href="car-lamborghini-urus-se-2025-black.html">Urus SE</a></h3>
+        <p class="listing-card__facts"><span class="lc-i18n" data-i18n="t.first_registration_short">Первая рег.</span> 2025</p>
+        <div class="listing-card__bottom"><span class="price" data-i18n="t.price_request">Цена по запросу</span><a class="text-link" href="car-lamborghini-urus-se-2025-black.html"><span class="lc-i18n" data-i18n="t.details">Подробнее</span><span aria-hidden="true">↗︎</span></a></div>
+        
+    </div>
+</article><article class="listing-card listing-card--vehicle" data-brand="Maybach" data-model="S 680 Nordic Glow Edition" data-year="2025" data-availability="available" data-sortyear="2025" data-body="coupe" data-reg_status="known" data-text="maybach s 680 nordic glow edition s 680 nordic glow edition  maybach s 680 nordic glow edition, 2025 год. maybach s 680 nordic glow edition, baujahr 2025. maybach s 680 nordic glow edition, model year 2025.">
+    <a class="listing-card__media" href="car-maybach-s-680-nordic-glow-edition-2025.html" aria-label="S 680 Nordic Glow Edition"><img src="assets/fotos/maybach-s-680-nordic-glow-edition-2025-card.webp" width="760" height="428" alt="" decoding="async" loading="lazy"><span class="status status--available" data-i18n="t.available">В наличии</span><span class="media-arrow" aria-hidden="true">↗︎</span></a>
+    <div class="listing-card__body">
+        <p class="eyebrow">Maybach</p>
+        <h3><a href="car-maybach-s-680-nordic-glow-edition-2025.html">S 680 Nordic Glow Edition</a></h3>
+        <p class="listing-card__facts"><span class="lc-i18n" data-i18n="t.first_registration_short">Первая рег.</span> 2025</p>
+        <div class="listing-card__bottom"><span class="price" data-i18n="t.price_request">Цена по запросу</span><a class="text-link" href="car-maybach-s-680-nordic-glow-edition-2025.html"><span class="lc-i18n" data-i18n="t.details">Подробнее</span><span aria-hidden="true">↗︎</span></a></div>
+        
+    </div>
+</article><article class="listing-card listing-card--vehicle" data-brand="McLaren" data-model="Senna" data-year="2019" data-availability="available" data-sortyear="2019" data-body="coupe" data-reg_status="known" data-text="mclaren senna senna  mclaren senna, 2019 год. mclaren senna, baujahr 2019. mclaren senna, model year 2019.">
+    <a class="listing-card__media" href="car-mclaren-senna-2019.html" aria-label="Senna"><img src="assets/fotos/mclaren-senna-2019-card.webp" width="760" height="428" alt="" decoding="async" loading="lazy"><span class="status status--available" data-i18n="t.available">В наличии</span><span class="media-arrow" aria-hidden="true">↗︎</span></a>
+    <div class="listing-card__body">
+        <p class="eyebrow">McLaren</p>
+        <h3><a href="car-mclaren-senna-2019.html">Senna</a></h3>
+        <p class="listing-card__facts"><span class="lc-i18n" data-i18n="t.first_registration_short">Первая рег.</span> 2019</p>
+        <div class="listing-card__bottom"><span class="price" data-i18n="t.price_request">Цена по запросу</span><a class="text-link" href="car-mclaren-senna-2019.html"><span class="lc-i18n" data-i18n="t.details">Подробнее</span><span aria-hidden="true">↗︎</span></a></div>
+        
+    </div>
+</article><article class="listing-card listing-card--vehicle" data-brand="Mercedes Benz" data-model="G Class AMG G 63" data-year="2027" data-availability="available" data-sortyear="2027" data-body="suv" data-reg_status="known" data-text="mercedes benz g class amg g 63 g class amg g 63  mercedes benz g class amg g 63, 2027 год. mercedes benz g class amg g 63, baujahr 2027. mercedes benz g class amg g 63, model year 2027.">
+    <a class="listing-card__media" href="car-mercedes-benz-g-class-amg-g-63-2027.html" aria-label="G Class AMG G 63"><img src="assets/fotos/mercedes-benz-g-class-amg-g-63-2027-card.webp" width="760" height="428" alt="" decoding="async" loading="lazy"><span class="status status--available" data-i18n="t.available">В наличии</span><span class="media-arrow" aria-hidden="true">↗︎</span></a>
+    <div class="listing-card__body">
+        <p class="eyebrow">Mercedes Benz</p>
+        <h3><a href="car-mercedes-benz-g-class-amg-g-63-2027.html">G Class AMG G 63</a></h3>
+        <p class="listing-card__facts"><span class="lc-i18n" data-i18n="t.first_registration_short">Первая рег.</span> 2027</p>
+        <div class="listing-card__bottom"><span class="price" data-i18n="t.price_request">Цена по запросу</span><a class="text-link" href="car-mercedes-benz-g-class-amg-g-63-2027.html"><span class="lc-i18n" data-i18n="t.details">Подробнее</span><span aria-hidden="true">↗︎</span></a></div>
+        
+    </div>
+</article><article class="listing-card listing-card--vehicle" data-brand="Mercedes Benz" data-model="G Class AMG G 63 Mansory" data-year="2025" data-availability="available" data-sortyear="2025" data-body="suv" data-reg_status="known" data-text="mercedes benz g class amg g 63 mansory g class amg g 63 mansory  mercedes benz g class amg g 63 mansory, 2025 год. mercedes benz g class amg g 63 mansory, baujahr 2025. mercedes benz g class amg g 63 mansory, model year 2025.">
+    <a class="listing-card__media" href="car-mercedes-benz-g-class-amg-g-63-mansory-2025.html" aria-label="G Class AMG G 63 Mansory"><img src="assets/fotos/mercedes-benz-g-class-amg-g-63-mansory-2025-card.webp" width="760" height="428" alt="" decoding="async" loading="lazy"><span class="status status--available" data-i18n="t.available">В наличии</span><span class="media-arrow" aria-hidden="true">↗︎</span></a>
+    <div class="listing-card__body">
+        <p class="eyebrow">Mercedes Benz</p>
+        <h3><a href="car-mercedes-benz-g-class-amg-g-63-mansory-2025.html">G Class AMG G 63 Mansory</a></h3>
+        <p class="listing-card__facts"><span class="lc-i18n" data-i18n="t.first_registration_short">Первая рег.</span> 2025</p>
+        <div class="listing-card__bottom"><span class="price" data-i18n="t.price_request">Цена по запросу</span><a class="text-link" href="car-mercedes-benz-g-class-amg-g-63-mansory-2025.html"><span class="lc-i18n" data-i18n="t.details">Подробнее</span><span aria-hidden="true">↗︎</span></a></div>
+        
+    </div>
+</article><article class="listing-card listing-card--vehicle" data-brand="Porsche" data-model="911 GT3 RS 053" data-year="2025" data-availability="available" data-sortyear="2025" data-body="coupe" data-reg_status="known" data-text="porsche 911 gt3 rs 053 911 gt3 rs 053  porsche 911 gt3 rs 053, 2025 год. porsche 911 gt3 rs 053, baujahr 2025. porsche 911 gt3 rs 053, model year 2025.">
+    <a class="listing-card__media" href="car-porsche-911-gt3-rs-2025-053.html" aria-label="911 GT3 RS 053"><img src="assets/fotos/porsche-911-gt3-rs-2025-053-card.webp" width="760" height="428" alt="" decoding="async" loading="lazy"><span class="status status--available" data-i18n="t.available">В наличии</span><span class="media-arrow" aria-hidden="true">↗︎</span></a>
     <div class="listing-card__body">
         <p class="eyebrow">Porsche</p>
-        <h3><a href="car-porsche-taycan-turbo-s-neuwagen.html">Taycan Turbo S</a></h3>
-        <p class="listing-card__facts" data-i18n="km.18">18 км</p>
-        <div class="listing-card__bottom"><span class="price" data-i18n="m.214800">214 800 €</span><a class="text-link" href="car-porsche-taycan-turbo-s-neuwagen.html"><span class="lc-i18n" data-i18n="t.details">Подробнее</span><span aria-hidden="true">↗︎</span></a></div>
-        <p class="lc-price-note" data-i18n="x.f0655a17fd">Цена включает НДС 19 %, в счёте он выделяется отдельно.</p><p class="lc-consumption-note" data-i18n="x.636787505f">Taycan Turbo S: расход электроэнергии в смешанном цикле 20,4–22,5 кВт·ч/100 км; выбросы CO₂ в смешанном цикле 0 г/км; класс CO₂ A. Значения определены по WLTP. Цифры демонстрационные — это не официальная декларация.</p>
+        <h3><a href="car-porsche-911-gt3-rs-2025-053.html">911 GT3 RS 053</a></h3>
+        <p class="listing-card__facts"><span class="lc-i18n" data-i18n="t.first_registration_short">Первая рег.</span> 2025</p>
+        <div class="listing-card__bottom"><span class="price" data-i18n="t.price_request">Цена по запросу</span><a class="text-link" href="car-porsche-911-gt3-rs-2025-053.html"><span class="lc-i18n" data-i18n="t.details">Подробнее</span><span aria-hidden="true">↗︎</span></a></div>
+        
+    </div>
+</article><article class="listing-card listing-card--vehicle" data-brand="Porsche" data-model="911 GT3 RS 054" data-year="2025" data-availability="available" data-sortyear="2025" data-body="coupe" data-reg_status="known" data-text="porsche 911 gt3 rs 054 911 gt3 rs 054  porsche 911 gt3 rs 054, 2025 год. porsche 911 gt3 rs 054, baujahr 2025. porsche 911 gt3 rs 054, model year 2025.">
+    <a class="listing-card__media" href="car-porsche-911-gt3-rs-2025-054.html" aria-label="911 GT3 RS 054"><img src="assets/fotos/porsche-911-gt3-rs-2025-054-card.webp" width="760" height="428" alt="" decoding="async" loading="lazy"><span class="status status--available" data-i18n="t.available">В наличии</span><span class="media-arrow" aria-hidden="true">↗︎</span></a>
+    <div class="listing-card__body">
+        <p class="eyebrow">Porsche</p>
+        <h3><a href="car-porsche-911-gt3-rs-2025-054.html">911 GT3 RS 054</a></h3>
+        <p class="listing-card__facts"><span class="lc-i18n" data-i18n="t.first_registration_short">Первая рег.</span> 2025</p>
+        <div class="listing-card__bottom"><span class="price" data-i18n="t.price_request">Цена по запросу</span><a class="text-link" href="car-porsche-911-gt3-rs-2025-054.html"><span class="lc-i18n" data-i18n="t.details">Подробнее</span><span aria-hidden="true">↗︎</span></a></div>
+        
+    </div>
+</article><article class="listing-card listing-card--vehicle" data-brand="Porsche" data-model="911 GT3 RS 055" data-year="2025" data-availability="available" data-sortyear="2025" data-body="coupe" data-reg_status="known" data-text="porsche 911 gt3 rs 055 911 gt3 rs 055  porsche 911 gt3 rs 055, 2025 год. porsche 911 gt3 rs 055, baujahr 2025. porsche 911 gt3 rs 055, model year 2025.">
+    <a class="listing-card__media" href="car-porsche-911-gt3-rs-2025-055.html" aria-label="911 GT3 RS 055"><img src="assets/fotos/porsche-911-gt3-rs-2025-055-card.webp" width="760" height="428" alt="" decoding="async" loading="lazy"><span class="status status--available" data-i18n="t.available">В наличии</span><span class="media-arrow" aria-hidden="true">↗︎</span></a>
+    <div class="listing-card__body">
+        <p class="eyebrow">Porsche</p>
+        <h3><a href="car-porsche-911-gt3-rs-2025-055.html">911 GT3 RS 055</a></h3>
+        <p class="listing-card__facts"><span class="lc-i18n" data-i18n="t.first_registration_short">Первая рег.</span> 2025</p>
+        <div class="listing-card__bottom"><span class="price" data-i18n="t.price_request">Цена по запросу</span><a class="text-link" href="car-porsche-911-gt3-rs-2025-055.html"><span class="lc-i18n" data-i18n="t.details">Подробнее</span><span aria-hidden="true">↗︎</span></a></div>
+        
+    </div>
+</article><article class="listing-card listing-card--vehicle" data-brand="Porsche" data-model="911 GT3 RS 056" data-year="2025" data-availability="available" data-sortyear="2025" data-body="coupe" data-reg_status="known" data-text="porsche 911 gt3 rs 056 911 gt3 rs 056  porsche 911 gt3 rs 056, 2025 год. porsche 911 gt3 rs 056, baujahr 2025. porsche 911 gt3 rs 056, model year 2025.">
+    <a class="listing-card__media" href="car-porsche-911-gt3-rs-2025-056.html" aria-label="911 GT3 RS 056"><img src="assets/fotos/porsche-911-gt3-rs-2025-056-card.webp" width="760" height="428" alt="" decoding="async" loading="lazy"><span class="status status--available" data-i18n="t.available">В наличии</span><span class="media-arrow" aria-hidden="true">↗︎</span></a>
+    <div class="listing-card__body">
+        <p class="eyebrow">Porsche</p>
+        <h3><a href="car-porsche-911-gt3-rs-2025-056.html">911 GT3 RS 056</a></h3>
+        <p class="listing-card__facts"><span class="lc-i18n" data-i18n="t.first_registration_short">Первая рег.</span> 2025</p>
+        <div class="listing-card__bottom"><span class="price" data-i18n="t.price_request">Цена по запросу</span><a class="text-link" href="car-porsche-911-gt3-rs-2025-056.html"><span class="lc-i18n" data-i18n="t.details">Подробнее</span><span aria-hidden="true">↗︎</span></a></div>
+        
+    </div>
+</article><article class="listing-card listing-card--vehicle" data-brand="Porsche" data-model="911 Turbo S 057" data-year="2026" data-availability="available" data-sortyear="2026" data-body="coupe" data-reg_status="known" data-text="porsche 911 turbo s 057 911 turbo s 057  porsche 911 turbo s 057, 2026 год. porsche 911 turbo s 057, baujahr 2026. porsche 911 turbo s 057, model year 2026.">
+    <a class="listing-card__media" href="car-porsche-911-turbo-s-2026-057.html" aria-label="911 Turbo S 057"><img src="assets/fotos/porsche-911-turbo-s-2026-057-card.webp" width="760" height="428" alt="" decoding="async" loading="lazy"><span class="status status--available" data-i18n="t.available">В наличии</span><span class="media-arrow" aria-hidden="true">↗︎</span></a>
+    <div class="listing-card__body">
+        <p class="eyebrow">Porsche</p>
+        <h3><a href="car-porsche-911-turbo-s-2026-057.html">911 Turbo S 057</a></h3>
+        <p class="listing-card__facts"><span class="lc-i18n" data-i18n="t.first_registration_short">Первая рег.</span> 2026</p>
+        <div class="listing-card__bottom"><span class="price" data-i18n="t.price_request">Цена по запросу</span><a class="text-link" href="car-porsche-911-turbo-s-2026-057.html"><span class="lc-i18n" data-i18n="t.details">Подробнее</span><span aria-hidden="true">↗︎</span></a></div>
+        
+    </div>
+</article><article class="listing-card listing-card--vehicle" data-brand="Porsche" data-model="911 Turbo S 058" data-year="2026" data-availability="available" data-sortyear="2026" data-body="coupe" data-reg_status="known" data-text="porsche 911 turbo s 058 911 turbo s 058  porsche 911 turbo s 058, 2026 год. porsche 911 turbo s 058, baujahr 2026. porsche 911 turbo s 058, model year 2026.">
+    <a class="listing-card__media" href="car-porsche-911-turbo-s-2026-058.html" aria-label="911 Turbo S 058"><img src="assets/fotos/porsche-911-turbo-s-2026-058-card.webp" width="760" height="428" alt="" decoding="async" loading="lazy"><span class="status status--available" data-i18n="t.available">В наличии</span><span class="media-arrow" aria-hidden="true">↗︎</span></a>
+    <div class="listing-card__body">
+        <p class="eyebrow">Porsche</p>
+        <h3><a href="car-porsche-911-turbo-s-2026-058.html">911 Turbo S 058</a></h3>
+        <p class="listing-card__facts"><span class="lc-i18n" data-i18n="t.first_registration_short">Первая рег.</span> 2026</p>
+        <div class="listing-card__bottom"><span class="price" data-i18n="t.price_request">Цена по запросу</span><a class="text-link" href="car-porsche-911-turbo-s-2026-058.html"><span class="lc-i18n" data-i18n="t.details">Подробнее</span><span aria-hidden="true">↗︎</span></a></div>
+        
+    </div>
+</article><article class="listing-card listing-card--vehicle" data-brand="Range" data-model="Rover P615 SV LWB Brabus 700 B6 Armored" data-year="2025" data-availability="available" data-sortyear="2025" data-body="suv" data-reg_status="known" data-text="range rover p615 sv lwb brabus 700 b6 armored rover p615 sv lwb brabus 700 b6 armored  range rover p615 sv lwb brabus 700 b6 armored, 2025 год. range rover p615 sv lwb brabus 700 b6 armored, baujahr 2025. range rover p615 sv lwb brabus 700 b6 armored, model year 2025.">
+    <a class="listing-card__media" href="car-range-rover-p615-sv-lwb-brabus-700-b6-armored-2025.html" aria-label="Rover P615 SV LWB Brabus 700 B6 Armored"><img src="assets/fotos/range-rover-p615-sv-lwb-brabus-700-b6-armored-2025-card.webp" width="760" height="428" alt="" decoding="async" loading="lazy"><span class="status status--available" data-i18n="t.available">В наличии</span><span class="media-arrow" aria-hidden="true">↗︎</span></a>
+    <div class="listing-card__body">
+        <p class="eyebrow">Range</p>
+        <h3><a href="car-range-rover-p615-sv-lwb-brabus-700-b6-armored-2025.html">Rover P615 SV LWB Brabus 700 B6 Armored</a></h3>
+        <p class="listing-card__facts"><span class="lc-i18n" data-i18n="t.first_registration_short">Первая рег.</span> 2025</p>
+        <div class="listing-card__bottom"><span class="price" data-i18n="t.price_request">Цена по запросу</span><a class="text-link" href="car-range-rover-p615-sv-lwb-brabus-700-b6-armored-2025.html"><span class="lc-i18n" data-i18n="t.details">Подробнее</span><span aria-hidden="true">↗︎</span></a></div>
+        
+    </div>
+</article><article class="listing-card listing-card--vehicle" data-brand="Rolls Royce" data-model="Black Badge Cullinan 059" data-year="2023" data-availability="available" data-sortyear="2023" data-body="suv" data-reg_status="known" data-text="rolls royce black badge cullinan 059 black badge cullinan 059  rolls royce black badge cullinan 059, 2023 год. rolls royce black badge cullinan 059, baujahr 2023. rolls royce black badge cullinan 059, model year 2023.">
+    <a class="listing-card__media" href="car-rolls-royce-black-badge-cullinan-2023-059.html" aria-label="Black Badge Cullinan 059"><img src="assets/fotos/rolls-royce-black-badge-cullinan-2023-059-card.webp" width="760" height="428" alt="" decoding="async" loading="lazy"><span class="status status--available" data-i18n="t.available">В наличии</span><span class="media-arrow" aria-hidden="true">↗︎</span></a>
+    <div class="listing-card__body">
+        <p class="eyebrow">Rolls Royce</p>
+        <h3><a href="car-rolls-royce-black-badge-cullinan-2023-059.html">Black Badge Cullinan 059</a></h3>
+        <p class="listing-card__facts"><span class="lc-i18n" data-i18n="t.first_registration_short">Первая рег.</span> 2023</p>
+        <div class="listing-card__bottom"><span class="price" data-i18n="t.price_request">Цена по запросу</span><a class="text-link" href="car-rolls-royce-black-badge-cullinan-2023-059.html"><span class="lc-i18n" data-i18n="t.details">Подробнее</span><span aria-hidden="true">↗︎</span></a></div>
+        
+    </div>
+</article><article class="listing-card listing-card--vehicle" data-brand="Rolls Royce" data-model="Black Badge Cullinan 060" data-year="2025" data-availability="available" data-sortyear="2025" data-body="suv" data-reg_status="known" data-text="rolls royce black badge cullinan 060 black badge cullinan 060  rolls royce black badge cullinan 060, 2025 год. rolls royce black badge cullinan 060, baujahr 2025. rolls royce black badge cullinan 060, model year 2025.">
+    <a class="listing-card__media" href="car-rolls-royce-black-badge-cullinan-2025-060.html" aria-label="Black Badge Cullinan 060"><img src="assets/fotos/rolls-royce-black-badge-cullinan-2025-060-card.webp" width="760" height="428" alt="" decoding="async" loading="lazy"><span class="status status--available" data-i18n="t.available">В наличии</span><span class="media-arrow" aria-hidden="true">↗︎</span></a>
+    <div class="listing-card__body">
+        <p class="eyebrow">Rolls Royce</p>
+        <h3><a href="car-rolls-royce-black-badge-cullinan-2025-060.html">Black Badge Cullinan 060</a></h3>
+        <p class="listing-card__facts"><span class="lc-i18n" data-i18n="t.first_registration_short">Первая рег.</span> 2025</p>
+        <div class="listing-card__bottom"><span class="price" data-i18n="t.price_request">Цена по запросу</span><a class="text-link" href="car-rolls-royce-black-badge-cullinan-2025-060.html"><span class="lc-i18n" data-i18n="t.details">Подробнее</span><span aria-hidden="true">↗︎</span></a></div>
+        
+    </div>
+</article><article class="listing-card listing-card--vehicle" data-brand="Rolls Royce" data-model="Black Badge Cullinan 061" data-year="2027" data-availability="available" data-sortyear="2027" data-body="suv" data-reg_status="known" data-text="rolls royce black badge cullinan 061 black badge cullinan 061  rolls royce black badge cullinan 061, 2027 год. rolls royce black badge cullinan 061, baujahr 2027. rolls royce black badge cullinan 061, model year 2027.">
+    <a class="listing-card__media" href="car-rolls-royce-black-badge-cullinan-2027-061.html" aria-label="Black Badge Cullinan 061"><img src="assets/fotos/rolls-royce-black-badge-cullinan-2027-061-card.webp" width="760" height="428" alt="" decoding="async" loading="lazy"><span class="status status--available" data-i18n="t.available">В наличии</span><span class="media-arrow" aria-hidden="true">↗︎</span></a>
+    <div class="listing-card__body">
+        <p class="eyebrow">Rolls Royce</p>
+        <h3><a href="car-rolls-royce-black-badge-cullinan-2027-061.html">Black Badge Cullinan 061</a></h3>
+        <p class="listing-card__facts"><span class="lc-i18n" data-i18n="t.first_registration_short">Первая рег.</span> 2027</p>
+        <div class="listing-card__bottom"><span class="price" data-i18n="t.price_request">Цена по запросу</span><a class="text-link" href="car-rolls-royce-black-badge-cullinan-2027-061.html"><span class="lc-i18n" data-i18n="t.details">Подробнее</span><span aria-hidden="true">↗︎</span></a></div>
+        
+    </div>
+</article><article class="listing-card listing-card--vehicle" data-brand="Rolls Royce" data-model="Cullinan Mansory 063" data-year="2026" data-availability="available" data-sortyear="2026" data-body="suv" data-reg_status="known" data-text="rolls royce cullinan mansory 063 cullinan mansory 063  rolls royce cullinan mansory 063, 2026 год. rolls royce cullinan mansory 063, baujahr 2026. rolls royce cullinan mansory 063, model year 2026.">
+    <a class="listing-card__media" href="car-rolls-royce-cullinan-mansory-2026-063.html" aria-label="Cullinan Mansory 063"><img src="assets/fotos/rolls-royce-cullinan-mansory-2026-063-card.webp" width="760" height="428" alt="" decoding="async" loading="lazy"><span class="status status--available" data-i18n="t.available">В наличии</span><span class="media-arrow" aria-hidden="true">↗︎</span></a>
+    <div class="listing-card__body">
+        <p class="eyebrow">Rolls Royce</p>
+        <h3><a href="car-rolls-royce-cullinan-mansory-2026-063.html">Cullinan Mansory 063</a></h3>
+        <p class="listing-card__facts"><span class="lc-i18n" data-i18n="t.first_registration_short">Первая рег.</span> 2026</p>
+        <div class="listing-card__bottom"><span class="price" data-i18n="t.price_request">Цена по запросу</span><a class="text-link" href="car-rolls-royce-cullinan-mansory-2026-063.html"><span class="lc-i18n" data-i18n="t.details">Подробнее</span><span aria-hidden="true">↗︎</span></a></div>
+        
+    </div>
+</article><article class="listing-card listing-card--vehicle" data-brand="Rolls Royce" data-model="Dawn 064" data-year="2016" data-availability="available" data-sortyear="2016" data-body="coupe" data-reg_status="known" data-text="rolls royce dawn 064 dawn 064  rolls royce dawn 064, 2016 год. rolls royce dawn 064, baujahr 2016. rolls royce dawn 064, model year 2016.">
+    <a class="listing-card__media" href="car-rolls-royce-dawn-2016-064.html" aria-label="Dawn 064"><img src="assets/fotos/rolls-royce-dawn-2016-064-card.webp" width="760" height="428" alt="" decoding="async" loading="lazy"><span class="status status--available" data-i18n="t.available">В наличии</span><span class="media-arrow" aria-hidden="true">↗︎</span></a>
+    <div class="listing-card__body">
+        <p class="eyebrow">Rolls Royce</p>
+        <h3><a href="car-rolls-royce-dawn-2016-064.html">Dawn 064</a></h3>
+        <p class="listing-card__facts"><span class="lc-i18n" data-i18n="t.first_registration_short">Первая рег.</span> 2016</p>
+        <div class="listing-card__bottom"><span class="price" data-i18n="t.price_request">Цена по запросу</span><a class="text-link" href="car-rolls-royce-dawn-2016-064.html"><span class="lc-i18n" data-i18n="t.details">Подробнее</span><span aria-hidden="true">↗︎</span></a></div>
+        
+    </div>
+</article><article class="listing-card listing-card--vehicle" data-brand="Rolls Royce" data-model="Dawn 065" data-year="2021" data-availability="available" data-sortyear="2021" data-body="coupe" data-reg_status="known" data-text="rolls royce dawn 065 dawn 065  rolls royce dawn 065, 2021 год. rolls royce dawn 065, baujahr 2021. rolls royce dawn 065, model year 2021.">
+    <a class="listing-card__media" href="car-rolls-royce-dawn-2021-065.html" aria-label="Dawn 065"><img src="assets/fotos/rolls-royce-dawn-2021-065-card.webp" width="760" height="428" alt="" decoding="async" loading="lazy"><span class="status status--available" data-i18n="t.available">В наличии</span><span class="media-arrow" aria-hidden="true">↗︎</span></a>
+    <div class="listing-card__body">
+        <p class="eyebrow">Rolls Royce</p>
+        <h3><a href="car-rolls-royce-dawn-2021-065.html">Dawn 065</a></h3>
+        <p class="listing-card__facts"><span class="lc-i18n" data-i18n="t.first_registration_short">Первая рег.</span> 2021</p>
+        <div class="listing-card__bottom"><span class="price" data-i18n="t.price_request">Цена по запросу</span><a class="text-link" href="car-rolls-royce-dawn-2021-065.html"><span class="lc-i18n" data-i18n="t.details">Подробнее</span><span aria-hidden="true">↗︎</span></a></div>
+        
+    </div>
+</article><article class="listing-card listing-card--vehicle" data-brand="Rolls Royce" data-model="Dawn Mansory 066" data-year="2019" data-availability="available" data-sortyear="2019" data-body="coupe" data-reg_status="known" data-text="rolls royce dawn mansory 066 dawn mansory 066  rolls royce dawn mansory 066, 2019 год. rolls royce dawn mansory 066, baujahr 2019. rolls royce dawn mansory 066, model year 2019.">
+    <a class="listing-card__media" href="car-rolls-royce-dawn-mansory-2019-066.html" aria-label="Dawn Mansory 066"><img src="assets/fotos/rolls-royce-dawn-mansory-2019-066-card.webp" width="760" height="428" alt="" decoding="async" loading="lazy"><span class="status status--available" data-i18n="t.available">В наличии</span><span class="media-arrow" aria-hidden="true">↗︎</span></a>
+    <div class="listing-card__body">
+        <p class="eyebrow">Rolls Royce</p>
+        <h3><a href="car-rolls-royce-dawn-mansory-2019-066.html">Dawn Mansory 066</a></h3>
+        <p class="listing-card__facts"><span class="lc-i18n" data-i18n="t.first_registration_short">Первая рег.</span> 2019</p>
+        <div class="listing-card__bottom"><span class="price" data-i18n="t.price_request">Цена по запросу</span><a class="text-link" href="car-rolls-royce-dawn-mansory-2019-066.html"><span class="lc-i18n" data-i18n="t.details">Подробнее</span><span aria-hidden="true">↗︎</span></a></div>
+        
+    </div>
+</article><article class="listing-card listing-card--vehicle" data-brand="Rolls Royce" data-model="Phantom 067" data-year="2026" data-availability="available" data-sortyear="2026" data-body="coupe" data-reg_status="known" data-text="rolls royce phantom 067 phantom 067  rolls royce phantom 067, 2026 год. rolls royce phantom 067, baujahr 2026. rolls royce phantom 067, model year 2026.">
+    <a class="listing-card__media" href="car-rolls-royce-phantom-2026-067.html" aria-label="Phantom 067"><img src="assets/fotos/rolls-royce-phantom-2026-067-card.webp" width="760" height="428" alt="" decoding="async" loading="lazy"><span class="status status--available" data-i18n="t.available">В наличии</span><span class="media-arrow" aria-hidden="true">↗︎</span></a>
+    <div class="listing-card__body">
+        <p class="eyebrow">Rolls Royce</p>
+        <h3><a href="car-rolls-royce-phantom-2026-067.html">Phantom 067</a></h3>
+        <p class="listing-card__facts"><span class="lc-i18n" data-i18n="t.first_registration_short">Первая рег.</span> 2026</p>
+        <div class="listing-card__bottom"><span class="price" data-i18n="t.price_request">Цена по запросу</span><a class="text-link" href="car-rolls-royce-phantom-2026-067.html"><span class="lc-i18n" data-i18n="t.details">Подробнее</span><span aria-hidden="true">↗︎</span></a></div>
+        
     </div>
 </article></div>
             <div class="empty-state" data-empty hidden><span class="empty-symbol" aria-hidden="true">∅</span><h2 data-i18n="t.no_results">На этот раз совпадений нет.</h2><p data-i18n="t.no_results_text">Попробуйте расширить поиск или сбросить фильтры.</p><a class="button button--outline" href="cars.html" data-clear data-i18n="t.clear">Сбросить всё</a></div>
@@ -98,12 +611,12 @@
 </div></section>
 <footer class="site-footer">
     <div class="container footer-top">
-        <div><a class="wordmark" href="index.html">Vertor<span class="wordmark__dot" aria-hidden="true"></span></a><p class="footer-tagline" data-i18n="x.aff19963ef">Часы и автомобили, Мюнхен</p></div>
+        <div><a class="wordmark" href="index.html">VEKTOR<span class="wordmark__dot" aria-hidden="true"></span></a><p class="footer-tagline" data-i18n="x.aff19963ef">Часы и автомобили, Мюнхен</p></div>
         <nav aria-label="ТЕКУЩАЯ ПОДБОРКА" data-i18n-attr="aria-label=t.selection#a"><a href="watches.html" data-i18n="t.watches">Часы</a><a href="cars.html" data-i18n="t.cars">Автомобили</a><a href="request.html" data-i18n="t.request">Отправить запрос</a></nav>
-        <nav aria-label="О нас" data-i18n-attr="aria-label=t.about#a"><a href="about.html" data-i18n="t.about">О нас</a><a href="contact.html" data-i18n="t.contact">Контакты</a><a href="mailto:kontakt@vertor.example">kontakt@vertor.example</a></nav>
+        <nav aria-label="О нас" data-i18n-attr="aria-label=t.about#a"><a href="about.html" data-i18n="t.about">О нас</a><a href="contact.html" data-i18n="t.contact">Контакты</a><a href="mailto:kontakt@vektor.example">kontakt@vektor.example</a></nav>
     </div>
     <div class="container lc-company-footer"><p><a href="contact.html#company-details" data-i18n="c.company">Данные компании</a></p><a class="lc-footer-whatsapp" href="#" data-whatsapp="Здравствуйте, у меня вопрос." aria-label="WhatsApp" data-i18n-attr="data-whatsapp=wa.general.all#a"><span class="lc-whatsapp-icon" aria-hidden="true"></span><span class="lc-whatsapp-label">WhatsApp</span><span class="lc-external-arrow" aria-hidden="true">↗︎</span></a></div>
-    <div class="container footer-bottom"><span>© 2026 Vertor</span><div><a href="privacy.html" data-i18n="t.privacy">Защита данных</a><a href="cookies.html" data-i18n="t.cookies">Cookies</a><a href="legal.html" data-i18n="t.legal">Правовая информация</a><a href="info.html" data-i18n="ms.info_link">Об этой версии</a></div></div>
+    <div class="container footer-bottom"><span>© 2026 VEKTOR</span><div><a href="privacy.html" data-i18n="t.privacy">Защита данных</a><a href="cookies.html" data-i18n="t.cookies">Cookies</a><a href="legal.html" data-i18n="t.legal">Правовая информация</a><a href="info.html" data-i18n="ms.info_link">Об этой версии</a></div></div>
 </footer>
 <script src="assets/catalog.js"></script>
 <script src="assets/catalog-filters.js"></script>

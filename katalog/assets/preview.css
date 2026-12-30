@@ -5,6 +5,13 @@
 html{scroll-padding-top:86px}
 @media(max-width:860px){.header-row{min-height:64px}}
 @media(max-width:680px){.header-row{min-height:58px}.wordmark{font-size:21px}html{scroll-padding-top:70px}}
+/* Снимки автомобилей сняты в 16:9 — карточка, галерея и лента держат эту пропорцию. */
+.listing-card--vehicle .listing-card__media{aspect-ratio:16/9}
+.listing-page--vehicle .gallery-main{aspect-ratio:16/9}
+.listing-card--vehicle .listing-card__media>img,.listing-page--vehicle .gallery-main>img{object-fit:cover}
+.listing-page--vehicle .gallery-thumbs a{aspect-ratio:16/9;padding:0}
+.listing-page--vehicle .gallery-thumbs{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media(max-width:680px){.listing-card--vehicle .listing-card__media{aspect-ratio:16/9}}
 [hidden]{display:none!important}
 /* Wrapper des Sprachwechsels bleibt unsichtbar fuer das Theme-CSS. */
 span.lc-i18n{all:unset!important;display:inline!important}
