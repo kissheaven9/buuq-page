@@ -58,6 +58,8 @@ html{scroll-padding-top:86px}
    des alten Satzes (23 px Georgia ~ 16 px Versalhoehe), damit die Kopfzeile
    gleich hoch bleibt. Breite rechnet der Browser aus width/height der Datei. */
 .wordmark__sign{height:16px;width:auto;display:block;flex:0 0 auto}
+/* Der gruene Punkt neben dem Schriftzug ist weg (Olga, 31.12.2026): die Zeichnung
+   traegt sich allein, der Punkt stammte noch aus der Vorlage. */
 @media(max-width:680px){.wordmark__sign{height:14px}}
 @media(max-width:380px){.wordmark__sign{height:13px}}
 /* Luft zwischen erstem Bildschirm und den Kacheln - am Rechner, nicht nur am Telefon. */
