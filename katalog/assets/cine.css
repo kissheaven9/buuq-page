@@ -112,29 +112,20 @@
   .gate-photo img { transition: none; }
 }
 
-/* Hochkant steht der Text NICHT im Bild: der Film wechselt zwischen hellem Schauraum
-   und dunklem Innenraum, darauf braeuchte Schrift einen schweren Schleier - und im Bild
-   steht schon der Schriftzug VEKTOR. Also: Schrift oben auf Papier, Film darunter.
-   Die Hoehe des Textfeldes misst cine.js und reicht sie als --cine-panel-space durch;
-   ohne JavaScript greift der Ersatzwert. */
+/* Hochkant genauso wie quer: der Film liegt im ganzen Feld, die Schrift steht unten
+   darauf, der Schleier darunter macht sie lesbar. (Bis 31.12.2026 stand sie hochkant
+   oben auf Papier - Olga wollte dasselbe Bild wie am Rechner.) Weil der Film auch
+   helle Schauraum-Bilder hat, ist der Schleier hier kraeftiger als quer. */
 @media (max-aspect-ratio: 85/100) {
-  .cine__film, .cine__still { top: var(--cine-panel-space, clamp(240px, 34vh, 310px)); }
-  .cine__copy--shown { inset: 0 0 auto 0; height: auto; background: var(--paper); align-items: flex-start; }
-  .cine__copy--shown::before { content: none; }
-  .cine__copy--shown > .container {
-    width: calc(100% - 40px); padding-top: 26px; padding-bottom: 26px;
-    justify-content: flex-start; text-align: center;
+  .cine__copy--shown::before {
+    background: linear-gradient(to top, rgba(8,9,11,.88) 0, rgba(8,9,11,.66) 32%,
+                                rgba(8,9,11,.3) 62%, rgba(8,9,11,.12) 100%);
   }
-  .cine__copy--shown .cine__rule { background: var(--line); margin: 16px auto 14px; }
-  .cine__copy--shown .cine__line { gap: 12px; color: var(--muted); }
-  .cine__copy--shown .cine__line .fine-line { background: var(--line); }
-  .cine__copy--shown .edition { color: var(--muted); }
-  .cine__copy--shown h1 {
-    color: var(--ink); text-shadow: none;
-    font-size: clamp(32px, 8.6vw, 48px); margin: 14px auto 12px; max-width: 14ch;
-  }
-  .cine__copy--shown .cine__intro {
-    color: var(--muted); text-shadow: none;
-    font-size: 12.5px; line-height: 1.75; max-width: 30ch; margin-inline: auto;
-  }
+  .cine__copy--shown > .container { padding-bottom: 42px; }
+  .cine__copy--shown h1 { font-size: clamp(34px, 9vw, 52px); max-width: 13ch; }
+  .cine__copy--shown .cine__intro { font-size: 12.5px; line-height: 1.75; max-width: 34ch; }
+  /* Hochkant passen Zeile und Bestand nicht nebeneinander: beides untereinander,
+     der feine Strich dazwischen faellt weg. */
+  .cine__copy--shown .cine__line { display: grid; gap: 7px; justify-items: start; }
+  .cine__copy--shown .cine__line .fine-line { display: none; }
 }

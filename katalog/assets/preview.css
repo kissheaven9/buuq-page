@@ -54,6 +54,15 @@ html{scroll-padding-top:86px}
 @media(max-width:680px){
 .collection-gate .gate-photo::before{background:linear-gradient(to right,rgba(8,9,11,.82) 0%,rgba(8,9,11,.5) 46%,rgba(8,9,11,.12) 86%)}
 }
+/* Schriftzug der Marke: Zeichnung statt Georgia. Die Hoehe ist die Versalhoehe
+   des alten Satzes (23 px Georgia ~ 16 px Versalhoehe), damit die Kopfzeile
+   gleich hoch bleibt. Breite rechnet der Browser aus width/height der Datei. */
+.wordmark__sign{height:16px;width:auto;display:block;flex:0 0 auto}
+@media(max-width:680px){.wordmark__sign{height:14px}}
+@media(max-width:380px){.wordmark__sign{height:13px}}
+/* Luft zwischen erstem Bildschirm und den Kacheln - am Rechner, nicht nur am Telefon. */
+.collection-gates{padding-top:56px}
+@media(max-width:1150px){.collection-gates{padding-top:46px}}
 /* Telefon: die Baender lagen aneinander - Kacheln direkt unter dem Film, Markenleiste
    direkt an den Kacheln, Raster fast ohne Fuss. Jeder Abschnitt bekommt oben und
    unten Luft, damit man sieht, wo einer aufhoert und der naechste anfaengt. */
