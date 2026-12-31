@@ -19,6 +19,16 @@ html{scroll-padding-top:86px}
 .collection-gates--single .collection-gate{min-height:380px}
 @media(max-width:680px){.collection-gates--single .collection-gate{min-height:268px}}
 [hidden]{display:none!important}
+/* Die Kopfzeile war zu 3 % durchsichtig. Ueber dem dunklen Film schimmerte der
+   Hero-Text durch sie hindurch - auf einer ruhigen Seite sieht das nach Fehler aus. */
+.site-header{background:var(--paper)}
+/* Die Uhrenbilder tragen ihren Rahmen schon mit: quadratisch, Uhr gross und mittig,
+   eigener Hintergrund. Die Vorlage wollte sie hineinpassen und polsterte - das gab
+   graue Streifen oben und unten. */
+.listing-card--watch .listing-card__media>img{object-fit:cover;padding:0}
+/* Knopf «mehr anzeigen» unter dem Raster der Startseite. */
+.collection-more{display:flex;justify-content:center;margin-top:34px}
+@media(max-width:680px){.collection-more{margin-top:24px}}
 /* Gleiche Karte, gleiche Zeilen: Preis und Link stehen in jeder Karte unten.
    Sonst springt der Preis je nach Laenge des Modellnamens eine Zeile hoch. */
 .listing-grid>.listing-card{display:flex;flex-direction:column}
@@ -33,6 +43,26 @@ html{scroll-padding-top:86px}
 .listing-grid--home.listing-grid--vehicle{grid-template-columns:repeat(2,minmax(0,1fr))}
 .listing-grid--home.listing-grid--vehicle>.listing-card:nth-child(n+3):not([hidden]){display:block}
 .listing-grid--home.listing-grid--vehicle>.listing-card:last-child:nth-child(odd):not(:first-child):not([hidden]){display:block}
+.listing-grid--home.listing-grid--watch>.listing-card:nth-child(n+3):not([hidden]){display:block}
+.listing-grid--home.listing-grid--watch>.listing-card:last-child:nth-child(odd):not(:first-child):not([hidden]){display:block}
+}
+/* Die Autokachel traegt jetzt ein helles Schauraumfoto. Der Schleier der Vorlage
+   verlaeuft nur von unten; links, wo Titel und Zeile stehen, lag die Schrift auf
+   hellem Blech. Zusaetzlicher Schleier von links - auf der dunklen Uhrenkachel
+   faellt er nicht auf, also bleiben beide Kacheln gleich gebaut. */
+.collection-gate .gate-photo::before{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(to right,rgba(8,9,11,.74) 0%,rgba(8,9,11,.42) 40%,rgba(8,9,11,0) 76%)}
+@media(max-width:680px){
+.collection-gate .gate-photo::before{background:linear-gradient(to right,rgba(8,9,11,.82) 0%,rgba(8,9,11,.5) 46%,rgba(8,9,11,.12) 86%)}
+}
+/* Telefon: die Baender lagen aneinander - Kacheln direkt unter dem Film, Markenleiste
+   direkt an den Kacheln, Raster fast ohne Fuss. Jeder Abschnitt bekommt oben und
+   unten Luft, damit man sieht, wo einer aufhoert und der naechste anfaengt. */
+@media(max-width:680px){
+.collection-gates{padding-top:38px;padding-bottom:40px;gap:20px}
+.brand-rail{padding-top:42px;padding-bottom:40px}
+.collection-section{padding-top:44px;padding-bottom:50px}
+.detail{padding-top:58px;padding-bottom:58px}
+.conversation-band{margin-top:58px}
 }
 /* Wrapper des Sprachwechsels bleibt unsichtbar fuer das Theme-CSS. */
 span.lc-i18n{all:unset!important;display:inline!important}

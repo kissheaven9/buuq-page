@@ -87,37 +87,61 @@
     }, {rootMargin: '150px 0px', threshold: 0.2}).observe(film);
   })();
 
-  // Markenleiste auf der Startseite: filtert das Raster an Ort und Stelle.
-  // Kein Seitenwechsel - der erste Bildschirm soll stehen bleiben.
-  (() => {
-    const rail = document.querySelector('[data-brand-rail-home]');
-    const grid = document.querySelector('[data-brand-grid]');
-    if (!rail || !grid) return;
+  // Markenleiste auf der Startseite: filtert das Raster derselben Sparte an Ort
+  // und Stelle. Kein Seitenwechsel - der erste Bildschirm soll stehen bleiben.
+  // Dazu die Staffelung: der ganze Bestand steht auf der Seite, sichtbar sind
+  // erst 24 Stueck je Sparte - sonst waere die Startseite 50 000 Pixel hoch.
+  const LC_STUFE = 24;
+  document.querySelectorAll('[data-brand-rail-home]').forEach((rail) => {
+    const art = rail.dataset.brandRailHome;
+    const grid = document.querySelector('[data-brand-grid="' + art + '"]');
+    if (!grid) return;
     const cards = Array.from(grid.querySelectorAll('.listing-card'));
-    const counter = document.querySelector('[data-brand-count]');
-    const empty = document.querySelector('[data-brand-empty]');
-    const show = (brand) => {
-      let shown = 0;
+    const counter = document.querySelector('[data-brand-count="' + art + '"]');
+    const empty = document.querySelector('[data-brand-empty="' + art + '"]');
+    const more = document.querySelector('[data-brand-more="' + art + '"]');
+    const rest = more ? more.querySelector('[data-more-rest]') : null;
+    let brand = '';
+    let limit = LC_STUFE;
+    const show = () => {
+      let passend = 0;
       cards.forEach((cardEl) => {
         const ok = !brand || cardEl.dataset.brand === brand;
-        cardEl.hidden = !ok;
-        if (ok) shown += 1;
+        if (ok) passend += 1;
+        cardEl.hidden = !ok || passend > limit;
       });
       rail.querySelectorAll('[data-brand-pick]').forEach((link) => {
         if (link.dataset.brandPick === brand) link.setAttribute('aria-current', 'true');
         else link.removeAttribute('aria-current');
       });
-      if (counter) counter.textContent = String(shown).padStart(2, '0');
-      if (empty) empty.hidden = shown !== 0;
-      grid.hidden = shown === 0;
+      if (counter) counter.textContent = String(passend).padStart(2, '0');
+      if (empty) empty.hidden = passend !== 0;
+      grid.hidden = passend === 0;
+      if (more) {
+        const uebrig = Math.max(0, passend - limit);
+        more.hidden = uebrig === 0;
+        if (rest) rest.textContent = uebrig ? ' (' + uebrig + ')' : '';
+      }
     };
     rail.addEventListener('click', (event) => {
       const link = event.target.closest('[data-brand-pick]');
       if (!link) return;
       event.preventDefault();
-      show(link.dataset.brandPick);
+      brand = link.dataset.brandPick;
+      limit = LC_STUFE;
+      show();
     });
-  })();
+    if (more) {
+      more.addEventListener('click', () => {
+        limit += LC_STUFE * 2;
+        show();
+        const sichtbar = cards.filter((c) => !c.hidden);
+        const ziel = sichtbar[Math.max(0, sichtbar.length - 1)];
+        if (ziel) ziel.scrollIntoView({block: 'nearest'});
+      });
+    }
+    show();
+  });
 
   document.querySelectorAll('[data-preview-filters]').forEach((form) => {
     const grid = document.querySelector('[data-grid]');
